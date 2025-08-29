@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/analyze-digital-landscape.ts';
+import '@/ai/flows/get-tailored-suggestions-from-aria.ts';
+import '@/ai/flows/automate-data-backed-pitches.ts';
