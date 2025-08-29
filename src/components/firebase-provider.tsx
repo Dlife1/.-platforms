@@ -6,7 +6,12 @@ import { auth } from '@/lib/firebase-client';
 import { usePathname, useRouter } from 'next/navigation';
 import { Skeleton } from './ui/skeleton';
 
-const FirebaseContext = createContext<{ user: User | null; loading: boolean }>({
+type FirebaseContextValue = {
+    user: User | null;
+    loading: boolean;
+};
+
+const FirebaseContext = createContext<FirebaseContextValue>({
   user: null,
   loading: true,
 });
@@ -39,10 +44,14 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   }, [user, loading, pathname, router]);
 
   const isAuthPage = pathname === '/login';
-  const isAuthenticating = loading || (!user && !isAuthPage) || (user && isAuthPage);
+  const showContent = (user && !isAuthPage) || (!user && isAuthPage);
 
-  if (isAuthenticating) {
-    return <div className="w-screen h-screen flex items-center justify-center"><Skeleton className="h-full w-full" /></div>;
+  if (loading || !showContent) {
+    return (
+        <div className="w-screen h-screen flex items-center justify-center">
+            <Skeleton className="h-full w-full" />
+        </div>
+    );
   }
   
   return (
