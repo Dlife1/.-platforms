@@ -13,7 +13,9 @@ import {
   ChevronDown,
   LucideIcon,
   PlusCircle,
-  MoreHorizontal
+  MoreHorizontal,
+  LogOut,
+  X
 } from "lucide-react";
 
 export const Icons = {
@@ -45,6 +47,8 @@ export const Icons = {
   chevronDown: ChevronDown,
   add: PlusCircle,
   more: MoreHorizontal,
+  logout: LogOut,
+  close: X,
 };
 
 export type Icon = LucideIcon;

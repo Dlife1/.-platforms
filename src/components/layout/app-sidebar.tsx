@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 import {
   Sidebar,
@@ -16,6 +16,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
+import { useAuth } from '../firebase-provider';
+import { auth } from '@/lib/firebase-client';
+import { Button } from '../ui/button';
+import { LogOut } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -28,6 +32,13 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await auth.signOut();
+    router.push('/login');
+  };
 
   return (
     <Sidebar>
@@ -60,13 +71,16 @@ export default function AppSidebar() {
         <Separator className="my-2" />
         <div className="flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-sidebar-accent">
           <Avatar className="h-9 w-9">
-            <AvatarImage src="https://picsum.photos/100" alt="User Avatar" />
-            <AvatarFallback>AV</AvatarFallback>
+            <AvatarImage src={user?.photoURL || ''} alt="User Avatar" />
+            <AvatarFallback>{user?.displayName?.charAt(0) || user?.email?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className={cn("overflow-hidden transition-all duration-300 ease-in-out", "group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:opacity-0")}>
-            <p className="font-medium text-sm truncate">Alex Chroma</p>
-            <p className="text-xs text-muted-foreground truncate">alex@chroma.co</p>
+            <p className="font-medium text-sm truncate">{user?.displayName || 'User'}</p>
+            <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
           </div>
+          <Button variant="ghost" size="icon" onClick={handleLogout} className={cn("h-8 w-8 ml-auto", "group-data-[collapsible=icon]:hidden")}>
+            <LogOut className="h-4 w-4" />
+          </Button>
         </div>
       </SidebarFooter>
     </Sidebar>
