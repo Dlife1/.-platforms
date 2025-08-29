@@ -1,16 +1,28 @@
+'use client';
 import type { ReactNode } from "react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/app-sidebar";
 import AppHeader from "@/components/layout/app-header";
 import { useAuth } from "@/components/firebase-provider";
 import { redirect } from "next/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
-  if (!user) {
-    redirect('/login');
-    return null;
+  const { user, loading } = useAuth();
+  
+  useEffect(() => {
+    if (!loading && !user) {
+      redirect('/login');
+    }
+  }, [user, loading]);
+
+  if (loading || !user) {
+    return (
+        <div className="w-screen h-screen flex items-center justify-center">
+            <Skeleton className="h-full w-full" />
+        </div>
+    );
   }
 
   return (
