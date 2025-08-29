@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
@@ -38,14 +38,13 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, loading, pathname, router]);
 
-  if (loading) {
+  const isAuthPage = pathname === '/login';
+  const isAuthenticating = loading || (!user && !isAuthPage) || (user && isAuthPage);
+
+  if (isAuthenticating) {
     return <div className="w-screen h-screen flex items-center justify-center"><Skeleton className="h-full w-full" /></div>;
   }
   
-  const isAuthPage = pathname === '/login';
-  if(!user && !isAuthPage) return null;
-  if(user && isAuthPage) return null;
-
   return (
     <FirebaseContext.Provider value={{ user, loading }}>
       {children}
