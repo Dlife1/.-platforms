@@ -1,4 +1,5 @@
 'use client';
+
 import { useEffect } from 'react';
 import { useAuth } from '@/components/firebase-provider';
 import { redirect } from 'next/navigation';
