@@ -25,8 +25,8 @@ import { redirect } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('demo@linkz.ai');
+  const [password, setPassword] = useState('password');
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const { user, loading: authLoading } = useAuth();
@@ -43,11 +43,13 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       toast({ title: 'Logged in successfully!' });
+      // No redirect here - useEffect will handle it
     } catch (error: any) {
       if (error.code === 'auth/user-not-found') {
         try {
           await createUserWithEmailAndPassword(auth, email, password);
           toast({ title: 'Account created and logged in!' });
+          // No redirect here - useEffect will handle it
         } catch (signupError: any) {
           toast({
             variant: 'destructive',
@@ -72,6 +74,7 @@ export default function LoginPage() {
     try {
       await signInWithPopup(auth, provider);
       toast({ title: 'Logged in with Google successfully!' });
+      // No redirect here - useEffect will handle it
     } catch (error: any) {
       toast({
         variant: 'destructive',
