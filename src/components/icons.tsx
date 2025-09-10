@@ -15,7 +15,8 @@ import {
   PlusCircle,
   MoreHorizontal,
   LogOut,
-  X
+  X,
+  ArrowRightLeft,
 } from "lucide-react";
 
 export const Icons = {
@@ -49,6 +50,7 @@ export const Icons = {
   more: MoreHorizontal,
   logout: LogOut,
   close: X,
+  cashOut: ArrowRightLeft,
 };
 
 export type Icon = LucideIcon;

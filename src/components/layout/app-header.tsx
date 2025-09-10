@@ -11,6 +11,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/aria': 'ARIA AI Companion',
   '/dashboard/upload': 'Music Management',
   '/dashboard/profile': 'Impact Profile',
+  '/dashboard/cash-out': 'Cash Out',
 };
 
 export default function AppHeader() {

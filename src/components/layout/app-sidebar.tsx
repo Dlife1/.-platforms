@@ -28,6 +28,7 @@ const navItems = [
   { href: '/dashboard/aria', icon: Icons.aria, label: 'ARIA Companion' },
   { href: '/dashboard/upload', icon: Icons.upload, label: 'Music Upload' },
   { href: '/dashboard/profile', icon: Icons.profile, label: 'Impact Profile' },
+  { href: '/dashboard/cash-out', icon: Icons.cashOut, label: 'Cash Out' },
 ];
 
 export default function AppSidebar() {
@@ -39,6 +40,16 @@ export default function AppSidebar() {
     await auth.signOut();
     router.push('/login');
   };
+
+  const getInitials = (name?: string | null) => {
+    if (!name) return '';
+    const names = name.split(' ');
+    if (names.length > 1) {
+      return names[0][0] + names[names.length - 1][0];
+    }
+    return name.substring(0, 2);
+  };
+
 
   return (
     <Sidebar>
@@ -72,7 +83,7 @@ export default function AppSidebar() {
         <div className="flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-sidebar-accent">
           <Avatar className="h-9 w-9">
             <AvatarImage src={user?.photoURL || ''} alt="User Avatar" />
-            <AvatarFallback>{user?.displayName?.charAt(0) || user?.email?.charAt(0)}</AvatarFallback>
+            <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
           </Avatar>
           <div className={cn("overflow-hidden transition-all duration-300 ease-in-out", "group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:opacity-0")}>
             <p className="font-medium text-sm truncate">{user?.displayName || 'User'}</p>
