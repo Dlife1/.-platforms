@@ -76,7 +76,7 @@ export default function ProfilePage() {
       <Card className="overflow-hidden">
         <div className="h-48 w-full bg-gradient-to-r from-primary to-accent">
             <Image
-                src="https://picsum.photos/1200/400"
+                src="https://picsum.photos/seed/banner/1200/400"
                 alt="Artist banner"
                 width={1200}
                 height={400}
@@ -87,7 +87,7 @@ export default function ProfilePage() {
         <div className="p-6">
             <div className="flex items-end gap-4 -mt-20">
                 <Avatar className="h-28 w-28 border-4 border-background">
-                    <AvatarImage src="https://picsum.photos/200" alt="Alex Chroma" />
+                    <AvatarImage src="https://picsum.photos/seed/avatar/200" alt="Alex Chroma" />
                     <AvatarFallback>AC</AvatarFallback>
                 </Avatar>
                 <div>

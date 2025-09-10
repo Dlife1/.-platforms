@@ -120,7 +120,11 @@ export default function UploadPage() {
                         : track.status === 'Processing' ? 'secondary' 
                         : 'outline'
                     }
-                    className={track.status === 'Live' ? 'bg-green-500/20 text-green-400 border-green-500/30' : ''}
+                    className={
+                      track.status === 'Live' ? 'bg-green-500/20 text-green-400 border-green-500/30' 
+                      : track.status === 'Processing' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                      : ''
+                    }
                     >
                       {track.status}
                     </Badge>

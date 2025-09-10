@@ -136,7 +136,7 @@ export default function DashboardPage() {
           <CardContent>
             <div className="aspect-video w-full overflow-hidden rounded-lg border">
               <Image
-                src="https://picsum.photos/1200/600"
+                src="https://picsum.photos/seed/map/1200/600"
                 alt="Live listener map"
                 width={1200}
                 height={600}
