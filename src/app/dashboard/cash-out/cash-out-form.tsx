@@ -32,6 +32,13 @@ const formSchema = z.object({
 
 const availableBalance = 4231.89;
 
+const paymentMethodNames: { [key: string]: string } = {
+    'paypal': 'PayPal',
+    'bank-transfer': 'Bank Transfer (ACH)',
+    'venmo': 'Venmo',
+    'check-by-mail': 'Check by Mail',
+};
+
 export function CashOutForm() {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -57,9 +64,10 @@ export function CashOutForm() {
     }
 
     setTimeout(() => {
+        const methodDescription = paymentMethodNames[values.method] || values.method;
         toast({
             title: 'Cash Out Successful!',
-            description: `$${values.amount.toFixed(2)} has been sent via ${values.method}.`,
+            description: `$${values.amount.toFixed(2)} will be sent via ${methodDescription}.`,
         });
         setLoading(false);
     }, 1500);
@@ -116,6 +124,7 @@ export function CashOutForm() {
                                     <SelectItem value="paypal">PayPal</SelectItem>
                                     <SelectItem value="bank-transfer">Bank Transfer (ACH)</SelectItem>
                                     <SelectItem value="venmo">Venmo</SelectItem>
+                                    <SelectItem value="check-by-mail">Check by Mail</SelectItem>
                                 </SelectContent>
                             </Select>
                             <FormMessage />
