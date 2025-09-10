@@ -4,3 +4,4 @@ config();
 import '@/ai/flows/analyze-digital-landscape.ts';
 import '@/ai/flows/get-tailored-suggestions-from-aria.ts';
 import '@/ai/flows/automate-data-backed-pitches.ts';
+import '@/ai/flows/import-debrief-flow.ts';
