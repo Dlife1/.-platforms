@@ -28,6 +28,18 @@ import { Icons } from '@/components/icons';
 const formSchema = z.object({
   amount: z.coerce.number().positive('Amount must be positive'),
   method: z.string().min(1, 'Please select a payment method'),
+  address: z.string().optional(),
+  city: z.string().optional(),
+  state: z.string().optional(),
+  zip: z.string().optional(),
+}).refine(data => {
+    if (data.method === 'check-by-mail') {
+        return !!data.address && !!data.city && !!data.state && !!data.zip;
+    }
+    return true;
+}, {
+    message: "A complete address is required for sending a check.",
+    path: ['address'],
 });
 
 const availableBalance = 4231.89;
@@ -48,8 +60,14 @@ export function CashOutForm() {
     defaultValues: {
       amount: 1000,
       method: 'paypal',
+      address: '',
+      city: '',
+      state: '',
+      zip: '',
     },
   });
+
+  const selectedMethod = form.watch('method');
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
@@ -131,6 +149,41 @@ export function CashOutForm() {
                         </FormItem>
                     )}
                 />
+
+                {selectedMethod === 'check-by-mail' && (
+                    <div className="space-y-4 p-4 border rounded-md animate-in fade-in-50">
+                        <FormField control={form.control} name="address" render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Street Address</FormLabel>
+                                <FormControl><Input placeholder="123 Main St" {...field} /></FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}/>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                             <FormField control={form.control} name="city" render={({ field }) => (
+                                <FormItem className="md:col-span-1">
+                                    <FormLabel>City</FormLabel>
+                                    <FormControl><Input placeholder="Anytown" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                             <FormField control={form.control} name="state" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>State / Province</FormLabel>
+                                    <FormControl><Input placeholder="CA" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                             <FormField control={form.control} name="zip" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Zip / Postal Code</FormLabel>
+                                    <FormControl><Input placeholder="12345" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                        </div>
+                    </div>
+                )}
                 
                 <Button type="submit" disabled={loading} className="w-full">
                     {loading ? 'Processing...' : 'Cash Out'}
