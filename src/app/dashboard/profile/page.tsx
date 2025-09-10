@@ -13,47 +13,47 @@ import { Icons, Icon } from "@/components/icons";
 
 const missions = [
   {
+    title: "Launch 'Data Bloom' Successfully",
+    progress: 25,
+    description: "Marketing strategy is active. Monitor initial stream velocity.",
+  },
+  {
+    title: "Onboard Second Artist Cohort",
+    progress: 15,
+    description: "Activate the inquiry vetting system to select 5-10 new artists.",
+  },
+  {
     title: "Reach 50,000 Monthly Listeners",
-    progress: 35,
-    description: "You're at 17,500 listeners. Keep up the momentum!",
-  },
-  {
-    title: "Get Featured on a Major Playlist",
-    progress: 75,
-    description: "Pitches sent to 3 major curators. Awaiting response.",
-  },
-  {
-    title: "Collaborate with another LinkZ artist",
-    progress: 10,
-    description: "Explore the community to find your next collaborator.",
+    progress: 45,
+    description: "You're at 22,500 listeners. Keep up the momentum!",
   },
 ];
 
 const feed = [
   {
     icon: Icons.music,
-    text: "Your track 'Starlight Echoes' was added to the 'Synthwave Dreams' playlist.",
-    time: "2 hours ago",
+    text: "Your collaboration track 'Data Bloom' with Aethelred/Dax is now live!",
+    time: "Just now",
   },
   {
-    icon: Icons.users,
-    text: "You gained 150 new followers on Spotify.",
-    time: "8 hours ago",
+    icon: Icons.upload,
+    text: "'mind flipping' has been sent to processing for a rapid follow-up release.",
+    time: "1 minute ago",
   },
   {
     icon: Icons.dollarSign,
-    text: "Received a payment of $152.78 from streaming royalties.",
+    text: "Received a six-figure payout from the 'Dimension 2' commercial deal.",
+    time: "8 hours ago",
+  },
+  {
+    icon: Icons.users,
+    text: "You gained 1,200 new followers after the 'Data Bloom' announcement.",
     time: "1 day ago",
   },
   {
     icon: Icons.pitch,
     text: "Your pitch for 'Digital Sunset' was opened by the 'Retro Vibes' curator.",
     time: "2 days ago",
-  },
-  {
-    icon: Icons.opportunities,
-    text: "New opportunity identified: 'Lo-fi Beats for Studying' playlist.",
-    time: "3 days ago",
   },
 ];
 

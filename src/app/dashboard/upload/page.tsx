@@ -21,6 +21,18 @@ import { Icons } from '@/components/icons';
 
 const tracks = [
   {
+    title: 'Data Bloom',
+    album: 'Aethelred/Dax Collab',
+    status: 'Live',
+    earnings: '$2,142.00',
+  },
+  {
+    title: 'mind flipping',
+    album: 'Single',
+    status: 'Processing',
+    earnings: '$0.00',
+  },
+  {
     title: 'Starlight Echoes',
     album: 'Neon Dreams',
     status: 'Live',
@@ -31,12 +43,6 @@ const tracks = [
     album: 'Neon Dreams',
     status: 'Live',
     earnings: '$875.50',
-  },
-  {
-    title: 'Midnight Drive',
-    album: 'Single',
-    status: 'Processing',
-    earnings: '$0.00',
   },
   {
     title: 'Future Nostalgia',
