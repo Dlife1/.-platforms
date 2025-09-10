@@ -1,3 +1,5 @@
+'use client';
+
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -10,6 +12,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Icons, Icon } from "@/components/icons";
+import { useAuth } from "@/components/firebase-provider";
 
 const missions = [
   {
@@ -71,6 +74,17 @@ const FeedItem = ({ icon: Icon, text, time }: { icon: Icon, text: string, time: 
 
 
 export default function ProfilePage() {
+  const { user } = useAuth();
+  
+  const getInitials = (name?: string | null) => {
+    if (!name) return '';
+    const names = name.split(' ');
+    if (names.length > 1) {
+      return names[0][0] + names[names.length - 1][0];
+    }
+    return name.substring(0, 2);
+  }
+
   return (
     <div className="space-y-8">
       <Card className="overflow-hidden">
@@ -87,12 +101,12 @@ export default function ProfilePage() {
         <div className="p-6">
             <div className="flex items-end gap-4 -mt-20">
                 <Avatar className="h-28 w-28 border-4 border-background">
-                    <AvatarImage src="https://picsum.photos/seed/avatar/200" alt="Alex Chroma" />
-                    <AvatarFallback>AC</AvatarFallback>
+                    <AvatarImage src={user?.photoURL || ''} alt={user?.displayName || 'User'} />
+                    <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <h1 className="text-3xl font-headline font-bold">Alex Chroma</h1>
-                    <p className="text-muted-foreground">Indie Pop / Electronic</p>
+                    <h1 className="text-3xl font-headline font-bold">{user?.displayName}</h1>
+                    <p className="text-muted-foreground">{user?.email}</p>
                 </div>
             </div>
         </div>
