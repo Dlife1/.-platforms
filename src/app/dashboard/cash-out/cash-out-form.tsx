@@ -48,6 +48,7 @@ const paymentMethodNames: { [key: string]: string } = {
     'paypal': 'PayPal',
     'bank-transfer': 'Bank Transfer (ACH)',
     'venmo': 'Venmo',
+    'cash-app': 'Cash App',
     'check-by-mail': 'Check by Mail',
 };
 
@@ -142,6 +143,7 @@ export function CashOutForm() {
                                     <SelectItem value="paypal">PayPal</SelectItem>
                                     <SelectItem value="bank-transfer">Bank Transfer (ACH)</SelectItem>
                                     <SelectItem value="venmo">Venmo</SelectItem>
+                                    <SelectItem value="cash-app">Cash App</SelectItem>
                                     <SelectItem value="check-by-mail">Check by Mail</SelectItem>
                                 </SelectContent>
                             </Select>
