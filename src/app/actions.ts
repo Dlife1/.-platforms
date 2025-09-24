@@ -12,6 +12,7 @@ import {
   getTailoredSuggestionsFromARIA,
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
+import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
 import { z } from 'zod';
 
 const opportunitySchema = z.object({
@@ -77,4 +78,13 @@ export async function getAriaSuggestions(
   } catch (e) {
     return { error: 'An unexpected error occurred.' };
   }
+}
+
+export async function importDebriefData(input: any) {
+    try {
+        const result = await importDebriefFlow(input);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred during debrief import.' };
+    }
 }

@@ -12,6 +12,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/upload': 'Music Management',
   '/dashboard/profile': 'Impact Profile',
   '/dashboard/cash-out': 'Cash Out',
+  '/dashboard/debrief': 'Debrief Importer',
 };
 
 export default function AppHeader() {

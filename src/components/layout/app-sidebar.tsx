@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '../firebase-provider';
 import { auth } from '@/lib/firebase-client';
 import { Button } from '../ui/button';
-import { LogOut } from 'lucide-react';
+import { LogOut, FileJson } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -29,6 +29,7 @@ const navItems = [
   { href: '/dashboard/upload', icon: Icons.upload, label: 'Music Upload' },
   { href: '/dashboard/profile', icon: Icons.profile, label: 'Impact Profile' },
   { href: '/dashboard/cash-out', icon: Icons.cashOut, label: 'Cash Out' },
+  { href: '/dashboard/debrief', icon: FileJson, label: 'Debrief' },
 ];
 
 export default function AppSidebar() {
