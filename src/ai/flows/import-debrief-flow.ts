@@ -10,39 +10,35 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import * as admin from 'firebase-admin';
 
-// Define the Zod schema for the entire debrief object
-const ModelPerformanceSchema = z.object({
-  model: z.string(),
-  successRate: z.string(),
+// Define the Zod schema for the new debrief object
+const PioneerCohortSchema = z.object({
+  artistID: z.string(),
+  name: z.string(),
+  status: z.string(),
   keySuccess: z.string(),
 });
 
-const AiStudioSchema = z.object({
-  status: z.string(),
-  notes: z.string(),
-  modelPerformance: z.array(ModelPerformanceSchema),
+const KeyMetricsSchema = z.object({
+  totalStreams: z.number(),
+  monthlyListeners: z.number(),
+  totalMerchOrders: z.number(),
+  combinedRevenueUSD: z.number(),
 });
 
-const GoogleCloudSchema = z.object({
-  status: z.string(),
-  notes: z.string(),
-});
-
-const FirebaseSchema = z.object({
-  status: z.string(),
-  notes: z.string(),
+const UpcomingMissionsSchema = z.object({
+  missionName: z.string(),
+  targetDate: z.string(),
+  description: z.string(),
 });
 
 const DebriefSchema = z.object({
-  reportId: z.string(),
-  reportName: z.string(),
-  timestamp: z.string(),
-  geolocation: z.string(),
-  summary: z.string(),
-  googleCloud: GoogleCloudSchema,
-  firebase: FirebaseSchema,
-  aiStudio: AiStudioSchema,
-  nextSteps: z.array(z.string()),
+  projectID: z.string(),
+  debriefTimestamp: z.string(),
+  operationalHub: z.string(),
+  currentStrategicDirective: z.string(),
+  pioneerCohort: z.array(PioneerCohortSchema),
+  keyMetrics_Pioneer01: KeyMetricsSchema,
+  upcomingMissions: z.array(UpcomingMissionsSchema),
 });
 
 export const importDebriefFlow = ai.defineFlow(

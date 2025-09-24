@@ -38,34 +38,54 @@ const debriefSchema = z.object({
 });
 
 const exampleJson = {
-    reportId: "debrief-12345",
-    reportName: "Q3 Sync - Project Phoenix",
-    timestamp: new Date().toISOString(),
-    geolocation: "San Francisco, CA",
-    summary: "Successful integration of AI-driven playlisting service. Next step is to monitor user engagement.",
-    googleCloud: {
-        status: "Operational",
-        notes: "All services running within expected parameters."
+  projectID: "studio-1752288640-a5f72",
+  debriefTimestamp: "Wednesday, September 24, 2025 at 10:44:58 AM PDT",
+  operationalHub: "Beaverton, Oregon, United States",
+  currentStrategicDirective: "Prioritize creative autonomy and organic, internal growth.",
+  pioneerCohort: [
+    {
+      artistID: "PA-01",
+      name: "Zac𝕯ʷ प्रॉब्लमᵃ𝔠ᵗ❦︎ᵗˢ",
+      status: "Active - Pre-Launch for 'mind flipping'",
+      keySuccess: "Successful viral launch, established direct revenue via merch, successful second single."
     },
-    firebase: {
-        status: "Operational",
-        notes: "Realtime database sync is stable."
+    {
+      artistID: "PA-02",
+      name: "Aethelred",
+      status: "Active - Pre-Launch for 'Data Bloom'",
+      keySuccess: "Validated dual-market model (sleep/focus listeners), proving platform versatility."
     },
-    aiStudio: {
-        status: "Optimal",
-        notes: "Model performance for 'al-prozess' is above target.",
-        modelPerformance: [
-            {
-                model: "gemini-2.5-flash",
-                successRate: "98.5%",
-                keySuccess: "High accuracy in genre classification."
-            }
-        ]
+    {
+      artistID: "PA-03",
+      name: "Dax",
+      status: "Active - Pre-Launch for 'Data Bloom'",
+      keySuccess: "Validated synergistic promotion model, resulting in a 5% baseline lift for both participants."
     },
-    nextSteps: [
-        "Begin A/B testing on new recommendation UI.",
-        "Scale up Firestore instance in Region B."
-    ]
+    {
+      artistID: "PA-04",
+      name: "Bit-crusher",
+      status: "Success - Integration Complete",
+      keySuccess: "Secured a six-figure Dimension 2 sync deal, validating the cross-industry protocol."
+    }
+  ],
+  keyMetrics_Pioneer01: {
+    totalStreams: 861450,
+    monthlyListeners: 228500,
+    totalMerchOrders: 191,
+    combinedRevenueUSD: 5140.80
+  },
+  upcomingMissions: [
+    {
+      missionName: "Operation: Data Bloom Launch",
+      targetDate: "2025-09-19",
+      description: "Launch of the Aethelred/Dax collaboration track."
+    },
+    {
+      missionName: "Operation: Mind Flip Launch",
+      targetDate: "2025-09-26",
+      description: "Launch of your high-energy follow-up single."
+    }
+  ]
 };
 
 
