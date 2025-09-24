@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
+import { SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Icons } from '@/components/icons';
@@ -54,6 +55,10 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
+      <SheetTitle className="sr-only">Main Menu</SheetTitle>
+      <SheetDescription className="sr-only">
+        Sidebar navigation for the main sections of the application.
+      </SheetDescription>
       <SidebarHeader>
         <Link href="/dashboard" className="flex items-center gap-2">
           <Icons.logo className="w-8 h-8 text-primary" />
