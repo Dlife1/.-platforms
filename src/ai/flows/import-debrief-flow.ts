@@ -7,18 +7,8 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import * as admin from 'firebase-admin';
-
-// Initialize Firebase Admin SDK if not already initialized
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.applicationDefault(),
-    databaseURL: `https://${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseio.com`,
-  });
-}
-
-const firestore = admin.firestore();
 
 // Define the Zod schema for the entire debrief object
 const ModelPerformanceSchema = z.object({
@@ -65,6 +55,16 @@ export const importDebriefFlow = ai.defineFlow(
     }),
   },
   async (debrief) => {
+    // Initialize Firebase Admin SDK if not already initialized
+    if (!admin.apps.length) {
+      admin.initializeApp({
+        credential: admin.credential.applicationDefault(),
+        databaseURL: `https://${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseio.com`,
+      });
+    }
+
+    const firestore = admin.firestore();
+
     try {
       const docRef = await firestore
         .collection('debrief_reports')
