@@ -14,7 +14,10 @@ import {
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
 import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
 import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
+import { executePayout, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
+import { onTrackUpload, OnTrackUploadInputSchema } from '@/ai/flows/on-track-upload';
 import { z } from 'zod';
+import { revalidatePath } from 'next/cache';
 
 const opportunitySchema = z.object({
   artistName: z.string().min(1, 'Artist name is required'),
@@ -84,9 +87,19 @@ export async function getAriaSuggestions(
 export async function importDebriefData(input: any) {
     try {
         const result = await importDebriefFlow(input);
+        revalidatePath('/dashboard');
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during debrief import.' };
+    }
+}
+
+export async function onTrackUploadAction(input: z.infer<typeof OnTrackUploadInputSchema>) {
+    try {
+        const result = await onTrackUpload(input);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred during track upload.' };
     }
 }
 
@@ -96,5 +109,16 @@ export async function assembleAlbumAction(input: AssembleAlbumInput) {
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during album assembly.' };
+    }
+}
+
+export async function executePayoutAction(input: ExecutePayoutInput) {
+    try {
+        const result = await executePayout(input);
+        revalidatePath('/dashboard/cash-out');
+        revalidatePath('/dashboard');
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred during payout.' };
     }
 }

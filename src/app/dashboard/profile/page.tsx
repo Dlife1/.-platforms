@@ -9,28 +9,25 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
 import { Icons, Icon } from "@/components/icons";
 import { useAuth } from "@/components/firebase-provider";
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, where, orderBy, limit } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
+import { Skeleton } from "@/components/ui/skeleton";
+import { Mission } from "@/lib/firebase-schema";
 
-const missions = [
-  {
-    title: "Launch 'Data Bloom' Successfully",
-    progress: 25,
-    description: "Marketing strategy is active. Monitor initial stream velocity.",
-  },
-  {
-    title: "Onboard Second Artist Cohort",
-    progress: 15,
-    description: "Activate the inquiry vetting system to select 5-10 new artists.",
-  },
-  {
-    title: "Reach 50,000 Monthly Listeners",
-    progress: 45,
-    description: "You're at 22,500 listeners. Keep up the momentum!",
-  },
-];
+const FeedItem = ({ icon: Icon, text, time }: { icon: Icon, text: string, time: string }) => (
+    <div className="flex items-start gap-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+            <Icon className="h-5 w-5 text-muted-foreground" />
+        </div>
+        <div className="flex-1">
+            <p className="text-sm">{text}</p>
+            <p className="text-xs text-muted-foreground">{time}</p>
+        </div>
+    </div>
+)
 
 const feed = [
   {
@@ -60,22 +57,19 @@ const feed = [
   },
 ];
 
-const FeedItem = ({ icon: Icon, text, time }: { icon: Icon, text: string, time: string }) => (
-    <div className="flex items-start gap-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-            <Icon className="h-5 w-5 text-muted-foreground" />
-        </div>
-        <div className="flex-1">
-            <p className="text-sm">{text}</p>
-            <p className="text-xs text-muted-foreground">{time}</p>
-        </div>
-    </div>
-)
-
 
 export default function ProfilePage() {
   const { user } = useAuth();
   
+  const missionsQuery = user ? query(
+    collection(db, 'missions'),
+    where('artistId', '==', user.uid),
+    orderBy('timestamp', 'desc'),
+    limit(5)
+  ) : null;
+
+  const [missionsSnapshot, loadingMissions] = useCollection(missionsQuery);
+
   const getInitials = (name?: string | null) => {
     if (!name) return '';
     const names = name.split(' ');
@@ -83,6 +77,15 @@ export default function ProfilePage() {
       return names[0][0] + names[names.length - 1][0];
     }
     return name.substring(0, 2);
+  }
+
+  const calculateProgress = (mission: Mission) => {
+      // Dummy logic for progress calculation
+      if (mission.status === 'Success') return 100;
+      if (mission.title.includes('Listeners')) return 45;
+      if (mission.title.includes('Cohort')) return 15;
+      if (mission.title.includes('Launch')) return 25;
+      return 0;
   }
 
   return (
@@ -120,18 +123,32 @@ export default function ProfilePage() {
                     <CardDescription>Your current objectives to grow your influence.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                    {missions.map((mission, index) => (
-                        <div key={index}>
-                            <div className="flex justify-between mb-1">
-                                <span className="text-base font-medium text-primary">{mission.title}</span>
-                                <span className="text-sm font-medium">{mission.progress}%</span>
-                            </div>
-                            <div className="w-full bg-muted rounded-full h-2.5">
-                                <div className="bg-primary h-2.5 rounded-full" style={{ width: `${mission.progress}%` }}></div>
-                            </div>
-                            <p className="text-sm text-muted-foreground mt-2">{mission.description}</p>
+                    {loadingMissions && Array.from({ length: 3 }).map((_, i) => (
+                        <div key={i} className="space-y-2">
+                            <Skeleton className="h-5 w-3/4" />
+                            <Skeleton className="h-2.5 w-full" />
+                            <Skeleton className="h-4 w-full" />
                         </div>
                     ))}
+                    {!loadingMissions && missionsSnapshot?.docs.map((doc) => {
+                        const mission = doc.data() as Mission;
+                        const progress = calculateProgress(mission);
+                        return (
+                            <div key={doc.id}>
+                                <div className="flex justify-between mb-1">
+                                    <span className="text-base font-medium text-primary">{mission.title}</span>
+                                    <span className="text-sm font-medium">{progress}%</span>
+                                </div>
+                                <div className="w-full bg-muted rounded-full h-2.5">
+                                    <div className="bg-primary h-2.5 rounded-full" style={{ width: `${progress}%` }}></div>
+                                </div>
+                                <p className="text-sm text-muted-foreground mt-2">{mission.description}</p>
+                            </div>
+                        )
+                    })}
+                     {!loadingMissions && missionsSnapshot?.empty && (
+                        <p className="text-muted-foreground text-center">No active missions found.</p>
+                     )}
                 </CardContent>
             </Card>
         </div>

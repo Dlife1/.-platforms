@@ -27,6 +27,12 @@ export const OnTrackUploadInputSchema = z.object({
 });
 export type OnTrackUploadInput = z.infer<typeof OnTrackUploadInputSchema>;
 
+export const OnTrackUploadOutputSchema = z.object({
+    trackId: z.string(),
+});
+export type OnTrackUploadOutput = z.infer<typeof OnTrackUploadOutputSchema>;
+
+
 function simulateSonicAnalysis(): z.infer<typeof SonicFingerprintSchema> {
     const keys = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
     const moods = ['Upbeat', 'Melancholic', 'Energetic', 'Chill', 'Aggressive', 'Romantic'];
@@ -47,16 +53,16 @@ export const onTrackUpload = ai.defineFlow(
   {
     name: 'onTrackUpload',
     inputSchema: OnTrackUploadInputSchema,
-    outputSchema: z.void(),
+    outputSchema: OnTrackUploadOutputSchema,
   },
   async (input) => {
-    const trackDoc = TrackSchema.parse({
+    const trackDocData = TrackSchema.parse({
         ...input,
         sonicFingerprint: simulateSonicAnalysis(),
         lyricalTheme: simulateLyricalAnalysis(),
     });
     
-    await db.collection('tracks').add(trackDoc);
+    const trackRef = await db.collection('tracks').add(trackDocData);
 
     const missionDoc = MissionSchema.parse({
         artistId: input.artistId,
@@ -67,5 +73,7 @@ export const onTrackUpload = ai.defineFlow(
     });
 
     await db.collection('missions').add(missionDoc);
+    
+    return { trackId: trackRef.id };
   }
 );

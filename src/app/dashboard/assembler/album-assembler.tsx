@@ -6,16 +6,19 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
-import { assembleAlbumAction } from '@/app/actions';
+import { assembleAlbumAction, onTrackUploadAction } from '@/app/actions';
 import { AssembleAlbumOutput } from '@/ai/flows/assemble-album';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
+import { useAuth } from '@/components/firebase-provider';
 
 export function AlbumAssembler() {
   const [files, setFiles] = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState('');
   const [result, setResult] = useState<AssembleAlbumOutput | null>(null);
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const onDrop = (acceptedFiles: File[]) => {
     setFiles(prev => [...prev, ...acceptedFiles]);
@@ -27,26 +30,48 @@ export function AlbumAssembler() {
   });
   
   const handleAssemble = async () => {
-    if (files.length === 0) {
-      toast({ variant: 'destructive', title: 'No files selected', description: 'Please upload some tracks first.' });
+    if (files.length === 0 || !user) {
+      toast({ variant: 'destructive', title: 'Prerequisites not met', description: 'Please upload some tracks and ensure you are logged in.' });
       return;
     }
     setLoading(true);
     setResult(null);
 
-    // This is a simulation. In a real app, you would upload files to Cloud Storage
-    // and get back their IDs. For now, we'll just create mock IDs.
-    const mockTrackIds = files.map((file, i) => `track_${i}_${file.name}`);
+    try {
+      setLoadingMessage('Uploading and analyzing tracks...');
+      const trackIds: string[] = [];
 
-    const response = await assembleAlbumAction({ trackIds: mockTrackIds });
+      for (const file of files) {
+        // In a real app, you would upload to Cloud Storage and get a path.
+        // We simulate this and call the onTrackUpload flow.
+        const response = await onTrackUploadAction({
+          artistId: user.uid,
+          title: file.name.replace(/\.[^/.]+$/, ""), // remove file extension
+          storagePath: `tracks/${user.uid}/${file.name}`,
+          artworkPath: `artwork/${user.uid}/${file.name}.jpg`, // dummy path
+        });
 
-    if (response.success) {
-      setResult(response.success);
-    } else {
-      toast({ variant: 'destructive', title: 'Assembly Failed', description: response.error });
+        if (response.success && response.success.trackId) {
+          trackIds.push(response.success.trackId);
+        } else {
+          throw new Error(response.error || `Failed to process ${file.name}`);
+        }
+      }
+
+      setLoadingMessage('Assembling album...');
+      const assembleResponse = await assembleAlbumAction({ trackIds });
+
+      if (assembleResponse.success) {
+        setResult(assembleResponse.success);
+      } else {
+        throw new Error(assembleResponse.error);
+      }
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Assembly Failed', description: error.message });
+    } finally {
+        setLoading(false);
+        setLoadingMessage('');
     }
-
-    setLoading(false);
   };
 
   return (
@@ -76,11 +101,11 @@ export function AlbumAssembler() {
       <div className="flex justify-center">
         <Button onClick={handleAssemble} disabled={loading || files.length === 0} size="lg">
           {loading ? <Icons.spinner className="animate-spin" /> : <Icons.aria />}
-          <span className="ml-2">{loading ? 'Assembling...' : 'Assemble Album'}</span>
+          <span className="ml-2">{loading ? loadingMessage : 'Assemble Album'}</span>
         </Button>
       </div>
 
-      {loading && <ResultsSkeleton />}
+      {loading && !result && <ResultsSkeleton />}
       {result && (
         <Card className="animate-in fade-in-50 duration-500">
             <CardHeader>

@@ -20,6 +20,10 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { Icons } from '@/components/icons';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const playlistData = [
   { name: 'Jan', adds: 12 },
@@ -35,7 +39,7 @@ const shazamData = [
   { name: 'Feb', count: 42 },
   { name: 'Mar', count: 21 },
   { name: 'Apr', count: 58 },
-  { name: 'May', count: 33 },
+  { name 'May', count: 33 },
   { name: 'Jun', count: 45 },
 ];
 
@@ -58,6 +62,23 @@ const ChartTooltipContent = ({ active, payload, label }: any) => {
 };
 
 export default function DashboardPage() {
+  const [debriefReports, loading, error] = useCollection(
+    query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
+  );
+
+  const latestReport = debriefReports?.docs?.[0]?.data();
+  const keyMetrics = latestReport?.keyMetrics_Pioneer01;
+
+  const formatCurrency = (value?: number) => {
+    if (value === undefined || value === null) return '$0.00';
+    return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  };
+  
+  const formatNumber = (value?: number) => {
+    if (value === undefined || value === null) return '0';
+    return value.toLocaleString('en-US');
+  }
+
   return (
     <div className="flex flex-col gap-8">
       <Card>
@@ -96,8 +117,8 @@ export default function DashboardPage() {
             <Icons.dollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$4,231.89</div>
-            <p className="text-xs text-muted-foreground">+20.1% from last month</p>
+            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-2xl font-bold">{formatCurrency(keyMetrics?.combinedRevenueUSD)}</div> }
+            {loading ? <Skeleton className="h-4 w-1/2 mt-2" /> : <p className="text-xs text-muted-foreground">+20.1% from last month</p>}
           </CardContent>
         </Card>
         <Card>
@@ -106,8 +127,8 @@ export default function DashboardPage() {
             <Icons.users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+2350</div>
-            <p className="text-xs text-muted-foreground">+180.1% from last month</p>
+            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-2xl font-bold">{formatNumber(keyMetrics?.monthlyListeners)}</div> }
+            {loading ? <Skeleton className="h-4 w-1/2 mt-2" /> : <p className="text-xs text-muted-foreground">+180.1% from last month</p>}
           </CardContent>
         </Card>
         <Card className="lg:col-span-2">

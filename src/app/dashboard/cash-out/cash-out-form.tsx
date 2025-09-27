@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -25,6 +25,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { useToast } from '@/hooks/use-toast';
 import { Icons } from '@/components/icons';
 import { CashAppPayoutModal } from './cash-app-payout-modal';
+import { useAuth } from '@/components/firebase-provider';
+import { useDocumentData } from 'react-firebase-hooks/firestore';
+import { doc } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const formSchema = z.object({
   amount: z.coerce.number().positive('Amount must be positive').optional(),
@@ -51,9 +56,6 @@ const formSchema = z.object({
     path: ['amount'],
 });
 
-
-const availableBalance = 4231.89;
-
 const paymentMethodNames: { [key: string]: string } = {
     'paypal': 'PayPal',
     'bank-transfer': 'Bank Transfer (ACH)',
@@ -66,6 +68,12 @@ export function CashOutForm() {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { user } = useAuth();
+  
+  const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+  const [artistData, artistLoading] = useDocumentData(artistDocRef);
+
+  const availableBalance = artistData?.availableBalanceUSD ?? 0;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -78,6 +86,12 @@ export function CashOutForm() {
       zip: '',
     },
   });
+  
+  useEffect(() => {
+    if (availableBalance > 0) {
+        form.setValue('amount', Math.min(1000, availableBalance));
+    }
+  }, [availableBalance, form]);
 
   const selectedMethod = form.watch('method');
 
@@ -115,7 +129,10 @@ export function CashOutForm() {
           <CardTitle className="font-headline">Withdraw Your Earnings</CardTitle>
           <CardDescription>
             Your current available balance is 
-            <span className="font-bold text-primary"> ${availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>.
+            {artistLoading ? 
+                <Skeleton className="h-5 w-24 inline-block ml-1" /> :
+                <span className="font-bold text-primary"> ${availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+            }.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -208,7 +225,7 @@ export function CashOutForm() {
                     </>
                 )}
                 
-                <Button type="submit" disabled={loading} className="w-full">
+                <Button type="submit" disabled={loading || artistLoading} className="w-full">
                     {loading ? 'Processing...' : selectedMethod === 'cash-app' ? 'Initiate Payout' : 'Cash Out'}
                     <Icons.cashOut className="ml-2 h-4 w-4" />
                 </Button>
