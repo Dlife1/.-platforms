@@ -122,8 +122,8 @@ export default function DashboardPage() {
             {[
               { id: 'studio', title: 'Studio Artist', desc: 'Focus on creation and production.', icon: Icons.studioArtist },
               { id: 'performer', title: 'Live Performer', desc: 'Amplify your stage presence.', icon: Icons.livePerformer },
-              { id: 'restor', title: 'Restor', desc: 'Earsge cettiancar.', icon: Icons.restor },
-              { id: 'superstar', title: 'Superstar', desc: 'Maximize reach and impact.', icon: null, span: 'sm:col-span-2 lg:col-span-4' },
+              { id: 'restor', title: 'Restor', desc: 'Restore and remaster classic tracks with AI.', icon: Icons.restor },
+              { id: 'superstar', title: 'Superstar', desc: 'Maximize reach and impact.', icon: null, span: 'col-span-1 sm:col-span-2 lg:col-span-1' },
             ].map((path) => (
               <Label
                 key={path.id}
@@ -131,7 +131,7 @@ export default function DashboardPage() {
                 className={`flex items-center gap-4 rounded-md border border-border/50 bg-card/50 p-4 transition-colors hover:bg-accent/10 [&:has([data-state=checked])]:border-primary/50 [&:has([data-state=checked])]:bg-primary/10 [&:has([data-state=checked])]:glow-sm ${path.span}`}
               >
                 <RadioGroupItem value={path.id} id={path.id} className="sr-only" />
-                 {path.icon && <path.icon className="h-10 w-10 shrink-0" />}
+                 {path.icon ? <path.icon className="h-10 w-10 shrink-0" /> : <Icons.star className="h-10 w-10 shrink-0 text-primary" />}
                 <div className="flex-1">
                     <span className="font-semibold text-lg text-foreground">{path.title}</span>
                     <p className="text-sm text-muted-foreground">{path.desc}</p>
