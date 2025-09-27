@@ -26,11 +26,11 @@ const navItems = [
   { href: '/dashboard/opportunities', icon: Icons.opportunities, label: 'Opportunities' },
   { href: '/dashboard/pitch', icon: Icons.pitch, label: 'Pitch Automation' },
   { href: '/dashboard/aria', icon: Icons.aria, label: 'ARIA Companion' },
+  { href: '/dashboard/assembler', icon: Combine, label: 'Album Assembler' },
   { href: '/dashboard/upload', icon: Icons.upload, label: 'Music Upload' },
   { href: '/dashboard/profile', icon: Icons.profile, label: 'Impact Profile' },
   { href: '/dashboard/cash-out', icon: Icons.cashOut, label: 'Cash Out' },
   { href: '/dashboard/debrief', icon: FileJson, label: 'Debrief' },
-  { href: '/dashboard/assembler', icon: Combine, label: 'Album Assembler' },
 ];
 
 export default function AppSidebar() {

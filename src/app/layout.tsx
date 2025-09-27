@@ -29,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="font-body antialiased">
+        <div className="absolute top-0 left-0 w-full h-full bg-background/50 z-[-1]"></div>
         <FirebaseProvider>
           {children}
           <Toaster />
