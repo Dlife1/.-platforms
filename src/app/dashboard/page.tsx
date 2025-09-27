@@ -103,9 +103,9 @@ export default function DashboardPage() {
     return value.toLocaleString('en-US');
   }
 
-  const formatPercent = (value?: number) => {
-      if (value === undefined || value === null) return '0%';
-      return `${value}%`;
+  const formatCurrency = (value?: number) => {
+    if (value === undefined || value === null) return '$0.00';
+    return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }
 
   return (
@@ -148,7 +148,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">Instant Earnings</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center gap-2">
-            <div className="text-3xl font-bold text-primary">22.7%</div>
+            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold text-primary">{formatCurrency(keyMetrics?.combinedRevenueUSD)}</div>}
             <div className="flex items-center justify-center h-8 w-8 rounded-full bg-yellow-400/80 text-background">
                 <Icons.dollarSign className="h-5 w-5"/>
             </div>
@@ -167,7 +167,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">Fan Engagement</CardTitle>
           </CardHeader>
           <CardContent>
-             <div className="text-3xl font-bold">95%</div>
+             {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold">{formatNumber(keyMetrics?.totalMerchOrders)}</div>}
           </CardContent>
         </Card>
       </div>

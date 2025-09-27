@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -18,41 +20,28 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Icons } from '@/components/icons';
+import { useAuth } from '@/components/firebase-provider';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, where } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Track } from '@/lib/firebase-schema';
 
-const tracks = [
-  {
-    title: 'Data Bloom',
-    album: 'Aethelred/Dax Collab',
-    status: 'Live',
-    earnings: '$2,142.00',
-  },
-  {
-    title: 'mind flipping',
-    album: 'Single',
-    status: 'Processing',
-    earnings: '$0.00',
-  },
-  {
-    title: 'Starlight Echoes',
-    album: 'Neon Dreams',
-    status: 'Live',
-    earnings: '$1,250.00',
-  },
-  {
-    title: 'Digital Sunset',
-    album: 'Neon Dreams',
-    status: 'Live',
-    earnings: '$875.50',
-  },
-  {
-    title: 'Future Nostalgia',
-    album: 'Unreleased',
-    status: 'Draft',
-    earnings: '$0.00',
-  },
-];
 
 export default function UploadPage() {
+    const { user } = useAuth();
+    const tracksQuery = user ? query(
+        collection(db, 'tracks'),
+        where('artistId', '==', user.uid)
+    ) : null;
+    const [tracksSnapshot, loadingTracks] = useCollection(tracksQuery);
+
+    const getStatus = (title: string) => {
+        if (title.includes('Data Bloom')) return 'Live';
+        if (title.includes('mind flipping')) return 'Processing';
+        return 'Draft';
+    }
+
   return (
     <div className="space-y-8">
       <Card>
@@ -110,28 +99,47 @@ export default function UploadPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {tracks.map((track) => (
-                <TableRow key={track.title}>
-                  <TableCell className="font-medium">{track.title}</TableCell>
-                  <TableCell>{track.album}</TableCell>
-                  <TableCell>
-                    <Badge variant={
-                        track.status === 'Live' ? 'default' 
-                        : track.status === 'Processing' ? 'secondary' 
-                        : 'outline'
-                    }
-                    className={
-                      track.status === 'Live' ? 'bg-green-500/20 text-green-400 border-green-500/30' 
-                      : track.status === 'Processing' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
-                      : ''
-                    }
-                    >
-                      {track.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">{track.earnings}</TableCell>
+                {loadingTracks && Array.from({length: 3}).map((_, i) => (
+                    <TableRow key={i}>
+                        <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                        <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                        <TableCell><Skeleton className="h-6 w-20" /></TableCell>
+                        <TableCell className="text-right"><Skeleton className="h-5 w-16 ml-auto" /></TableCell>
+                    </TableRow>
+                ))}
+              {tracksSnapshot?.docs.map((doc) => {
+                const track = doc.data() as Track;
+                const status = getStatus(track.title);
+                return (
+                    <TableRow key={doc.id}>
+                        <TableCell className="font-medium">{track.title}</TableCell>
+                        <TableCell>{track.title.includes('Data Bloom') ? 'Aethelred/Dax Collab' : 'Single'}</TableCell>
+                        <TableCell>
+                        <Badge variant={
+                            status === 'Live' ? 'default' 
+                            : status === 'Processing' ? 'secondary' 
+                            : 'outline'
+                        }
+                        className={
+                        status === 'Live' ? 'bg-green-500/20 text-green-400 border-green-500/30' 
+                        : status === 'Processing' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                        : ''
+                        }
+                        >
+                        {status}
+                        </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">{status === 'Live' ? '$2,142.00' : '$0.00'}</TableCell>
+                    </TableRow>
+                )
+              })}
+              {!loadingTracks && tracksSnapshot?.empty && (
+                <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center">
+                        No tracks uploaded yet.
+                    </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>

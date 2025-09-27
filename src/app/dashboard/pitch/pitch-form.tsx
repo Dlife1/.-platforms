@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -21,6 +21,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Icons } from '@/components/icons';
 import type { AutomateDataBackedPitchesOutput } from '@/ai/flows/automate-data-backed-pitches';
 import { useToast } from '@/hooks/use-toast';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
+
 
 const formSchema = z.object({
   artistName: z.string().min(1, 'Artist name is required'),
@@ -35,18 +39,31 @@ export function PitchForm() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AutomateDataBackedPitchesOutput | null>(null);
   const { toast } = useToast();
+  
+  const [debriefReports, loadingDebrief] = useCollection(
+    query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
+  );
+  const latestReport = debriefReports?.docs?.[0]?.data();
+  const pioneerArtist = latestReport?.pioneerCohort?.find((p: any) => p.artistID === 'PA-01');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      artistName: 'Alex Chroma',
+      artistName: '',
       songTitle: 'Starlight Echoes',
       genre: 'Indie Pop / Electronic',
       targetCurator: 'Spotify "Chill Tracks" playlist curator',
       songLink: 'https://open.spotify.com/track/12345xyz',
-      artistBio: 'Alex Chroma is an emerging indie pop artist known for blending dreamy synths with heartfelt vocals. Their music explores themes of love and nostalgia in the digital age.',
+      artistBio: 'An emerging indie pop artist known for blending dreamy synths with heartfelt vocals, exploring themes of love and nostalgia in the digital age.',
     },
   });
+
+  useEffect(() => {
+    if (pioneerArtist) {
+        form.setValue('artistName', pioneerArtist.name);
+    }
+  }, [pioneerArtist, form]);
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
@@ -83,6 +100,16 @@ export function PitchForm() {
           <CardDescription>Provide the necessary information to generate a compelling pitch.</CardDescription>
         </CardHeader>
         <CardContent>
+          {loadingDebrief ? (
+             <div className="space-y-4">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-24 w-full" />
+             </div>
+          ) : (
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField control={form.control} name="artistName" render={({ field }) => (
@@ -139,6 +166,7 @@ export function PitchForm() {
               </Button>
             </form>
           </Form>
+          )}
         </CardContent>
       </Card>
       <div className="md:col-span-2">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -19,6 +19,9 @@ import { getOpportunityAnalysis } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Icons } from '@/components/icons';
 import type { AnalyzeDigitalLandscapeOutput } from '@/ai/flows/analyze-digital-landscape';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
 
 const formSchema = z.object({
   artistName: z.string().min(1, 'Artist name is required'),
@@ -31,15 +34,32 @@ export function OpportunityForm() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AnalyzeDigitalLandscapeOutput | null>(null);
 
+  const [debriefReports, loadingDebrief] = useCollection(
+    query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
+  );
+  const latestReport = debriefReports?.docs?.[0]?.data();
+  const pioneerArtist = latestReport?.pioneerCohort?.find((p: any) => p.artistID === 'PA-01');
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      artistName: 'Alex Chroma',
+      artistName: '',
       musicGenre: 'Indie Pop / Electronic',
-      currentReach: '15k monthly listeners on Spotify, 5k followers on Instagram',
-      recentReleases: 'EP "Neon Dreams" released 2 months ago',
+      currentReach: '',
+      recentReleases: 'EP "mind flipping" released 2 months ago',
     },
   });
+
+  useEffect(() => {
+    if (pioneerArtist && latestReport) {
+        form.reset({
+            artistName: pioneerArtist.name,
+            musicGenre: 'Indie Pop / Electronic',
+            currentReach: `${latestReport.keyMetrics_Pioneer01.monthlyListeners.toLocaleString()} monthly listeners`,
+            recentReleases: 'EP "mind flipping" released 2 months ago',
+        });
+    }
+  }, [pioneerArtist, latestReport, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
@@ -61,66 +81,75 @@ export function OpportunityForm() {
           <CardTitle className="font-headline">Artist Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="artistName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Artist Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Alex Chroma" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="musicGenre"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Music Genre</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Indie Pop" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="currentReach"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Current Reach</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., 15k monthly listeners" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="recentReleases"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Recent Releases</FormLabel>
-                    <FormControl>
-                      <Input placeholder='e.g., EP "Neon Dreams"' {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" disabled={loading} className="w-full">
-                {loading ? 'Analyzing...' : 'Analyze Landscape'}
-                <Icons.opportunities className="ml-2 h-4 w-4" />
-              </Button>
-            </form>
-          </Form>
+          {loadingDebrief ? (
+            <div className="space-y-4">
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+            </div>
+          ) : (
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="artistName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Artist Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Alex Chroma" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="musicGenre"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Music Genre</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Indie Pop" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="currentReach"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Current Reach</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., 15k monthly listeners" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="recentReleases"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Recent Releases</FormLabel>
+                      <FormControl>
+                        <Input placeholder='e.g., EP "Neon Dreams"' {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" disabled={loading} className="w-full">
+                  {loading ? 'Analyzing...' : 'Analyze Landscape'}
+                  <Icons.opportunities className="ml-2 h-4 w-4" />
+                </Button>
+              </form>
+            </Form>
+          )}
         </CardContent>
       </Card>
       <div className="md:col-span-2 space-y-8">
