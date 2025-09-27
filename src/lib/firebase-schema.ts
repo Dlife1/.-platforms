@@ -13,6 +13,9 @@ export const ArtistSchema = z.object({
   spotifyArtistId: z.string().optional(),
   appleMusicArtistId: z.string().optional(),
   youtubeChannelId: z.string().optional(),
+  lastSpotifySync: z.string().optional(),
+  lastAppleMusicSync: z.string().optional(),
+  lastYouTubeSync: z.string().optional(),
 });
 export type Artist = z.infer<typeof ArtistSchema>;
 
