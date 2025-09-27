@@ -11,8 +11,6 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarTitle,
-  SidebarDescription,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
@@ -57,8 +55,6 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
-       <SidebarTitle className="sr-only">Main Menu</SidebarTitle>
-       <SidebarDescription className="sr-only">Sidebar navigation for the main sections of the application.</SidebarDescription>
       <SidebarHeader>
         <Link href="/dashboard" className="flex items-center gap-2">
           <Icons.logo className="w-8 h-8 text-primary" />
