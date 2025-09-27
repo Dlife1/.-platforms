@@ -11,6 +11,8 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarTitle,
+  SidebarDescription,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
@@ -19,7 +21,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '../firebase-provider';
 import { auth } from '@/lib/firebase-client';
 import { Button } from '../ui/button';
-import { LogOut, FileJson } from 'lucide-react';
+import { LogOut, FileJson, Combine } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -30,6 +32,7 @@ const navItems = [
   { href: '/dashboard/profile', icon: Icons.profile, label: 'Impact Profile' },
   { href: '/dashboard/cash-out', icon: Icons.cashOut, label: 'Cash Out' },
   { href: '/dashboard/debrief', icon: FileJson, label: 'Debrief' },
+  { href: '/dashboard/assembler', icon: Combine, label: 'Album Assembler' },
 ];
 
 export default function AppSidebar() {
@@ -54,6 +57,8 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
+       <SidebarTitle className="sr-only">Main Menu</SidebarTitle>
+       <SidebarDescription className="sr-only">Sidebar navigation for the main sections of the application.</SidebarDescription>
       <SidebarHeader>
         <Link href="/dashboard" className="flex items-center gap-2">
           <Icons.logo className="w-8 h-8 text-primary" />

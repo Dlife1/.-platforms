@@ -13,6 +13,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/profile': 'Impact Profile',
   '/dashboard/cash-out': 'Cash Out',
   '/dashboard/debrief': 'Debrief Importer',
+  '/dashboard/assembler': 'ARIA Album Assembler',
 };
 
 export default function AppHeader() {

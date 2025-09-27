@@ -13,6 +13,7 @@ import {
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
 import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
+import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
 import { z } from 'zod';
 
 const opportunitySchema = z.object({
@@ -86,5 +87,14 @@ export async function importDebriefData(input: any) {
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during debrief import.' };
+    }
+}
+
+export async function assembleAlbumAction(input: AssembleAlbumInput) {
+    try {
+        const result = await assembleAlbum(input);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred during album assembly.' };
     }
 }
