@@ -39,7 +39,7 @@ const shazamData = [
   { name: 'Feb', count: 42 },
   { name: 'Mar', count: 21 },
   { name: 'Apr', count: 58 },
-  { name 'May', count: 33 },
+  { name: 'May', count: 33 },
   { name: 'Jun', count: 45 },
 ];
 
