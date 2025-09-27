@@ -1,0 +1,259 @@
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
+import { User } from 'firebase/auth';
+import { doc, setDoc, getDoc, FieldValue } from 'firebase/firestore';
+import { db } from '@/lib/firebase-client';
+import { Artist } from '@/lib/firebase-schema';
+import { useToast } from './use-toast';
+
+declare global {
+  interface Window {
+    MusicKit: any;
+    google: any;
+  }
+}
+
+const SPOTIFY_CLIENT_ID = process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID;
+const APPLE_MUSIC_TOKEN = process.env.NEXT_PUBLIC_APPLE_MUSIC_DEVELOPER_TOKEN;
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+const REDIRECT_URI = typeof window !== 'undefined' ? `${window.location.origin}/dashboard/connections` : '';
+
+// --- PKCE HELPER FUNCTIONS --- //
+const generateRandomString = (length: number) => {
+  const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const values = crypto.getRandomValues(new Uint8Array(length));
+  return Array.from(values).map(x => possible[x % possible.length]).join('');
+};
+
+const sha256 = async (plain: string) => {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(plain);
+  return window.crypto.subtle.digest('SHA-256', data);
+};
+
+const base64encode = (input: ArrayBuffer) => {
+  return btoa(String.fromCharCode(...new Uint8Array(input)))
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+};
+
+export function useThirdPartyAuth(user: User | null, artistData: Artist | undefined) {
+  const [spotifyConnected, setSpotifyConnected] = useState(false);
+  const [appleMusicConnected, setAppleMusicConnected] = useState(false);
+  const [youtubeConnected, setYoutubeConnected] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (artistData) {
+      setSpotifyConnected(!!artistData.spotifyArtistId);
+      setAppleMusicConnected(!!artistData.appleMusicArtistId);
+      setYoutubeConnected(!!artistData.youtubeChannelId);
+    }
+  }, [artistData]);
+
+  // --- GENERAL SYNC FUNCTION --- //
+  const syncToFirestore = useCallback(async (uid: string, data: Partial<Artist>) => {
+    if (!uid || !data) return;
+    const artistRef = doc(db, 'artists', uid);
+    try {
+      const docSnap = await getDoc(artistRef);
+      const currentData = docSnap.exists() ? docSnap.data() as Artist : { monthlyListeners: 0, totalStreams: 0 };
+      
+      const newData: Partial<Artist> = {
+        monthlyListeners: Math.max(currentData.monthlyListeners || 0, data.monthlyListeners || 0),
+        totalStreams: (currentData.totalStreams || 0) + (data.totalStreams || 0),
+      };
+      if (data.spotifyArtistId) newData.spotifyArtistId = data.spotifyArtistId;
+      if (data.lastSpotifySync) newData.lastSpotifySync = data.lastSpotifySync;
+      if (data.appleMusicArtistId) newData.appleMusicArtistId = data.appleMusicArtistId;
+      if (data.lastAppleMusicSync) newData.lastAppleMusicSync = data.lastAppleMusicSync;
+      if (data.youtubeChannelId) newData.youtubeChannelId = data.youtubeChannelId;
+      if (data.lastYouTubeSync) newData.lastYouTubeSync = data.lastYouTubeSync;
+
+      await setDoc(artistRef, newData, { merge: true });
+      toast({ title: 'Sync Successful', description: 'Your data has been updated.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Firestore Sync Failed', description: error.message });
+    }
+  }, [toast]);
+
+  // --- SPOTIFY LOGIC --- //
+  const handleConnectSpotify = async () => {
+    if (!SPOTIFY_CLIENT_ID) {
+        toast({ variant: 'destructive', title: 'Configuration Error', description: 'Spotify client ID is not set.' });
+        return;
+    }
+    setAuthLoading(true);
+    const codeVerifier = generateRandomString(64);
+    const codeChallenge = await generateCodeChallenge(codeVerifier);
+    window.sessionStorage.setItem('spotify_code_verifier', codeVerifier);
+
+    const scope = 'user-read-private user-read-email';
+    const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: SPOTIFY_CLIENT_ID,
+        scope: scope,
+        redirect_uri: REDIRECT_URI,
+        code_challenge_method: 'S256',
+        code_challenge: codeChallenge,
+    });
+
+    window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
+  };
+
+  const exchangeSpotifyCode = useCallback(async (code: string) => {
+    setAuthLoading(true);
+    const codeVerifier = window.sessionStorage.getItem('spotify_code_verifier');
+    if (!codeVerifier || !user) {
+        toast({ variant: 'destructive', title: 'Spotify Auth Error', description: 'Code verifier not found.' });
+        setAuthLoading(false);
+        return;
+    }
+
+    try {
+        const res = await fetch('https://accounts.spotify.com/api/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                client_id: SPOTIFY_CLIENT_ID!,
+                grant_type: 'authorization_code',
+                code,
+                redirect_uri: REDIRECT_URI,
+                code_verifier: codeVerifier,
+            }),
+        });
+
+        const data = await res.json();
+        if (data.error || !data.access_token) throw new Error(data.error_description || 'Failed to get access token.');
+        
+        const meRes = await fetch('https://api.spotify.com/v1/me', {
+            headers: { 'Authorization': `Bearer ${data.access_token}` }
+        });
+        const meData = await meRes.json();
+        if (meData.error) throw new Error(meData.error.message);
+
+        const syncData: Partial<Artist> = {
+            spotifyArtistId: meData.id,
+            monthlyListeners: meData.followers.total, // Spotify API for /me doesn't give monthly listeners
+            totalStreams: 0, // Not available from /me endpoint
+            lastSpotifySync: new Date().toISOString(),
+        };
+
+        await syncToFirestore(user.uid, syncData);
+        setSpotifyConnected(true);
+
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Spotify Sync Failed', description: error.message });
+    } finally {
+        window.sessionStorage.removeItem('spotify_code_verifier');
+        setAuthLoading(false);
+    }
+  }, [user, syncToFirestore, toast]);
+
+  // --- APPLE MUSIC LOGIC --- //
+  const handleConnectAppleMusic = async () => {
+    if (!APPLE_MUSIC_TOKEN) {
+        toast({ variant: 'destructive', title: 'Configuration Error', description: 'Apple Music developer token is not set.' });
+        return;
+    }
+    if (!window.MusicKit) {
+        toast({ variant: 'destructive', title: 'SDK Error', description: 'Apple MusicKit JS not loaded.' });
+        return;
+    }
+    setAuthLoading(true);
+    try {
+        const music = window.MusicKit.configure({
+            developerToken: APPLE_MUSIC_TOKEN,
+            app: { name: 'LinkZ', build: '1.0' },
+        });
+
+        await music.authorize();
+        
+        // MusicKit doesn't directly expose artist ID or stats in the same way.
+        // This would require a more complex server-side implementation with Apple's APIs.
+        // For now, we'll just mark as connected.
+        const syncData: Partial<Artist> = {
+            appleMusicArtistId: 'apple_music_connected', // Placeholder
+            lastAppleMusicSync: new Date().toISOString(),
+        };
+        if(user) await syncToFirestore(user.uid, syncData);
+        setAppleMusicConnected(true);
+
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Apple Music Auth Failed', description: error.message });
+    } finally {
+        setAuthLoading(false);
+    }
+  };
+
+  // --- YOUTUBE LOGIC --- //
+  const handleConnectYouTube = () => {
+    if (!GOOGLE_CLIENT_ID) {
+        toast({ variant: 'destructive', title: 'Configuration Error', description: 'Google client ID is not set.' });
+        return;
+    }
+    if (!window.google?.accounts?.oauth2) {
+        toast({ variant: 'destructive', title: 'SDK Error', description: 'Google Identity Services not loaded.' });
+        return;
+    }
+    setAuthLoading(true);
+    try {
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+            client_id: GOOGLE_CLIENT_ID,
+            scope: 'https://www.googleapis.com/auth/youtube.readonly',
+            callback: async (tokenResponse: any) => {
+                if (tokenResponse.error) {
+                    throw new Error(tokenResponse.error);
+                }
+                const res = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true', {
+                    headers: { 'Authorization': `Bearer ${tokenResponse.access_token}` }
+                });
+                const channelData = await res.json();
+                if (channelData.error) throw new Error(channelData.error.message);
+                if (!channelData.items || channelData.items.length === 0) throw new Error('No YouTube channel found for this account.');
+
+                const stats = channelData.items[0].statistics;
+                const syncData: Partial<Artist> = {
+                    youtubeChannelId: channelData.items[0].id,
+                    monthlyListeners: Math.floor(parseInt(stats.subscriberCount) * 0.1), // Demo estimation
+                    totalStreams: parseInt(stats.viewCount),
+                    lastYouTubeSync: new Date().toISOString(),
+                };
+                if(user) await syncToFirestore(user.uid, syncData);
+                setYoutubeConnected(true);
+                setAuthLoading(false);
+            },
+        });
+        tokenClient.requestAccessToken();
+    } catch(error: any) {
+        toast({ variant: 'destructive', title: 'YouTube Auth Failed', description: error.message });
+        setAuthLoading(false);
+    }
+  };
+
+  // --- HANDLE SPOTIFY CALLBACK --- //
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    const state = urlParams.get('state');
+
+    if (code && !state) { // Assuming Spotify is the only one using a `code` param for now
+      exchangeSpotifyCode(code);
+      // Clean up URL
+      window.history.replaceState({}, '', REDIRECT_URI);
+    }
+  }, [exchangeSpotifyCode]);
+
+  return { 
+    spotifyConnected, 
+    appleMusicConnected, 
+    youtubeConnected,
+    authLoading,
+    handleConnectSpotify,
+    handleConnectAppleMusic,
+    handleConnectYouTube
+  };
+}
