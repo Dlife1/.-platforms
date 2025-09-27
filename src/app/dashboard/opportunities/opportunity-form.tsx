@@ -37,29 +37,31 @@ export function OpportunityForm() {
   const [debriefReports, loadingDebrief] = useCollection(
     query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
   );
-  const latestReport = debriefReports?.docs?.[0]?.data();
-  const pioneerArtist = latestReport?.pioneerCohort?.find((p: any) => p.artistID === 'PA-01');
-
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       artistName: '',
-      musicGenre: 'Indie Pop / Electronic',
+      musicGenre: '',
       currentReach: '',
-      recentReleases: 'EP "mind flipping" released 2 months ago',
+      recentReleases: '',
     },
   });
 
   useEffect(() => {
-    if (pioneerArtist && latestReport) {
+    if (debriefReports && !debriefReports.empty) {
+      const latestReport = debriefReports.docs[0].data();
+      const pioneerArtist = latestReport.pioneerCohort?.find((p: any) => p.artistID === 'PA-01');
+      if (pioneerArtist && latestReport.keyMetrics_Pioneer01) {
         form.reset({
             artistName: pioneerArtist.name,
             musicGenre: 'Indie Pop / Electronic',
             currentReach: `${latestReport.keyMetrics_Pioneer01.monthlyListeners.toLocaleString()} monthly listeners`,
             recentReleases: 'EP "mind flipping" released 2 months ago',
         });
+      }
     }
-  }, [pioneerArtist, latestReport, form]);
+  }, [debriefReports, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
@@ -87,6 +89,7 @@ export function OpportunityForm() {
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full mt-4" />
             </div>
           ) : (
             <Form {...form}>
@@ -185,6 +188,12 @@ export function OpportunityForm() {
               </CardContent>
             </Card>
           </div>
+        )}
+         {!loading && !result && (
+            <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-lg h-full">
+                <Icons.opportunities className="h-12 w-12 text-muted-foreground" />
+                <p className="mt-4 text-muted-foreground">Analysis results will appear here.</p>
+            </div>
         )}
       </div>
     </div>

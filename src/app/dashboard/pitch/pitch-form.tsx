@@ -43,8 +43,6 @@ export function PitchForm() {
   const [debriefReports, loadingDebrief] = useCollection(
     query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
   );
-  const latestReport = debriefReports?.docs?.[0]?.data();
-  const pioneerArtist = latestReport?.pioneerCohort?.find((p: any) => p.artistID === 'PA-01');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,10 +57,14 @@ export function PitchForm() {
   });
 
   useEffect(() => {
-    if (pioneerArtist) {
-        form.setValue('artistName', pioneerArtist.name);
+    if (debriefReports && !debriefReports.empty) {
+        const latestReport = debriefReports.docs[0].data();
+        const pioneerArtist = latestReport.pioneerCohort?.find((p: any) => p.artistID === 'PA-01');
+        if (pioneerArtist) {
+            form.setValue('artistName', pioneerArtist.name);
+        }
     }
-  }, [pioneerArtist, form]);
+  }, [debriefReports, form]);
 
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -108,6 +110,7 @@ export function PitchForm() {
                 <Skeleton className="h-10 w-full" />
                 <Skeleton className="h-10 w-full" />
                 <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-10 w-full mt-4" />
              </div>
           ) : (
           <Form {...form}>
