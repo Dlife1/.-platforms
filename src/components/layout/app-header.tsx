@@ -14,6 +14,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/cash-out': 'Cash Out',
   '/dashboard/debrief': 'Debrief Importer',
   '/dashboard/assembler': 'ARIA Album Assembler',
+  '/dashboard/connections': 'Manage Connections',
 };
 
 export default function AppHeader() {

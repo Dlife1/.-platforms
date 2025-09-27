@@ -10,6 +10,9 @@ export const ArtistSchema = z.object({
   totalStreams: z.number().default(0),
   totalMerchOrders: z.number().default(0),
   availableBalanceUSD: z.number().default(0),
+  spotifyArtistId: z.string().optional(),
+  appleMusicArtistId: z.string().optional(),
+  youtubeChannelId: z.string().optional(),
 });
 export type Artist = z.infer<typeof ArtistSchema>;
 
