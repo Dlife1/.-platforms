@@ -88,7 +88,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
     }
     setAuthLoading(true);
     const codeVerifier = generateRandomString(64);
-    const codeChallenge = await generateCodeChallenge(codeVerifier);
+    const codeChallenge = await sha256(codeVerifier).then(base64encode);
     window.sessionStorage.setItem('spotify_code_verifier', codeVerifier);
 
     const scope = 'user-read-private user-read-email';
