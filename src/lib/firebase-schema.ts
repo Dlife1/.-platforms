@@ -47,3 +47,20 @@ export const MissionSchema = z.object({
   timestamp: z.instanceof(Timestamp),
 });
 export type Mission = z.infer<typeof MissionSchema>;
+
+// youtube_opportunities collection
+export const YouTubeOpportunitySchema = z.object({
+  channelId: z.string(),
+  channelTitle: z.string(),
+  videoId: z.string(),
+  videoTitle: z.string(),
+  videoDescription: z.string(),
+  publishedAt: z.string(),
+  viewCount: z.number(),
+  subscriberCount: z.number(),
+  relevanceScore: z.number(),
+  pitchStatus: z.enum(['Identified', 'Sent', 'Viewed', 'Replied', 'Placed']).default('Identified'),
+  artistId: z.string(),
+  matchedTrackId: z.string(),
+});
+export type YouTubeOpportunity = z.infer<typeof YouTubeOpportunitySchema>;

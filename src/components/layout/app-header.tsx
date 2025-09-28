@@ -15,6 +15,8 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/debrief': 'Debrief Importer',
   '/dashboard/assembler': 'ARIA Album Assembler',
   '/dashboard/connections': 'Manage Connections',
+  '/dashboard/mission-control': 'Mission Control',
+  '/dashboard/studio': 'Studio AI',
 };
 
 export default function AppHeader() {
