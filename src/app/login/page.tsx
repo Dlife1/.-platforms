@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Icons } from '@/components/icons';
@@ -12,13 +13,16 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { auth } from '@/lib/firebase-client';
+import { auth, db } from '@/lib/firebase-client';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
+  User,
 } from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { onUserCreate } from '@/ai/flows/on-user-create';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/firebase-provider';
 import { redirect } from 'next/navigation';
@@ -37,16 +41,44 @@ export default function LoginPage() {
     }
   }, [user, authLoading]);
 
+  const ensureArtistDocument = async (user: User) => {
+    if (!user) return;
+    const artistRef = doc(db, 'artists', user.uid);
+    const docSnap = await getDoc(artistRef);
+
+    if (!docSnap.exists()) {
+      try {
+        await onUserCreate({
+          uid: user.uid,
+          displayName: user.displayName || 'New Artist',
+          email: user.email || '',
+          profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
+        });
+        toast({ title: "Welcome!", description: "Your artist profile has been created." });
+      } catch (error) {
+        console.error("Failed to create artist document:", error);
+        toast({
+          variant: "destructive",
+          title: "Profile Creation Failed",
+          description: "Could not create your artist profile. Please try again.",
+        });
+      }
+    }
+  };
+
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      await ensureArtistDocument(userCredential.user);
       toast({ title: 'Logged in successfully!' });
     } catch (error: any) {
       if (error.code === 'auth/user-not-found') {
         try {
-          await createUserWithEmailAndPassword(auth, email, password);
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          await ensureArtistDocument(userCredential.user);
           toast({ title: 'Account created and logged in!' });
         } catch (signupError: any) {
           toast({
@@ -71,7 +103,8 @@ export default function LoginPage() {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
     try {
-      await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      await ensureArtistDocument(result.user);
       toast({ title: 'Logged in with Google successfully!' });
     } catch (error: any) {
       toast({

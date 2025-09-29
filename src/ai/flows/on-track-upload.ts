@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Processes a new track upload, simulates analysis, and creates documents in Firestore.
@@ -56,6 +57,13 @@ export const onTrackUpload = ai.defineFlow(
     outputSchema: OnTrackUploadOutputSchema,
   },
   async (input) => {
+    // Verify artist exists
+    const artistRef = db.collection('artists').doc(input.artistId);
+    const artistDoc = await artistRef.get();
+    if (!artistDoc.exists) {
+        throw new Error(`Artist with ID ${input.artistId} not found.`);
+    }
+
     const trackDocData = TrackSchema.parse({
         ...input,
         sonicFingerprint: simulateSonicAnalysis(),
