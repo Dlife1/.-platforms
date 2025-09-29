@@ -2,12 +2,11 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Icons } from '@/components/icons';
 import { Wand, Terminal } from 'lucide-react';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function StudioPage() {
   const [text, setText] = useState('');
@@ -37,7 +36,7 @@ export default function StudioPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste your text here... or take a picture of a document."
-          className="h-full w-full resize-none border-0 focus:ring-0 focus-visible:ring-0 text-base p-4"
+          className="h-full w-full resize-none border-0 focus:ring-0 focus-visible:ring-0 text-base p-4 bg-transparent"
         />
       </div>
       <div className="p-4 border-t">

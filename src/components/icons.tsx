@@ -20,6 +20,7 @@ import {
   Rocket,
   Check,
   Star,
+  Wand,
 } from "lucide-react";
 
 export const Icons = {
@@ -38,32 +39,7 @@ export const Icons = {
       <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72" />
     </svg>
   ),
-  wand: (props: SVGProps<SVGSVGElement>) => (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      width="24" 
-      height="24" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-      {...props}
-    >
-        <path d="M15 4V2"/>
-        <path d="M15 16v-2"/>
-        <path d="M11.25 12.5 9 15"/>
-        <path d="M14.06 14.06 15 15"/>
-        <path d="M18 9.5h2"/>
-        <path d="M4 9.5h2"/>
-        <path d="M18.37 5.63 19.8 4.2"/>
-        <path d="M6.34 17.66 4.2 19.8"/>
-        <path d="M19.8 19.8 18.37 18.37"/>
-        <path d="M5.63 5.63 4.2 4.2"/>
-        <path d="M12 22a10 10 0 0 0-8.66-5H12V7a10 10 0 0 0 8.66 5H12v10Z"/>
-    </svg>
-  ),
+  wand: Wand,
   dashboard: LayoutDashboard,
   opportunities: Search,
   pitch: Send,
