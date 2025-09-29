@@ -1,0 +1,112 @@
+{
+  "artists": [
+    {
+      "id": "pO38Monp8hVrG4PkIXkKl7oB2l23",
+      "data": {
+        "displayName": "ZacDWatts",
+        "aliases": [
+          "Zac𝕯ʷ प्रॉब्लमᵃ𝔠ᵗ❦︎ᵗˢ"
+        ],
+        "email": "zacd87@gmail.com",
+        "monthlyListeners": 230150,
+        "totalStreams": 1150000,
+        "totalMerchOrders": 208,
+        "availableBalanceUSD": 2000
+      }
+    },
+    {
+      "id": "aethelred_placeholder_id",
+      "data": {
+        "displayName": "Aethelred",
+        "monthlyListeners": 15000,
+        "totalStreams": 450000
+      }
+    },
+    {
+      "id": "dax_placeholder_id",
+      "data": {
+        "displayName": "Dax",
+        "monthlyListeners": 2500000,
+        "totalStreams": 800000000
+      }
+    },
+    {
+      "id": "bitcrusher_placeholder_id",
+      "data": {
+        "displayName": "Bit-crusher",
+        "monthlyListeners": 5000,
+        "totalStreams": 150000,
+        "availableBalanceUSD": 125000
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "artistId": "pO38Monp8hVrG4PkIXkKl7oB2l23",
+      "title": "past now future",
+      "sonicFingerprint": {
+        "mood": "introspective",
+        "energy": 60,
+        "theme": "time"
+      }
+    },
+    {
+      "artistId": "pO38Monp8hVrG4PkIXkKl7oB2l23",
+      "title": "Neon Dreams",
+      "sonicFingerprint": {
+        "mood": "upbeat",
+        "energy": 80,
+        "theme": "city nights"
+      }
+    },
+    {
+      "artistId": "pO38Monp8hVrG4PkIXkKl7oB2l23",
+      "title": "Starlight Echoes",
+      "sonicFingerprint": {
+        "mood": "dreamy",
+        "energy": 50,
+        "theme": "space"
+      }
+    },
+    {
+      "artistId": "pO38Monp8hVrG4PkIXkKl7oB2l23",
+      "title": "Digital Sunset",
+      "sonicFingerprint": {
+        "mood": "chill",
+        "energy": 40,
+        "theme": "nostalgia"
+      }
+    },
+    {
+      "artistId": "aethelred_placeholder_id",
+      "title": "Data Bloom",
+      "sonicFingerprint": {
+        "mood": "ethereal",
+        "energy": 70,
+        "theme": "nature"
+      }
+    },
+    {
+      "artistId": "dax_placeholder_id",
+      "title": "Flow State",
+      "sonicFingerprint": {
+        "mood": "energetic",
+        "energy": 90,
+        "theme": "motivation"
+      }
+    },
+    {
+      "artistId": "bitcrusher_placeholder_id",
+      "title": "Dimension 2",
+      "sonicFingerprint": {
+        "mood": "aggressive",
+        "energy": 95,
+        "theme": "cyberpunk"
+      }
+    }
+  ],
+  "images": {
+    "worldMap": "https://picsum.photos/seed/map-dark/1200/600",
+    "artistBanner": "https://picsum.photos/seed/banner/1200/400"
+  }
+}

@@ -16,6 +16,7 @@ import { collection, query, where, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
 import { Skeleton } from "@/components/ui/skeleton";
 import { Mission } from "@/lib/firebase-schema";
+import seedData from '@/lib/placeholder-images.json';
 
 const FeedItem = ({ icon: Icon, text, time }: { icon: Icon, text: string, time: string }) => (
     <div className="flex items-start gap-4">
@@ -93,7 +94,7 @@ export default function ProfilePage() {
       <Card className="overflow-hidden">
         <div className="h-48 w-full bg-gradient-to-r from-primary to-accent">
             <Image
-                src="https://picsum.photos/seed/banner/1200/400"
+                src={seedData.images.artistBanner}
                 alt="Artist banner"
                 width={1200}
                 height={400}

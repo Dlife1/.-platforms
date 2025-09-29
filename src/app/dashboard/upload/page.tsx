@@ -39,6 +39,10 @@ export default function UploadPage() {
     const getStatus = (title: string) => {
         if (title.includes('Data Bloom')) return 'Live';
         if (title.includes('mind flipping')) return 'Processing';
+        if (title.includes('past now future')) return 'Live';
+        if (title.includes('Neon Dreams')) return 'Live';
+        if (title.includes('Starlight Echoes')) return 'Processing';
+        if (title.includes('Digital Sunset')) return 'Draft';
         return 'Draft';
     }
 
@@ -113,7 +117,7 @@ export default function UploadPage() {
                 return (
                     <TableRow key={doc.id}>
                         <TableCell className="font-medium">{track.title}</TableCell>
-                        <TableCell>{track.title.includes('Data Bloom') ? 'Aethelred/Dax Collab' : 'Single'}</TableCell>
+                        <TableCell>{track.title.includes('Data Bloom') ? 'Aethelred/Dax Collab' : 'SYNAPTIC STATIC'}</TableCell>
                         <TableCell>
                         <Badge variant={
                             status === 'Live' ? 'default' 

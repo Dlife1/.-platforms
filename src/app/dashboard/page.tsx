@@ -26,6 +26,8 @@ import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Star } from 'lucide-react';
+import seedData from '@/lib/placeholder-images.json';
+
 
 const listenerData = [
     { name: 'Jan', value: 30000 },
@@ -225,7 +227,7 @@ export default function DashboardPage() {
           <CardContent>
             <div className="aspect-video w-full overflow-hidden rounded-lg border border-primary/20 relative">
               <Image
-                src="https://picsum.photos/seed/map-dark/1200/600"
+                src={seedData.images.worldMap}
                 alt="Live listener map"
                 width={1200}
                 height={600}
