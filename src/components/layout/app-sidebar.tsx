@@ -34,6 +34,7 @@ const navItems = [
   { href: '/dashboard/mission-control', icon: Rocket, label: 'Mission Control' },
   { href: '/dashboard/debrief', icon: FileJson, label: 'Debrief' },
   { href: '/dashboard/studio', icon: Wand, label: 'Studio AI' },
+  { href: '/dashboard/gemini-extension', icon: Icons.gemini, label: 'Gemini Extension' },
 ];
 
 export default function AppSidebar() {
@@ -102,3 +103,5 @@ export default function AppSidebar() {
     </Sidebar>
   );
 }
+
+    

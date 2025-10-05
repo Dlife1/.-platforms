@@ -17,6 +17,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/connections': 'Manage Connections',
   '/dashboard/mission-control': 'Mission Control',
   '/dashboard/studio': 'Studio AI',
+  '/dashboard/gemini-extension': 'Gemini Extension',
 };
 
 export default function AppHeader() {
@@ -32,3 +33,5 @@ export default function AppHeader() {
     </header>
   );
 }
+
+    

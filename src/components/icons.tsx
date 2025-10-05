@@ -21,6 +21,7 @@ import {
   Check,
   Star,
   Wand,
+  Gem,
 } from "lucide-react";
 
 export const Icons = {
@@ -39,6 +40,7 @@ export const Icons = {
       <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72" />
     </svg>
   ),
+  gemini: Gem,
   wand: Wand,
   dashboard: LayoutDashboard,
   opportunities: Search,
@@ -104,3 +106,5 @@ export const Icons = {
 };
 
 export type Icon = LucideIcon;
+
+    
