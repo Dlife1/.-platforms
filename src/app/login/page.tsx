@@ -29,8 +29,8 @@ import { redirect } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('pioneer-01@linkz.ai');
-  const [password, setPassword] = useState('password');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const { user, loading: authLoading } = useAuth();
@@ -50,8 +50,8 @@ export default function LoginPage() {
       try {
         await onUserCreate({
           uid: user.uid,
-          displayName: user.displayName || 'Zac𝕯ʷ प्रॉब्लमᵃ𝔠ᵗ❦︎ᵗˢ',
-          email: user.email || 'pioneer-01@linkz.ai',
+          displayName: user.displayName || 'New Artist',
+          email: user.email || 'no-email@linkz.ai',
           profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
         });
         toast({ title: "Welcome!", description: "Your artist profile has been created." });
