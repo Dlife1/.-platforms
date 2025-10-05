@@ -128,12 +128,12 @@ export function CashOutForm() {
       <Card className="max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="font-headline">Withdraw Your Earnings</CardTitle>
-          <CardDescription>
+          <CardDescription asChild>
             <div className="text-sm text-muted-foreground">
-                Your current available balance is
+                Your current available balance is{' '}
                 {artistLoading ? 
                     <Skeleton className="h-5 w-24 inline-block ml-1" /> :
-                    <span className="font-bold text-primary"> ${availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                    <span className="font-bold text-primary">${availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                 }.
             </div>
           </CardDescription>

@@ -21,8 +21,9 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { Icons } from '@/components/icons';
-import { useCollection } from 'react-firebase-hooks/firestore';
-import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { useAuth } from '@/components/firebase-provider';
+import { useDocumentData } from 'react-firebase-hooks/firestore';
+import { doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Star } from 'lucide-react';
@@ -91,12 +92,9 @@ const CustomBar = (props: any) => {
 };
 
 export default function DashboardPage() {
-  const [debriefReports, loading, error] = useCollection(
-    query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
-  );
-
-  const latestReport = debriefReports?.docs?.[0]?.data();
-  const keyMetrics = latestReport?.keyMetrics_Pioneer01;
+  const { user } = useAuth();
+  const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+  const [artistData, loading, error] = useDocumentData(artistDocRef);
   
   const formatNumber = (value?: number) => {
     if (value === undefined || value === null) return '0';
@@ -150,7 +148,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">Instant Earnings</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center gap-2">
-            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold text-primary">{formatCurrency(keyMetrics?.combinedRevenueUSD)}</div>}
+            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold text-primary">{formatCurrency(artistData?.availableBalanceUSD)}</div>}
             <div className="flex items-center justify-center h-8 w-8 rounded-full bg-yellow-400/80 text-background">
                 <Icons.dollarSign className="h-5 w-5"/>
             </div>
@@ -161,7 +159,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">Global Plays</CardTitle>
           </CardHeader>
           <CardContent>
-            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold">{formatNumber(keyMetrics?.totalStreams)}</div> }
+            {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold">{formatNumber(artistData?.totalStreams)}</div> }
           </CardContent>
         </Card>
         <Card className="bg-card/50 border-primary/20 backdrop-blur-sm">
@@ -169,7 +167,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">Fan Engagement</CardTitle>
           </CardHeader>
           <CardContent>
-             {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold">{formatNumber(keyMetrics?.totalMerchOrders)}</div>}
+             {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold">{formatNumber(artistData?.totalMerchOrders)}</div>}
           </CardContent>
         </Card>
       </div>
@@ -178,7 +176,7 @@ export default function DashboardPage() {
           <Card className="bg-card/50 border-primary/20 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className="text-sm font-medium text-muted-foreground">Monthly Listeners</CardTitle>
-                 {loading ? <Skeleton className="h-6 w-1/4" /> : <p className="text-xl font-bold">{formatNumber(keyMetrics?.monthlyListeners)}</p>}
+                 {loading ? <Skeleton className="h-6 w-1/4" /> : <p className="text-xl font-bold">{formatNumber(artistData?.monthlyListeners)}</p>}
             </CardHeader>
             <CardContent className="h-40">
                 <ResponsiveContainer width="100%" height="100%">
