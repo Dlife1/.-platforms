@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const AutomateDataBackedPitchesInputSchema = z.object({
+export const AutomateDataBackedPitchesInputSchema = z.object({
   artistName: z.string().describe('The name of the artist.'),
   songTitle: z.string().describe('The title of the song.'),
   genre: z.string().describe('The genre of the song.'),
@@ -53,7 +53,7 @@ const prompt = ai.definePrompt({
   Playlist Add Data: {{{playlistAddData}}}
   Shazam Data: {{{shazamData}}}
 
-  Ensure the pitch is concise, persuasive, and highlights the song's potential value to the curator's playlist or audience. Emphasize that the artist retains 100% ownership of their rights.
+  Ensure the pitch is concise, persuasive, and highlights the song's potential value to the curator's audience. Emphasize that the artist retains 100% ownership of their rights.
 
   Pitch:`, 
 });
