@@ -41,7 +41,7 @@ export default function LoginPage() {
     }
   }, [user, authLoading]);
 
-  const ensureArtistDocument = async (user: User) => {
+  const ensureArtistDocument = async (user: User | null) => {
     if (!user) return;
     const artistRef = doc(db, 'artists', user.uid);
     const docSnap = await getDoc(artistRef);

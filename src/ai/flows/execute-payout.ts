@@ -39,7 +39,7 @@ export const executePayout = ai.defineFlow(
         inputSchema: ExecutePayoutInputSchema,
         outputSchema: ExecutePayoutOutputSchema,
     },
-    async ({ artistId, amount }) => {
+    async ({ artistId, amount, recipient }) => {
         const artistRef = db.collection('artists').doc(artistId);
 
         return db.runTransaction(async (transaction) => {
@@ -58,14 +58,20 @@ export const executePayout = ai.defineFlow(
                 availableBalanceUSD: newBalance
             });
             
-            // Log the transaction
-            const transactionId = `txn_live_ap2_${Date.now()}`;
-            await db.collection('transactions').add({
+            // Log the transaction with more detail
+            const transactionRef = db.collection('transactions').doc();
+            const transactionId = transactionRef.id;
+
+            transaction.set(transactionRef, {
                 artistId,
+                recipient,
                 amount,
+                currency: 'USD',
                 type: 'payout',
                 status: 'completed',
-                transactionId,
+                transactionId: `txn_live_ap2_${Date.now()}`,
+                platformFee: 0, // Payouts don't have a platform fee in this model
+                netAmount: amount,
                 timestamp: FieldValue.serverTimestamp(),
             });
 
