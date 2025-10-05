@@ -31,6 +31,16 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  webpack: (config) => {
+    config.watchOptions.ignored = [
+      ...config.watchOptions.ignored,
+      '**/firebase.json',
+      '**/firestore.rules',
+      '**/storage.rules',
+      '**/apphosting.yaml',
+    ];
+    return config;
+  },
 };
 
 export default nextConfig;
