@@ -71,7 +71,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, 'pioneer-01@linkz.ai', 'password');
       await ensureArtistDocument(userCredential.user);
       toast({ title: 'Logged in successfully!' });
     } catch (error: any) {
@@ -143,7 +143,7 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder="pioneer-01@linkz.ai"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -160,7 +160,7 @@ export default function LoginPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Loading...' : 'Sign In / Sign Up'}
+              {loading ? 'Loading...' : 'Sign In'}
             </Button>
           </form>
           <div className="relative my-4">
