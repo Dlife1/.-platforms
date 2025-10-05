@@ -149,9 +149,11 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="flex items-center gap-2">
             {loading ? <Skeleton className="h-8 w-3/4" /> : <div className="text-3xl font-bold text-primary">{formatCurrency(artistData?.availableBalanceUSD)}</div>}
-            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-yellow-400/80 text-background">
-                <Icons.dollarSign className="h-5 w-5"/>
-            </div>
+            {!loading && (
+              <div className="flex items-center justify-center h-8 w-8 rounded-full bg-yellow-400/80 text-background">
+                  <Icons.dollarSign className="h-5 w-5"/>
+              </div>
+            )}
           </CardContent>
         </Card>
         <Card className="bg-card/50 border-primary/20 backdrop-blur-sm">
