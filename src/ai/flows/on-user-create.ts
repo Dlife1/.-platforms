@@ -9,7 +9,9 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import * as admin from 'firebase-admin';
-import { ArtistSchema } from '@/lib/firebase-schema';
+import { Artist, ArtistSchema } from '@/lib/firebase-schema';
+import seedData from '@/lib/placeholder-images.json';
+
 
 if (!admin.apps.length) {
     admin.initializeApp({
@@ -33,13 +35,29 @@ export const onUserCreate = ai.defineFlow(
     outputSchema: z.void(),
   },
   async ({ uid, ...rest }) => {
-    const artistData: Artist = {
-      ...rest,
-      monthlyListeners: 0,
-      totalStreams: 0,
-      totalMerchOrders: 0,
-      availableBalanceUSD: 0,
-    };
+    let artistData: Omit<Artist, 'uid'>;
+
+    // Check if the user is the pioneer artist
+    if (rest.email === 'pioneer-01@linkz.ai') {
+        const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
+        artistData = {
+            ...rest,
+            displayName: pioneerData?.displayName || rest.displayName,
+            monthlyListeners: pioneerData?.monthlyListeners || 0,
+            totalStreams: pioneerData?.totalStreams || 0,
+            totalMerchOrders: pioneerData?.totalMerchOrders || 0,
+            availableBalanceUSD: pioneerData?.availableBalanceUSD || 0,
+        };
+    } else {
+        // Default data for any other new user
+        artistData = {
+          ...rest,
+          monthlyListeners: 0,
+          totalStreams: 0,
+          totalMerchOrders: 0,
+          availableBalanceUSD: 0,
+        };
+    }
 
     // Validate data with Zod schema before setting
     const parsedData = ArtistSchema.parse(artistData);
