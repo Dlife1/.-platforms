@@ -71,11 +71,11 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, 'pioneer-01@linkz.ai', 'password');
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
       await ensureArtistDocument(userCredential.user);
       toast({ title: 'Logged in successfully!' });
     } catch (error: any) {
-      if (error.code === 'auth/user-not-found') {
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         try {
           const userCredential = await createUserWithEmailAndPassword(auth, email, password);
           await ensureArtistDocument(userCredential.user);
@@ -155,6 +155,7 @@ export default function LoginPage() {
                 id="password"
                 type="password"
                 required
+                placeholder="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
