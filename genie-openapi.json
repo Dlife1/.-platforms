@@ -1,0 +1,113 @@
+
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "LinkZ AI Music Platform",
+    "version": "1.0.0",
+    "description": "API for interacting with the LinkZ platform's AI capabilities."
+  },
+  "servers": [
+    {
+      "url": "https://<YOUR_APP_URL>/api/genie"
+    }
+  ],
+  "paths": {
+    "/": {
+      "post": {
+        "summary": "Invoke Genkit Flow",
+        "description": "Executes a specified Genkit flow with the provided input.",
+        "operationId": "invokeFlow",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowInvocation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FlowInvocation": {
+        "type": "object",
+        "properties": {
+          "flowId": {
+            "type": "string",
+            "description": "The ID of the flow to invoke.",
+            "enum": [
+              "analyzeDigitalLandscapeFlow",
+              "getTailoredSuggestionsFromARIAFlow",
+              "automateDataBackedPitchesFlow",
+              "assembleAlbum"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "description": "The input data for the flow."
+          }
+        },
+        "required": ["flowId", "data"]
+      },
+      "AnalyzeDigitalLandscapeInput": {
+        "type": "object",
+        "properties": {
+          "artistName": { "type": "string" },
+          "musicGenre": { "type": "string" },
+          "currentReach": { "type": "string" },
+          "recentReleases": { "type": "string" }
+        },
+        "required": ["artistName", "musicGenre", "currentReach", "recentReleases"]
+      },
+      "GetTailoredSuggestionsFromARIAInput": {
+        "type": "object",
+        "properties": {
+          "artistMusicalStyle": { "type": "string" },
+          "artistPreferences": { "type": "string" },
+          "desiredMood": { "type": "string" }
+        },
+        "required": ["artistMusicalStyle", "artistPreferences", "desiredMood"]
+      },
+      "AutomateDataBackedPitchesInput": {
+        "type": "object",
+        "properties": {
+          "artistName": { "type": "string" },
+          "songTitle": { "type": "string" },
+          "genre": { "type": "string" },
+          "targetCurator": { "type": "string" },
+          "songLink": { "type": "string", "format": "uri" },
+          "artistBio": { "type": "string" },
+          "listenerMapData": { "type": "string" },
+          "playlistAddData": { "type": "string" },
+          "shazamData": { "type": "string" }
+        },
+        "required": ["artistName", "songTitle", "genre", "targetCurator", "songLink", "artistBio"]
+      },
+      "AssembleAlbumInput": {
+        "type": "object",
+        "properties": {
+          "trackIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["trackIds"]
+      }
+    }
+  }
+}
