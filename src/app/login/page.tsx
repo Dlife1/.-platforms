@@ -27,6 +27,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/firebase-provider';
 import { redirect } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
+import seedData from '@/lib/placeholder-images.json';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -46,7 +47,22 @@ export default function LoginPage() {
     const artistRef = doc(db, 'artists', user.uid);
     const docSnap = await getDoc(artistRef);
 
-    if (!docSnap.exists()) {
+    // For the pioneer artist, always ensure their data is seeded correctly on login.
+    if (user.email === 'pioneer-01@linkz.ai') {
+        const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
+        if (pioneerData) {
+            await setDoc(artistRef, {
+                displayName: user.displayName || pioneerData.displayName,
+                email: user.email,
+                profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
+                monthlyListeners: pioneerData.monthlyListeners,
+                totalStreams: pioneerData.totalStreams,
+                totalMerchOrders: pioneerData.totalMerchOrders,
+                availableBalanceUSD: pioneerData.availableBalanceUSD,
+            }, { merge: true });
+             console.log("Pioneer artist data seeded/updated.");
+        }
+    } else if (!docSnap.exists()) {
       try {
         await onUserCreate({
           uid: user.uid,
