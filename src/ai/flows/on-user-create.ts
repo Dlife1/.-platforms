@@ -38,7 +38,7 @@ export const onUserCreate = ai.defineFlow(
     let artistData: Omit<Artist, 'uid'>;
 
     // Check if the user is the pioneer artist
-    if (rest.email === 'pioneer-01@linkz.ai') {
+    if (rest.email === 'zacd87@gmail.com') {
         const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
         artistData = {
             ...rest,

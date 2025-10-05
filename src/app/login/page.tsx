@@ -48,7 +48,7 @@ export default function LoginPage() {
     const docSnap = await getDoc(artistRef);
 
     // For the pioneer artist, always ensure their data is seeded correctly on login.
-    if (user.email === 'pioneer-01@linkz.ai') {
+    if (user.email === 'zacd87@gmail.com') {
         const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
         if (pioneerData) {
             await setDoc(artistRef, {
@@ -132,7 +132,7 @@ export default function LoginPage() {
     setLoading(false);
   };
   
-  if (authLoading || user) {
+  if (authLoading) {
      return (
         <div className="w-screen h-screen flex items-center justify-center">
             <Skeleton className="h-full w-full" />
@@ -159,7 +159,7 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="pioneer-01@linkz.ai"
+                placeholder="artist@example.com"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
