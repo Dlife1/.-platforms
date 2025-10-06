@@ -16,23 +16,28 @@ const firebaseConfig = {
 // Check if all necessary Firebase config values are present
 const isFirebaseConfigValid = 
     firebaseConfig.apiKey &&
+    !firebaseConfig.apiKey.startsWith('AIza') && // Check against the placeholder start
     firebaseConfig.authDomain &&
-    firebaseConfig.projectId &&
-    firebaseConfig.storageBucket &&
-    firebaseConfig.messagingSenderId &&
-    firebaseConfig.appId &&
-    firebaseConfig.apiKey !== 'YOUR_FIREBASE_API_KEY'; // Also check against placeholder
+    firebaseConfig.projectId;
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
 
+// Only initialize if the config is valid
 if (isFirebaseConfigValid) {
-    app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    if (app) {
-        auth = getAuth(app);
-        db = getFirestore(app);
+    try {
+        app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        if (app) {
+            auth = getAuth(app);
+            db = getFirestore(app);
+        }
+    } catch (e) {
+        console.error("Firebase initialization failed:", e);
     }
+} else {
+    // This will help in debugging if the config is still not valid
+    console.error("Firebase configuration is invalid. Please check your environment variables.", firebaseConfig);
 }
 
 export { app, auth, db };
