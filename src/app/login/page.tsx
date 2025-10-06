@@ -154,9 +154,11 @@ export default function LoginPage() {
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle className="text-destructive">Configuration Error</CardTitle>
+            <CardDescription>Firebase is not configured correctly.</CardDescription>
           </CardHeader>
           <CardContent>
-            <p>Firebase has not been configured correctly. Please provide the necessary environment variables to connect to your Firebase project.</p>
+            <p>The Firebase client could not be initialized. This is likely because the necessary environment variables are missing or incorrect.</p>
+            <p className="mt-4">Please ensure your <code className="bg-muted p-1 rounded-sm text-sm">.env.local</code> file contains all the required <code className="bg-muted p-1 rounded-sm text-sm">NEXT_PUBLIC_FIREBASE_*</code> variables.</p>
           </CardContent>
         </Card>
       </div>

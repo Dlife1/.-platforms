@@ -1,8 +1,8 @@
 "use client";
 
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
+import { getAuth, type Auth } from "firebase/auth";
+import { getFirestore, type Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,15 +14,25 @@ const firebaseConfig = {
 };
 
 // Check if all necessary Firebase config values are present
-const isFirebaseConfigValid = firebaseConfig.apiKey &&
-  firebaseConfig.authDomain &&
-  firebaseConfig.projectId &&
-  firebaseConfig.storageBucket &&
-  firebaseConfig.messagingSenderId &&
-  firebaseConfig.appId;
+const isFirebaseConfigValid = 
+    firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.storageBucket &&
+    firebaseConfig.messagingSenderId &&
+    firebaseConfig.appId &&
+    firebaseConfig.apiKey !== 'YOUR_FIREBASE_API_KEY'; // Also check against placeholder
 
-const app = getApps().length ? getApp() : (isFirebaseConfigValid ? initializeApp(firebaseConfig) : null);
-const auth = app ? getAuth(app) : null;
-const db = app ? getFirestore(app) : null;
+let app: FirebaseApp | null = null;
+let auth: Auth | null = null;
+let db: Firestore | null = null;
+
+if (isFirebaseConfigValid) {
+    app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    if (app) {
+        auth = getAuth(app);
+        db = getFirestore(app);
+    }
+}
 
 export { app, auth, db };
