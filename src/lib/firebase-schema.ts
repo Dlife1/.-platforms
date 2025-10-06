@@ -6,6 +6,7 @@ export const ArtistSchema = z.object({
   displayName: z.string(),
   email: z.string().email(),
   profilePicture: z.string().url(),
+  website: z.string().url().optional(),
   monthlyListeners: z.number().default(0),
   totalStreams: z.number().default(0),
   totalMerchOrders: z.number().default(0),

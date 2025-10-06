@@ -1,6 +1,7 @@
 'use client';
 
 import Image from "next/image";
+import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Card,
@@ -11,12 +12,13 @@ import {
 } from "@/components/ui/card";
 import { Icons, Icon } from "@/components/icons";
 import { useAuth } from "@/components/firebase-provider";
-import { useCollection } from 'react-firebase-hooks/firestore';
-import { collection, query, where, orderBy, limit } from 'firebase/firestore';
+import { useCollection, useDocumentData } from 'react-firebase-hooks/firestore';
+import { collection, query, where, orderBy, limit, doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
 import { Skeleton } from "@/components/ui/skeleton";
-import { Mission } from "@/lib/firebase-schema";
+import { Mission, Artist } from "@/lib/firebase-schema";
 import seedData from '@/lib/placeholder-images.json';
+import { Globe } from "lucide-react";
 
 const FeedItem = ({ icon: Icon, text, time }: { icon: Icon, text: string, time: string }) => (
     <div className="flex items-start gap-4">
@@ -68,8 +70,10 @@ export default function ProfilePage() {
     orderBy('timestamp', 'desc'),
     limit(5)
   ) : null;
-
   const [missionsSnapshot, loadingMissions] = useCollection(missionsQuery);
+  
+  const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+  const [artistData, loadingArtist] = useDocumentData(artistDocRef);
 
   const getInitials = (name?: string | null) => {
     if (!name) return '';
@@ -88,6 +92,8 @@ export default function ProfilePage() {
       if (mission.title.includes('Launch')) return 25;
       return 0;
   }
+  
+  const artist = artistData as Artist | undefined;
 
   return (
     <div className="space-y-8">
@@ -110,7 +116,18 @@ export default function ProfilePage() {
                 </Avatar>
                 <div>
                     <h1 className="text-3xl font-headline font-bold">{user?.displayName}</h1>
-                    <p className="text-muted-foreground">{user?.email}</p>
+                    <div className="flex items-center gap-4 text-muted-foreground">
+                        <p>{user?.email}</p>
+                        {artist?.website && (
+                           <>
+                             <span className="text-xs">&#9679;</span>
+                             <Link href={artist.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                                <Globe className="h-4 w-4" />
+                                <span>{artist.website.replace(/^(https?:\/\/)/, '')}</span>
+                            </Link>
+                           </>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

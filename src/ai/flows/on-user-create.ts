@@ -43,6 +43,7 @@ export const onUserCreate = ai.defineFlow(
         artistData = {
             ...rest,
             displayName: pioneerData?.displayName || rest.displayName,
+            website: 'https://zacdwatts.com',
             monthlyListeners: pioneerData?.monthlyListeners || 0,
             totalStreams: pioneerData?.totalStreams || 0,
             totalMerchOrders: pioneerData?.totalMerchOrders || 0,
