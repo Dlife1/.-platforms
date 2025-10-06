@@ -14,22 +14,8 @@ const firebaseConfig = {
     measurementId: "G-A1B2C3D4E5"
 };
 
-let app: FirebaseApp;
-let auth: Auth;
-let db: Firestore;
-
-try {
-    app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
-} catch (e) {
-    console.error("Firebase initialization failed:", e);
-    // @ts-ignore
-    app = null;
-    // @ts-ignore
-    auth = null;
-    // @ts-ignore
-    db = null;
-}
+const app: FirebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth: Auth = getAuth(app);
+const db: Firestore = getFirestore(app);
 
 export { app, auth, db };
