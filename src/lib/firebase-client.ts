@@ -16,7 +16,6 @@ const firebaseConfig = {
 // Check if all necessary Firebase config values are present
 const isFirebaseConfigValid = 
     firebaseConfig.apiKey &&
-    !firebaseConfig.apiKey.startsWith('AIza') && // Check against the placeholder start
     firebaseConfig.authDomain &&
     firebaseConfig.projectId;
 
