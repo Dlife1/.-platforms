@@ -20,13 +20,11 @@ import {
   signInWithPopup,
   User,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { onUserCreate } from '@/ai/flows/on-user-create';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/firebase-provider';
 import { redirect } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
-import seedData from '@/lib/placeholder-images.json';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -41,45 +39,6 @@ export default function LoginPage() {
     }
   }, [user, authLoading]);
 
-  const ensureArtistDocument = async (user: User) => {
-    if (!db) return;
-    const artistRef = doc(db, 'artists', user.uid);
-    const docSnap = await getDoc(artistRef);
-
-    if (user.email === 'zacd87@gmail.com') {
-        const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
-        if (pioneerData) {
-            await setDoc(artistRef, {
-                displayName: user.displayName || pioneerData.displayName,
-                email: user.email,
-                profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
-                monthlyListeners: pioneerData.monthlyListeners,
-                totalStreams: pioneerData.totalStreams,
-                totalMerchOrders: pioneerData.totalMerchOrders,
-                availableBalanceUSD: pioneerData.availableBalanceUSD,
-            }, { merge: true });
-        }
-    } else if (!docSnap.exists()) {
-      try {
-        await onUserCreate({
-          uid: user.uid,
-          displayName: user.displayName || email.split('@')[0],
-          email: user.email || 'no-email@linkz.ai',
-          profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
-        });
-        toast({ title: "Welcome!", description: "Your artist profile has been created." });
-      } catch (error) {
-        console.error("Failed to create artist document:", error);
-        toast({
-          variant: "destructive",
-          title: "Profile Creation Failed",
-          description: "Could not create your artist profile. Please try again.",
-        });
-      }
-    }
-  };
-
-
   const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (!auth) {
@@ -88,8 +47,7 @@ export default function LoginPage() {
     }
     setLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      await ensureArtistDocument(userCredential.user);
+      await signInWithEmailAndPassword(auth, email, password);
       toast({ title: 'Logged in successfully!' });
     } catch (error: any) {
       toast({
@@ -110,7 +68,12 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      await ensureArtistDocument(userCredential.user);
+      await onUserCreate({
+        uid: userCredential.user.uid,
+        displayName: userCredential.user.displayName || email.split('@')[0],
+        email: userCredential.user.email || 'no-email@linkz.ai',
+        profilePicture: userCredential.user.photoURL || `https://avatar.vercel.sh/${userCredential.user.uid}.png`,
+      });
       toast({ title: 'Account created and logged in!' });
     } catch (error: any) {
        toast({
@@ -132,7 +95,14 @@ export default function LoginPage() {
     provider.setCustomParameters({ prompt: 'select_account' });
     try {
       const result = await signInWithPopup(auth, provider);
-      await ensureArtistDocument(result.user);
+      // Let the onUserCreate flow handle document creation if it doesn't exist
+      // The logic for this is now fully encapsulated on the server-side flow
+      await onUserCreate({
+          uid: result.user.uid,
+          displayName: result.user.displayName || email.split('@')[0],
+          email: result.user.email || 'no-email@linkz.ai',
+          profilePicture: result.user.photoURL || `https://avatar.vercel.sh/${result.user.uid}.png`,
+      });
       toast({ title: 'Logged in with Google successfully!' });
     } catch (error: any) {
       toast({
