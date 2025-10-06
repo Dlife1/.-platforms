@@ -268,3 +268,5 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
     handleConnectYouTube
   };
 }
+
+    
