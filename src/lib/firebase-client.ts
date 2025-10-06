@@ -14,8 +14,7 @@ const firebaseConfig = {
 };
 
 // Check if all necessary Firebase config values are present
-const isFirebaseConfigValid = 
-    firebaseConfig.apiKey;
+const isFirebaseConfigValid = firebaseConfig.apiKey && firebaseConfig.apiKey.startsWith('AIza');
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
@@ -34,7 +33,7 @@ if (isFirebaseConfigValid) {
     }
 } else {
     // This will help in debugging if the config is still not valid
-    console.error("Firebase configuration is invalid. Please check your environment variables.", firebaseConfig);
+    console.error("Firebase configuration is invalid. Please check your environment variables.", { apiKey: firebaseConfig.apiKey ? 'Exists' : 'Missing' });
 }
 
 export { app, auth, db };
