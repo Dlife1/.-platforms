@@ -7,7 +7,7 @@ import { FirebaseProvider } from '@/components/firebase-provider';
 
 export const metadata: Metadata = {
   title: 'LinkZ: AI Music Platform',
-  description: 'The AI-powered platform for ambitious artists.',
+  description: 'Your all-in-one platform for independent artists. LinkZ uses AI to find opportunities, generate pitches, and manage your music, all while you retain 100% ownership.',
 };
 
 const inter = Inter({
