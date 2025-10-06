@@ -1,7 +1,7 @@
-import type {Config} from 'tailwindcss';
-
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-    // Note: The `env` block is removed to allow Next.js to handle .env.local automatically.
+  // Note: `env` is not needed here.
+  // Next.js automatically handles variables prefixed with NEXT_PUBLIC_ from .env.local
 };
 
 export default nextConfig;
