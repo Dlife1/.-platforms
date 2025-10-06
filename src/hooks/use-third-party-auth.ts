@@ -18,7 +18,7 @@ declare global {
 const SPOTIFY_CLIENT_ID = process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID;
 const APPLE_MUSIC_TOKEN = process.env.NEXT_PUBLIC_APPLE_MUSIC_DEVELOPER_TOKEN;
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-const REDIRECT_URI = typeof window !== 'undefined' ? `${window.location.origin}/dashboard/connections` : '';
+const REDIRECT_URI = process.env.NEXT_PUBLIC_REDIRECT_URI;
 
 // --- PKCE HELPER FUNCTIONS --- //
 const generateRandomString = (length: number) => {
@@ -78,8 +78,8 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
 
   // --- SPOTIFY LOGIC --- //
   const handleConnectSpotify = async () => {
-    if (!SPOTIFY_CLIENT_ID) {
-        toast({ variant: 'destructive', title: 'Configuration Error', description: 'Spotify client ID is not set.' });
+    if (!SPOTIFY_CLIENT_ID || !REDIRECT_URI) {
+        toast({ variant: 'destructive', title: 'Configuration Error', description: 'Spotify client ID or Redirect URI is not set.' });
         return;
     }
     setAuthLoading(true);
@@ -103,8 +103,8 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
   const exchangeSpotifyCode = useCallback(async (code: string) => {
     setAuthLoading(true);
     const codeVerifier = window.sessionStorage.getItem('spotify_code_verifier');
-    if (!codeVerifier || !user) {
-        toast({ variant: 'destructive', title: 'Spotify Auth Error', description: 'Code verifier not found.' });
+    if (!codeVerifier || !user || !REDIRECT_URI) {
+        toast({ variant: 'destructive', title: 'Spotify Auth Error', description: 'Code verifier, user, or Redirect URI not found.' });
         setAuthLoading(false);
         return;
     }
@@ -251,7 +251,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
     const code = urlParams.get('code');
     const state = urlParams.get('state');
 
-    if (code && !state) { // Assuming Spotify is the only one using a `code` param for now
+    if (code && !state && REDIRECT_URI) { // Assuming Spotify is the only one using a `code` param for now
       exchangeSpotifyCode(code);
       // Clean up URL
       window.history.replaceState({}, '', REDIRECT_URI);
@@ -268,5 +268,3 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
     handleConnectYouTube
   };
 }
-
-    
