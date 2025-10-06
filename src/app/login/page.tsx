@@ -19,7 +19,6 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   User,
-  updateProfile,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { onUserCreate } from '@/ai/flows/on-user-create';
@@ -42,8 +41,8 @@ export default function LoginPage() {
     }
   }, [user, authLoading]);
 
-  const ensureArtistDocument = async (user: User | null, displayName?: string) => {
-    if (!user || !db) return;
+  const ensureArtistDocument = async (user: User) => {
+    if (!db) return;
     const artistRef = doc(db, 'artists', user.uid);
     const docSnap = await getDoc(artistRef);
 
@@ -62,10 +61,9 @@ export default function LoginPage() {
         }
     } else if (!docSnap.exists()) {
       try {
-        const finalDisplayName = displayName || user.displayName || 'New Artist';
         await onUserCreate({
           uid: user.uid,
-          displayName: finalDisplayName,
+          displayName: user.displayName || email.split('@')[0],
           email: user.email || 'no-email@linkz.ai',
           profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
         });
@@ -112,9 +110,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const displayName = email.split('@')[0];
-      await updateProfile(userCredential.user, { displayName });
-      await ensureArtistDocument(userCredential.user, displayName);
+      await ensureArtistDocument(userCredential.user);
       toast({ title: 'Account created and logged in!' });
     } catch (error: any) {
        toast({
