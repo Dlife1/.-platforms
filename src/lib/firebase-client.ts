@@ -15,9 +15,7 @@ const firebaseConfig = {
 
 // Check if all necessary Firebase config values are present
 const isFirebaseConfigValid = 
-    firebaseConfig.apiKey &&
-    firebaseConfig.authDomain &&
-    firebaseConfig.projectId;
+    firebaseConfig.apiKey;
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
