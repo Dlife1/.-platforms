@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Icons } from '@/components/icons';
@@ -20,6 +19,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   User,
+  updateProfile,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { onUserCreate } from '@/ai/flows/on-user-create';
@@ -42,12 +42,11 @@ export default function LoginPage() {
     }
   }, [user, authLoading]);
 
-  const ensureArtistDocument = async (user: User | null) => {
+  const ensureArtistDocument = async (user: User | null, displayName?: string) => {
     if (!user || !db) return;
     const artistRef = doc(db, 'artists', user.uid);
     const docSnap = await getDoc(artistRef);
 
-    // For the pioneer artist, always ensure their data is seeded correctly on login.
     if (user.email === 'zacd87@gmail.com') {
         const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
         if (pioneerData) {
@@ -60,13 +59,13 @@ export default function LoginPage() {
                 totalMerchOrders: pioneerData.totalMerchOrders,
                 availableBalanceUSD: pioneerData.availableBalanceUSD,
             }, { merge: true });
-             console.log("Pioneer artist data seeded/updated.");
         }
     } else if (!docSnap.exists()) {
       try {
+        const finalDisplayName = displayName || user.displayName || 'New Artist';
         await onUserCreate({
           uid: user.uid,
-          displayName: user.displayName || 'New Artist',
+          displayName: finalDisplayName,
           email: user.email || 'no-email@linkz.ai',
           profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
         });
@@ -83,7 +82,7 @@ export default function LoginPage() {
   };
 
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (!auth) {
         toast({variant: "destructive", title: "Firebase Error", description: "Authentication service is not available."});
@@ -95,28 +94,37 @@ export default function LoginPage() {
       await ensureArtistDocument(userCredential.user);
       toast({ title: 'Logged in successfully!' });
     } catch (error: any) {
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        try {
-          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-          await ensureArtistDocument(userCredential.user);
-          toast({ title: 'Account created and logged in!' });
-        } catch (signupError: any) {
-          toast({
-            variant: 'destructive',
-            title: 'Error',
-            description: signupError.message,
-          });
-        }
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: error.message,
-        });
-      }
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: error.message,
+      });
     }
     setLoading(false);
   };
+  
+  const handleSignUp = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!auth) {
+        toast({variant: "destructive", title: "Firebase Error", description: "Authentication service is not available."});
+        return;
+    }
+    setLoading(true);
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const displayName = email.split('@')[0];
+      await updateProfile(userCredential.user, { displayName });
+      await ensureArtistDocument(userCredential.user, displayName);
+      toast({ title: 'Account created and logged in!' });
+    } catch (error: any) {
+       toast({
+        variant: 'destructive',
+        title: 'Sign Up Failed',
+        description: error.message,
+      });
+    }
+    setLoading(false);
+  }
 
   const handleGoogleSignIn = async () => {
     if (!auth) {
@@ -174,11 +182,11 @@ export default function LoginPage() {
           </div>
           <CardTitle className="font-headline">Welcome to LinkZ</CardTitle>
           <CardDescription>
-            Enter your credentials to access your dashboard.
+            Sign in or create an account to continue.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -201,9 +209,14 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Loading...' : 'Sign In'}
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-2">
+                <Button onClick={handleLogin} className="w-full" disabled={loading}>
+                  {loading ? 'Loading...' : 'Sign In'}
+                </Button>
+                <Button onClick={handleSignUp} variant="secondary" className="w-full" disabled={loading}>
+                  {loading ? 'Loading...' : 'Create Account'}
+                </Button>
+            </div>
           </form>
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
