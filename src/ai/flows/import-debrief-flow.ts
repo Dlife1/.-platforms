@@ -41,6 +41,11 @@ const DebriefSchema = z.object({
   upcomingMissions: z.array(UpcomingMissionsSchema),
 });
 
+if (!admin.apps.length) {
+  admin.initializeApp();
+}
+const firestore = admin.firestore();
+
 export const importDebriefFlow = ai.defineFlow(
   {
     name: 'importDebriefFlow',
@@ -51,13 +56,6 @@ export const importDebriefFlow = ai.defineFlow(
     }),
   },
   async (debrief) => {
-    // Initialize Firebase Admin SDK if not already initialized
-    if (!admin.apps.length) {
-      admin.initializeApp();
-    }
-
-    const firestore = admin.firestore();
-
     try {
       const docRef = await firestore
         .collection('debrief_reports')
