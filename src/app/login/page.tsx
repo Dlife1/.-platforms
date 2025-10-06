@@ -43,7 +43,7 @@ export default function LoginPage() {
   }, [user, authLoading]);
 
   const ensureArtistDocument = async (user: User | null) => {
-    if (!user) return;
+    if (!user || !db) return;
     const artistRef = doc(db, 'artists', user.uid);
     const docSnap = await getDoc(artistRef);
 
@@ -85,6 +85,10 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!auth) {
+        toast({variant: "destructive", title: "Firebase Error", description: "Authentication service is not available."});
+        return;
+    }
     setLoading(true);
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -115,6 +119,10 @@ export default function LoginPage() {
   };
 
   const handleGoogleSignIn = async () => {
+    if (!auth) {
+        toast({variant: "destructive", title: "Firebase Error", description: "Authentication service is not available."});
+        return;
+    }
     setLoading(true);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
@@ -138,6 +146,21 @@ export default function LoginPage() {
             <Skeleton className="h-full w-full" />
         </div>
     );
+  }
+  
+  if (!auth || !db) {
+    return (
+      <div className="w-screen h-screen flex items-center justify-center p-8">
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle className="text-destructive">Configuration Error</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>Firebase has not been configured correctly. Please provide the necessary environment variables to connect to your Firebase project.</p>
+          </CardContent>
+        </Card>
+      </div>
+    )
   }
 
   return (

@@ -28,7 +28,7 @@ import Link from 'next/link';
 
 export default function MissionControlPage() {
     const { user } = useAuth();
-    const opportunitiesQuery = user ? query(
+    const opportunitiesQuery = user && db ? query(
         collection(db, 'youtube_opportunities'),
         where('artistId', '==', user.uid),
         orderBy('relevanceScore', 'desc')

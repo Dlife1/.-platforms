@@ -57,7 +57,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
 
   // --- GENERAL SYNC FUNCTION --- //
   const syncToFirestore = useCallback(async (uid: string, data: Partial<Artist>) => {
-    if (!uid || !data) return;
+    if (!uid || !data || !db) return;
     const artistRef = doc(db, 'artists', uid);
     try {
       const docSnap = await getDoc(artistRef);
@@ -254,7 +254,9 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
     if (code && !state && REDIRECT_URI) { // Assuming Spotify is the only one using a `code` param for now
       exchangeSpotifyCode(code);
       // Clean up URL
-      window.history.replaceState({}, '', REDIRECT_URI);
+      const newUrl = new URL(window.location.href);
+      newUrl.searchParams.delete('code');
+      window.history.replaceState({}, '', newUrl.toString());
     }
   }, [exchangeSpotifyCode]);
 

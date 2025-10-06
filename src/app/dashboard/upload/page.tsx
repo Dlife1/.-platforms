@@ -30,7 +30,7 @@ import { Track } from '@/lib/firebase-schema';
 
 export default function UploadPage() {
     const { user } = useAuth();
-    const tracksQuery = user ? query(
+    const tracksQuery = user && db ? query(
         collection(db, 'tracks'),
         where('artistId', '==', user.uid)
     ) : null;

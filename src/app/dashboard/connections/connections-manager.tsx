@@ -67,7 +67,7 @@ const ServiceConnectionCard = ({
 
 export function ConnectionsManager() {
     const { user } = useAuth();
-    const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+    const artistDocRef = user && db ? doc(db, 'artists', user.uid) : null;
     const [artistData, artistLoading] = useDocumentData(artistDocRef);
     const { toast } = useToast();
     

@@ -93,7 +93,7 @@ const CustomBar = (props: any) => {
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+  const artistDocRef = user && db ? doc(db, 'artists', user.uid) : null;
   const [artistData, loading, error] = useDocumentData(artistDocRef);
   
   const formatNumber = (value?: number) => {

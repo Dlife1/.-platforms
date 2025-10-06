@@ -40,9 +40,8 @@ export function PitchForm() {
   const [result, setResult] = useState<AutomateDataBackedPitchesOutput | null>(null);
   const { toast } = useToast();
   
-  const [debriefReports, loadingDebrief] = useCollection(
-    query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
-  );
+  const debriefsQuery = db ? query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1)) : null;
+  const [debriefReports, loadingDebrief] = useCollection(debriefsQuery);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

@@ -64,7 +64,7 @@ const feed = [
 export default function ProfilePage() {
   const { user } = useAuth();
   
-  const missionsQuery = user ? query(
+  const missionsQuery = user && db ? query(
     collection(db, 'missions'),
     where('artistId', '==', user.uid),
     orderBy('timestamp', 'desc'),
@@ -72,7 +72,7 @@ export default function ProfilePage() {
   ) : null;
   const [missionsSnapshot, loadingMissions] = useCollection(missionsQuery);
   
-  const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+  const artistDocRef = user && db ? doc(db, 'artists', user.uid) : null;
   const [artistData, loadingArtist] = useDocumentData(artistDocRef);
 
   const getInitials = (name?: string | null) => {

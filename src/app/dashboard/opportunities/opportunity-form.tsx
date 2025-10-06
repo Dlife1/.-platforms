@@ -34,9 +34,8 @@ export function OpportunityForm() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AnalyzeDigitalLandscapeOutput | null>(null);
 
-  const [debriefReports, loadingDebrief] = useCollection(
-    query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1))
-  );
+  const debriefsQuery = db ? query(collection(db, 'debrief_reports'), orderBy('debriefTimestamp', 'desc'), limit(1)) : null;
+  const [debriefReports, loadingDebrief] = useCollection(debriefsQuery);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

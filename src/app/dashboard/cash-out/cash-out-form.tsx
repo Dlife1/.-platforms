@@ -71,7 +71,7 @@ export function CashOutForm() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { user } = useAuth();
   
-  const artistDocRef = user ? doc(db, 'artists', user.uid) : null;
+  const artistDocRef = user && db ? doc(db, 'artists', user.uid) : null;
   const [artistData, artistLoading] = useDocumentData(artistDocRef);
 
   const availableBalance = artistData?.availableBalanceUSD ?? 0;
