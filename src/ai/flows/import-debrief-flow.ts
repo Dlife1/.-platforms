@@ -53,9 +53,7 @@ export const importDebriefFlow = ai.defineFlow(
   async (debrief) => {
     // Initialize Firebase Admin SDK if not already initialized
     if (!admin.apps.length) {
-      admin.initializeApp({
-        credential: admin.credential.applicationDefault(),
-      });
+      admin.initializeApp();
     }
 
     const firestore = admin.firestore();

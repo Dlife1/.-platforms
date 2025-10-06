@@ -14,9 +14,7 @@ import { TrackSchema, MissionSchema, SonicFingerprintSchema } from '@/lib/fireba
 import { Timestamp } from 'firebase-admin/firestore';
 
 if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.applicationDefault(),
-  });
+  admin.initializeApp();
 }
 const db = admin.firestore();
 

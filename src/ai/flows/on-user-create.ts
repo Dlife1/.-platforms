@@ -14,9 +14,7 @@ import seedData from '@/lib/placeholder-images.json';
 
 
 if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.applicationDefault(),
-  });
+  admin.initializeApp();
 }
 const db = admin.firestore();
 

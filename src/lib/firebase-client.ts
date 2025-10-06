@@ -19,9 +19,9 @@ const isFirebaseConfigValid = (config: Record<string, any>): boolean => {
     return Object.values(config).every(value => value && typeof value === 'string' && value.trim() !== '');
 }
 
-let app: FirebaseApp;
-let auth: Auth;
-let db: Firestore;
+let app: FirebaseApp | null = null;
+let auth: Auth | null = null;
+let db: Firestore | null = null;
 
 if (isFirebaseConfigValid(firebaseConfig)) {
     try {
@@ -30,15 +30,9 @@ if (isFirebaseConfigValid(firebaseConfig)) {
         db = getFirestore(app);
     } catch (error: any) {
         console.error("Firebase initialization failed:", error);
-        app = null as any; 
-        auth = null as any;
-        db = null as any;
     }
 } else {
     console.error("Firebase configuration is invalid. Please check your environment variables.");
-    app = null as any;
-    auth = null as any;
-    db = null as any;
 }
 
 

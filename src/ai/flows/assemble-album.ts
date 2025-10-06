@@ -13,9 +13,7 @@ import * as admin from 'firebase-admin';
 import { TrackSchema } from '@/lib/firebase-schema';
 
 if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.applicationDefault(),
-  });
+  admin.initializeApp();
 }
 const db = admin.firestore();
 
