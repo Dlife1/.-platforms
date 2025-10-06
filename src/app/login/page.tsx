@@ -68,6 +68,8 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      // The onUserCreate flow is triggered by a Firebase Auth trigger in a real app,
+      // but here we call it explicitly.
       await onUserCreate({
         uid: userCredential.user.uid,
         displayName: userCredential.user.displayName || email.split('@')[0],
@@ -95,8 +97,7 @@ export default function LoginPage() {
     provider.setCustomParameters({ prompt: 'select_account' });
     try {
       const result = await signInWithPopup(auth, provider);
-      // Let the onUserCreate flow handle document creation if it doesn't exist
-      // The logic for this is now fully encapsulated on the server-side flow
+      // The onUserCreate flow will handle document creation if it doesn't exist.
       await onUserCreate({
           uid: result.user.uid,
           displayName: result.user.displayName || email.split('@')[0],

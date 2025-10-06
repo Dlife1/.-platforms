@@ -34,6 +34,13 @@ export const onUserCreate = ai.defineFlow(
   },
   async ({ uid, ...rest }) => {
     let artistData: Omit<Artist, 'uid'>;
+    const docRef = db.collection('artists').doc(uid);
+    const doc = await docRef.get();
+
+    // Do not overwrite existing artist data
+    if (doc.exists) {
+        return;
+    }
 
     // Check if the user is the pioneer artist
     if (rest.email === 'zacd87@gmail.com') {
@@ -61,6 +68,6 @@ export const onUserCreate = ai.defineFlow(
     // Validate data with Zod schema before setting
     const parsedData = ArtistSchema.parse(artistData);
     
-    await db.collection('artists').doc(uid).set(parsedData);
+    await docRef.set(parsedData);
   }
 );
