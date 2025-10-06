@@ -12,10 +12,9 @@ import { TrackSchema, MissionSchema, ArtistSchema } from '@/lib/firebase-schema'
 import { Timestamp } from 'firebase-admin/firestore';
 
 if (!admin.apps.length) {
-    admin.initializeApp({
-        credential: admin.credential.applicationDefault(),
-        databaseURL: `https://${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseio.com`,
-    });
+  admin.initializeApp({
+    credential: admin.credential.applicationDefault(),
+  });
 }
 const db = admin.firestore();
 

@@ -55,7 +55,6 @@ export const importDebriefFlow = ai.defineFlow(
     if (!admin.apps.length) {
       admin.initializeApp({
         credential: admin.credential.applicationDefault(),
-        databaseURL: `https://${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseio.com`,
       });
     }
 
