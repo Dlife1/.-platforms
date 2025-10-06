@@ -10,3 +10,4 @@ import '@/ai/flows/on-track-upload.ts';
 import '@/ai/flows/assemble-album.ts';
 import '@/ai/flows/execute-payout.ts';
 import '@/ai/flows/synergy-radar.ts';
+import '@/ai/tools/spotify.ts';

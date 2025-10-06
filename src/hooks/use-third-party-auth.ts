@@ -6,6 +6,7 @@ import { doc, setDoc, getDoc, FieldValue } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
 import { Artist } from '@/lib/firebase-schema';
 import { useToast } from './use-toast';
+import { getSpotifyArtistDetailsAction } from '@/app/actions';
 
 declare global {
   interface Window {
@@ -63,15 +64,10 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
       const currentData = docSnap.exists() ? docSnap.data() as Artist : { monthlyListeners: 0, totalStreams: 0 };
       
       const newData: Partial<Artist> = {
+        ...data,
         monthlyListeners: Math.max(currentData.monthlyListeners || 0, data.monthlyListeners || 0),
         totalStreams: (currentData.totalStreams || 0) + (data.totalStreams || 0),
       };
-      if (data.spotifyArtistId) newData.spotifyArtistId = data.spotifyArtistId;
-      if (data.lastSpotifySync) newData.lastSpotifySync = data.lastSpotifySync;
-      if (data.appleMusicArtistId) newData.appleMusicArtistId = data.appleMusicArtistId;
-      if (data.lastAppleMusicSync) newData.lastAppleMusicSync = data.lastAppleMusicSync;
-      if (data.youtubeChannelId) newData.youtubeChannelId = data.youtubeChannelId;
-      if (data.lastYouTubeSync) newData.lastYouTubeSync = data.lastYouTubeSync;
 
       await setDoc(artistRef, newData, { merge: true });
       toast({ title: 'Sync Successful', description: 'Your data has been updated.' });
@@ -91,7 +87,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
     const codeChallenge = await sha256(codeVerifier).then(base64encode);
     window.sessionStorage.setItem('spotify_code_verifier', codeVerifier);
 
-    const scope = 'user-read-private user-read-email';
+    const scope = 'user-read-private user-read-email user-follow-read';
     const params = new URLSearchParams({
         response_type: 'code',
         client_id: SPOTIFY_CLIENT_ID,
@@ -128,17 +124,32 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
 
         const data = await res.json();
         if (data.error || !data.access_token) throw new Error(data.error_description || 'Failed to get access token.');
+        const accessToken = data.access_token;
         
-        const meRes = await fetch('https://api.spotify.com/v1/me', {
-            headers: { 'Authorization': `Bearer ${data.access_token}` }
+        const followedArtistsRes = await fetch('https://api.spotify.com/v1/me/following?type=artist&limit=1', {
+            headers: { 'Authorization': `Bearer ${accessToken}` }
         });
-        const meData = await meRes.json();
-        if (meData.error) throw new Error(meData.error.message);
+        const followedArtistsData = await followedArtistsRes.json();
+        if (followedArtistsData.error) throw new Error(followedArtistsData.error.message);
+        if (!followedArtistsData.artists.items.length) {
+            throw new Error("No followed artists found on your Spotify account. Please follow your artist profile to connect.");
+        }
+        
+        const artistId = followedArtistsData.artists.items[0].id;
+        
+        const artistDetailsResult = await getSpotifyArtistDetailsAction({ accessToken, artistId });
+        
+        if (artistDetailsResult.error || !artistDetailsResult.success) {
+            throw new Error(artistDetailsResult.error || "Failed to fetch artist details from Genkit tool.");
+        }
+
+        const artistDetails = artistDetailsResult.success;
 
         const syncData: Partial<Artist> = {
-            spotifyArtistId: meData.id,
-            monthlyListeners: meData.followers.total, // Spotify API for /me doesn't give monthly listeners
-            totalStreams: 0, // Not available from /me endpoint
+            spotifyArtistId: artistDetails.id,
+            monthlyListeners: artistDetails.followers.total,
+            spotifyGenres: artistDetails.genres,
+            spotifyPopularity: artistDetails.popularity,
             lastSpotifySync: new Date().toISOString(),
         };
 

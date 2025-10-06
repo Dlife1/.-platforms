@@ -19,6 +19,7 @@ import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
 import { assembleAlbum, AssembleAlbumInputSchema, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
 import { executePayout, ExecutePayoutInputSchema, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
 import { onTrackUpload, OnTrackUploadInputSchema } from '@/ai/flows/on-track-upload';
+import { getArtistDetails } from '@/ai/tools/spotify';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -116,5 +117,14 @@ export async function executePayoutAction(input: ExecutePayoutInput) {
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during payout.' };
+    }
+}
+
+export async function getSpotifyArtistDetailsAction(input: { accessToken: string, artistId: string }) {
+    try {
+        const result = await getArtistDetails(input);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred.' };
     }
 }
