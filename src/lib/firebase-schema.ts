@@ -31,6 +31,23 @@ export const SonicFingerprintSchema = z.object({
 });
 export type SonicFingerprint = z.infer<typeof SonicFingerprintSchema>;
 
+const MetadataSchema = z.object({
+  coreAnalysis: z.object({
+    content: z.string(),
+    technical: z.string(),
+    structural: z.string(),
+  }),
+  semanticEnrichment: z.object({
+    titles: z.array(z.string()),
+    tags: z.array(z.string()),
+  }),
+  forwardThinkingLayers: z.object({
+    accessibility: z.string(),
+    ethicalProvenance: z.string(),
+  }),
+  jsonLd: z.string(), // Store the JSON-LD as a stringified object
+});
+
 export const TrackSchema = z.object({
   artistId: z.string(),
   title: z.string(),
@@ -38,6 +55,7 @@ export const TrackSchema = z.object({
   artworkPath: z.string(),
   sonicFingerprint: SonicFingerprintSchema,
   lyricalTheme: z.string(),
+  metadata: MetadataSchema.optional(),
 });
 export type Track = z.infer<typeof TrackSchema>;
 

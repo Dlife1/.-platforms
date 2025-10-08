@@ -1,3 +1,4 @@
+
 'use server';
 
 import {
@@ -86,6 +87,7 @@ export async function onTrackUploadAction(input: z.infer<typeof OnTrackUploadInp
     }
     try {
         const result = await onTrackUpload(parsed.data);
+        revalidatePath('/dashboard/upload');
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during track upload.' };

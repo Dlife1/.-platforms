@@ -20,6 +20,7 @@ const db = admin.firestore();
 
 export const OnTrackUploadInputSchema = z.object({
   artistId: z.string(),
+  artistName: z.string(),
   title: z.string(),
   storagePath: z.string(),
   artworkPath: z.string(),
@@ -30,6 +31,65 @@ export const OnTrackUploadOutputSchema = z.object({
     trackId: z.string(),
 });
 export type OnTrackUploadOutput = z.infer<typeof OnTrackUploadOutputSchema>;
+
+const MetadataGenerationPromptInputSchema = z.object({
+    title: z.string(),
+    artistName: z.string(),
+    sonicFingerprint: SonicFingerprintSchema,
+    lyricalTheme: z.string(),
+});
+
+const MetadataGenerationPromptOutputSchema = z.object({
+  coreAnalysis: z.object({
+    content: z.string().describe("A summary of the track's lyrical content and emotional tone."),
+    technical: z.string().describe("A brief technical summary, e.g., '44.1kHz, 16-bit Stereo WAV. Duration: 3:15.'"),
+    structural: z.string().describe("The song's structure, e.g., 'Intro -> Verse 1 -> Chorus -> Outro.'"),
+  }),
+  semanticEnrichment: z.object({
+    titles: z.array(z.string()).describe("Three alternative, SEO-friendly titles for the track."),
+    tags: z.array(z.string()).describe("An array of relevant tags and keywords for discovery."),
+  }),
+  forwardThinkingLayers: z.object({
+    accessibility: z.string().describe("A detailed accessibility summary for visually or hearing-impaired users."),
+    ethicalProvenance: z.string().describe("An analysis of the content's creation, noting it's human-created and checking for bias."),
+  }),
+  jsonLd: z.any().describe("A schema.org MusicRecording JSON-LD object."),
+});
+
+
+const metadataPrompt = ai.definePrompt({
+    name: 'metadataGenerationPrompt',
+    input: { schema: MetadataGenerationPromptInputSchema },
+    output: { schema: MetadataGenerationPromptOutputSchema },
+    prompt: `You are a world-class music metadata expert for a platform called LinkZ. Your task is to generate rich, structured, and forward-thinking metadata for a new music track.
+
+    Analyze the provided track information to generate a comprehensive metadata package.
+
+    **Track Information:**
+    - Title: {{{title}}}
+    - Artist: {{{artistName}}}
+    - Lyrical Theme: {{{lyricalTheme}}}
+    - Sonic Fingerprint: BPM: {{{sonicFingerprint.bpm}}}, Key: {{{sonicFingerprint.key}}}, Energy: {{{sonicFingerprint.energy}}}, Mood: {{{sonicFingerprint.mood}}}
+
+    **Your Output MUST be a JSON object that includes the following sections:**
+
+    1.  **Core Analysis:**
+        *   `content`: A summary of the track's content and emotional tone.
+        *   `technical`: A plausible technical summary (e.g., "44.1kHz, 16-bit Stereo WAV. Duration: 3:15.").
+        *   `structural`: A plausible song structure (e.g., "Intro -> Verse 1 -> Chorus -> Outro").
+
+    2.  **Semantic Enrichment:**
+        *   `titles`: Provide three alternative, SEO-friendly titles.
+        *   `tags`: Generate an array of relevant tags/keywords.
+
+    3.  **Forward-Thinking Layers:**
+        *   `accessibility`: Write a detailed accessibility summary for visually or hearing-impaired users.
+        *   `ethicalProvenance`: State that it's human-created and analyze for potential representation bias based on the theme.
+
+    4.  **JSON-LD Output:**
+        *   `jsonLd`: Create a valid schema.org "MusicRecording" JSON-LD object as a JSON object, not a string. It must include fields like "@type", "name", "byArtist", "genre", "description", and "accessibilitySummary".
+`,
+});
 
 
 function simulateSonicAnalysis(): z.infer<typeof SonicFingerprintSchema> {
@@ -55,25 +115,46 @@ export const onTrackUpload = ai.defineFlow(
     outputSchema: OnTrackUploadOutputSchema,
   },
   async (input) => {
-    // Verify artist exists
     const artistRef = db.collection('artists').doc(input.artistId);
     const artistDoc = await artistRef.get();
     if (!artistDoc.exists) {
         throw new Error(`Artist with ID ${input.artistId} not found.`);
     }
 
+    const sonicFingerprint = simulateSonicAnalysis();
+    const lyricalTheme = simulateLyricalAnalysis();
+
+    // Generate rich metadata
+    const { output: metadataOutput } = await metadataPrompt({
+        title: input.title,
+        artistName: input.artistName,
+        sonicFingerprint,
+        lyricalTheme,
+    });
+    
+    if (!metadataOutput) {
+        throw new Error('Failed to generate metadata for the track.');
+    }
+
+    // Convert the JSON-LD object to a string for storage
+    const finalMetadata = {
+        ...metadataOutput,
+        jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
+    };
+
     const trackDocData = TrackSchema.parse({
         ...input,
-        sonicFingerprint: simulateSonicAnalysis(),
-        lyricalTheme: simulateLyricalAnalysis(),
+        sonicFingerprint,
+        lyricalTheme,
+        metadata: finalMetadata,
     });
     
     const trackRef = await db.collection('tracks').add(trackDocData);
 
     const missionDoc = MissionSchema.parse({
         artistId: input.artistId,
-        title: `New Track Ingested: ${input.title}`,
-        description: `Your new track "${input.title}" has been successfully uploaded and analyzed.`,
+        title: `Metadata Generated for: ${input.title}`,
+        description: `Your new track "${input.title}" has been successfully analyzed and enriched with high-quality metadata.`,
         status: 'Success',
         timestamp: Timestamp.now(),
     });
