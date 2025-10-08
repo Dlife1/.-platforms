@@ -1,23 +1,16 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useAuth } from '@/components/firebase-provider';
 import { redirect } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
-  const { user, loading } = useAuth();
-
   useEffect(() => {
-    if (!loading) {
-      if (user) {
-        redirect('/dashboard');
-      } else {
-        redirect('/login');
-      }
-    }
-  }, [user, loading]);
+    // Always redirect to the dashboard, as the user is always signed in.
+    redirect('/dashboard');
+  }, []);
 
+  // Show a loading skeleton while the redirect is happening.
   return (
     <div className="w-screen h-screen flex items-center justify-center">
       <Skeleton className="h-full w-full" />
