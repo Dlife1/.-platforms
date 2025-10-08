@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
+import { Check, Copy } from 'lucide-react';
 
 
 const formSchema = z.object({
@@ -33,6 +34,8 @@ const formSchema = z.object({
   targetCurator: z.string().min(1, 'Target curator is required'),
   songLink: z.string().url('Please enter a valid URL'),
   artistBio: z.string().min(10, 'Bio must be at least 10 characters'),
+  listenerMapData: z.string().optional(),
+  playlistAddData: z.string().optional(),
 });
 
 export function PitchForm() {
@@ -47,11 +50,13 @@ export function PitchForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       artistName: '',
-      songTitle: 'Starlight Echoes',
-      genre: 'Indie Pop / Electronic',
-      targetCurator: 'Spotify "Chill Tracks" playlist curator',
+      songTitle: 'Next RapGod listen close',
+      genre: 'Lyrical Hip-Hop',
+      targetCurator: 'RapCaviar playlist curator',
       songLink: 'https://open.spotify.com/track/12345xyz',
-      artistBio: 'An emerging indie pop artist known for blending dreamy synths with heartfelt vocals, exploring themes of love and nostalgia in the digital age.',
+      artistBio: 'An emerging independent underground artist from Beaverton, Oregon known for authentic lyricism and intricate wordplay.',
+      listenerMapData: "High engagement in London, UK, and Brooklyn, NY",
+      playlistAddData: "Recently added to 'Underground Kings' and 'Lyrical Lemonade Fans' user playlists",
     },
   });
 
@@ -83,18 +88,15 @@ export function PitchForm() {
     setLoading(false);
   }
 
-  const handleCopyToClipboard = () => {
-    if (result?.pitchText) {
-      navigator.clipboard.writeText(result.pitchText);
-      toast({
-        title: "Copied to clipboard!",
-        description: "The pitch text has been copied successfully.",
-      });
-    }
+  const handleCopyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: "Copied to clipboard!",
+    });
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-3">
+    <div className="grid gap-8 md:grid-cols-2">
       <Card className="md:col-span-1">
         <CardHeader>
           <CardTitle className="font-headline">Pitch Details</CardTitle>
@@ -157,7 +159,23 @@ export function PitchForm() {
               <FormField control={form.control} name="artistBio" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Artist Bio</FormLabel>
-                    <FormControl><Textarea {...field} rows={4} /></FormControl>
+                    <FormControl><Textarea {...field} rows={3} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField control={form.control} name="listenerMapData" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Listener Map Data (Optional)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField control={form.control} name="playlistAddData" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Playlist Add Data (Optional)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -171,44 +189,113 @@ export function PitchForm() {
           )}
         </CardContent>
       </Card>
-      <div className="md:col-span-2">
-        <Card className="h-full">
-          <CardHeader>
-            <CardTitle className="font-headline text-primary">Generated Pitch</CardTitle>
-            <CardDescription>Your data-backed, AI-generated pitch is ready.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {loading && (
-              <div className="space-y-4">
-                <Skeleton className="h-6 w-3/4" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-5/6" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-4/5" />
-              </div>
-            )}
-            {result && (
-              <div className="space-y-4 animate-in fade-in-50 duration-500">
-                <Textarea
-                  readOnly
-                  value={result.pitchText}
-                  className="h-96 text-base"
-                />
-                <Button onClick={handleCopyToClipboard} className="w-full">
-                  Copy to Clipboard
-                </Button>
-              </div>
-            )}
-            {!loading && !result && (
-                <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-lg h-96">
-                    <Icons.pitch className="h-12 w-12 text-muted-foreground" />
-                    <p className="mt-4 text-muted-foreground">Your generated pitch will appear here.</p>
-                </div>
-            )}
-          </CardContent>
-        </Card>
+      <div className="md:col-span-1 space-y-8">
+        {loading && <ResultsSkeleton />}
+        {result ? (
+          <div className="space-y-8 animate-in fade-in-50 duration-500">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-primary">Match Analysis</CardTitle>
+                    <CardDescription>AI-powered assessment of your song's fit for the target.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="text-center">
+                        <p className="text-sm text-muted-foreground">Overall Fit Score</p>
+                        <p className="text-4xl font-bold text-primary">{result.matchAnalysis.overallFitScore}</p>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                        <p><strong>Genre & Subgenre:</strong> {result.matchAnalysis.components.genreAndSubgenreMatch}</p>
+                        <p><strong>Tempo & Energy:</strong> {result.matchAnalysis.components.tempoAndEnergyMatch}</p>
+                        <p><strong>Audience Overlap:</strong> {result.matchAnalysis.components.audienceOverlap}</p>
+                    </div>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-accent">Suggested Subject Lines</CardTitle>
+                    <CardDescription>A/B test these for better open rates.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                    {result.suggestedSubjectLines.map((line, i) => (
+                        <div key={i} className="flex items-center gap-2">
+                            <p className="flex-1 text-sm p-2 bg-muted rounded-md font-mono">{line}</p>
+                            <Button variant="ghost" size="icon" onClick={() => handleCopyToClipboard(line)}><Copy className="h-4 w-4" /></Button>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+            <Card className="h-fit">
+              <CardHeader>
+                <CardTitle className="font-headline text-primary">Generated Pitch</CardTitle>
+                <CardDescription>Your data-backed, AI-generated pitch. Ready to send.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <div className="space-y-4">
+                    <Textarea
+                      readOnly
+                      value={result.pitchText}
+                      className="h-80 text-base bg-muted/30"
+                    />
+                    <Button onClick={() => handleCopyToClipboard(result.pitchText)} className="w-full">
+                      <Copy className="mr-2"/>
+                      Copy Pitch Text
+                    </Button>
+                  </div>
+              </CardContent>
+            </Card>
+          </div>
+        ) : !loading && (
+             <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-lg h-full">
+                <Icons.pitch className="h-12 w-12 text-muted-foreground" />
+                <p className="mt-4 text-muted-foreground">Your generated pitch & analysis will appear here.</p>
+            </div>
+        )}
       </div>
     </div>
   );
+}
+
+function ResultsSkeleton() {
+    return (
+        <div className="space-y-8">
+            <Card>
+                <CardHeader>
+                    <Skeleton className="h-6 w-1/2" />
+                    <Skeleton className="h-4 w-3/4 mt-1" />
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="flex flex-col items-center space-y-2">
+                        <Skeleton className="h-4 w-1/3" />
+                        <Skeleton className="h-10 w-1/2" />
+                    </div>
+                    <div className="space-y-2">
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-5/6" />
+                    </div>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <Skeleton className="h-6 w-1/2" />
+                </CardHeader>
+                <CardContent className="space-y-3">
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <Skeleton className="h-6 w-1/3" />
+                </CardHeader>
+                <CardContent className="space-y-2">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-5/6" />
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-4/5" />
+                </CardContent>
+            </Card>
+        </div>
+    )
 }
