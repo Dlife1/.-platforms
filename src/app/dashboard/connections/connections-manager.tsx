@@ -79,7 +79,7 @@ export function ConnectionsManager() {
         handleConnectSpotify,
         handleConnectAppleMusic,
         handleConnectYouTube
-    } = useThirdPartyAuth(user, artistData as Artist);
+    } = useThirdPartyAuth(user, artistData as Artist | undefined);
 
 
     const handleExport = () => {

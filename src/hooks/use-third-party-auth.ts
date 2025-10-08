@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { User } from 'firebase/auth';
-import { doc, setDoc, getDoc, FieldValue } from 'firebase/firestore';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
-import { Artist } from '@/lib/firebase-schema';
+import type { Artist } from '@/lib/firebase-schema';
 import { useToast } from './use-toast';
 import { getSpotifyArtistDetailsAction } from '@/app/actions';
 
@@ -18,7 +18,8 @@ declare global {
 const SPOTIFY_CLIENT_ID = process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID;
 const APPLE_MUSIC_TOKEN = process.env.NEXT_PUBLIC_APPLE_MUSIC_DEVELOPER_TOKEN;
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-const REDIRECT_URI = process.env.NEXT_PUBLIC_REDIRECT_URI;
+const REDIRECT_URI = process.env.NEXT_PUBLIC_REDIRECT_URI || (typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '');
+
 
 // --- PKCE HELPER FUNCTIONS --- //
 const generateRandomString = (length: number) => {
@@ -44,7 +45,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
   const [spotifyConnected, setSpotifyConnected] = useState(false);
   const [appleMusicConnected, setAppleMusicConnected] = useState(false);
   const [youtubeConnected, setYoutubeConnected] = useState(false);
-  const [authLoading, setAuthLoading] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -52,8 +53,13 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
       setSpotifyConnected(!!artistData.spotifyArtistId);
       setAppleMusicConnected(!!artistData.appleMusicArtistId);
       setYoutubeConnected(!!artistData.youtubeChannelId);
+      setAuthLoading(false);
+    } else {
+      // Keep loading if artistData is not yet available
+      setAuthLoading(true);
     }
   }, [artistData]);
+
 
   // --- GENERAL SYNC FUNCTION --- //
   const syncToFirestore = useCallback(async (uid: string, data: Partial<Artist>) => {
