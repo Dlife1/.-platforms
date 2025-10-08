@@ -73,22 +73,22 @@ const metadataPrompt = ai.definePrompt({
 
     Your Output MUST be a JSON object that includes the following sections:
 
-    1. Core Analysis:
+    1. coreAnalysis:
         - "content": A summary of the track's content and emotional tone.
         - "technical": A plausible technical summary (e.g., "44.1kHz, 16-bit Stereo WAV. Duration: 3:15.").
         - "structural": A plausible song structure (e.g., "Intro -> Verse 1 -> Chorus -> Outro").
 
-    2. Semantic Enrichment:
+    2. semanticEnrichment:
         - "titles": Provide three alternative, SEO-friendly titles.
         - "tags": Generate an array of relevant tags/keywords.
 
-    3. Forward-Thinking Layers:
+    3. forwardThinkingLayers:
         - "accessibility": Write a detailed accessibility summary for visually or hearing-impaired users.
         - "ethicalProvenance": State that it's human-created and analyze for potential representation bias based on the theme.
 
-    4. JSON-LD Output:
-        - "jsonLd": Create a valid schema.org "MusicRecording" JSON-LD object as a JSON object, not a string. It must include fields like "@type", "name", "byArtist", "genre", "description", and "accessibilitySummary".
-        - "promoImageJsonLd": Create a valid schema.org "ImageObject" JSON-LD object for a hypothetical promotional image for this song. This object MUST include an "about" property that links it back to the MusicRecording. Include fields like "name", "contentUrl", "description", and "keywords".
+    4. jsonLd: Create a valid schema.org "MusicRecording" JSON-LD object as a JSON object, not a string. It must include fields like "@type", "name", "byArtist", "genre", "description", and "accessibilitySummary".
+    
+    5. promoImageJsonLd: Create a valid schema.org "ImageObject" JSON-LD object for a hypothetical promotional image for this song. This object MUST include an "about" property that links it back to the MusicRecording. Include fields like "name", "contentUrl", "description", and "keywords".
 `,
 });
 

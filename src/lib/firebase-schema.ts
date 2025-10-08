@@ -51,6 +51,7 @@ const MetadataSchema = z.object({
 
 export const TrackSchema = z.object({
   artistId: z.string(),
+  artistName: z.string(),
   title: z.string(),
   storagePath: z.string(),
   artworkPath: z.string(),
