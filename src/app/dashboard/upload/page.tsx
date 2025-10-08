@@ -45,7 +45,7 @@ const MetadataDisplay = ({ track }: { track: Track }) => {
       return <p>No metadata available for this track.</p>;
     }
   
-    const { coreAnalysis, semanticEnrichment, forwardThinkingLayers, jsonLd } = track.metadata;
+    const { coreAnalysis, semanticEnrichment, forwardThinkingLayers, jsonLd, associatedMedia } = track.metadata;
   
     return (
       <ScrollArea className="h-[70vh] pr-6">
@@ -86,11 +86,23 @@ const MetadataDisplay = ({ track }: { track: Track }) => {
           </section>
   
           <section>
-            <h3 className="text-lg font-semibold font-headline text-primary mb-2">JSON-LD Output</h3>
+            <h3 className="text-lg font-semibold font-headline text-primary mb-2">JSON-LD (MusicRecording)</h3>
             <pre className="text-xs bg-muted/50 p-4 rounded-md overflow-x-auto">
               <code>{jsonLd}</code>
             </pre>
           </section>
+
+          {associatedMedia && associatedMedia.length > 0 && (
+            <section>
+                <h3 className="text-lg font-semibold font-headline text-primary mb-2">Associated Media JSON-LD (ImageObject)</h3>
+                {associatedMedia.map((media, i) => (
+                    <pre key={i} className="text-xs bg-muted/50 p-4 rounded-md overflow-x-auto">
+                        <code>{media}</code>
+                    </pre>
+                ))}
+            </section>
+          )}
+
         </div>
       </ScrollArea>
     );

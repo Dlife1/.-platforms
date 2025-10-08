@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview Processes a new track upload, simulates analysis, and creates documents in Firestore.
@@ -54,6 +53,7 @@ const MetadataGenerationPromptOutputSchema = z.object({
     ethicalProvenance: z.string().describe("An analysis of the content's creation, noting it's human-created and checking for bias."),
   }),
   jsonLd: z.any().describe("A schema.org MusicRecording JSON-LD object."),
+  promoImageJsonLd: z.any().describe("A schema.org ImageObject JSON-LD for a hypothetical promo image, linked to the MusicRecording via the 'about' property."),
 });
 
 
@@ -88,6 +88,7 @@ const metadataPrompt = ai.definePrompt({
 
     4. JSON-LD Output:
         - "jsonLd": Create a valid schema.org "MusicRecording" JSON-LD object as a JSON object, not a string. It must include fields like "@type", "name", "byArtist", "genre", "description", and "accessibilitySummary".
+        - "promoImageJsonLd": Create a valid schema.org "ImageObject" JSON-LD object for a hypothetical promotional image for this song. This object MUST include an "about" property that links it back to the MusicRecording. Include fields like "name", "contentUrl", "description", and "keywords".
 `,
 });
 
@@ -142,7 +143,13 @@ export const onTrackUpload = ai.defineFlow(
     const finalMetadata = {
         ...metadataOutput,
         jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
+        associatedMedia: metadataOutput.promoImageJsonLd
+          ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
+          : [],
     };
+    // remove the promoImageJsonLd field as it's now in associatedMedia
+    delete (finalMetadata as any).promoImageJsonLd;
+
 
     const trackDocData = TrackSchema.parse({
         ...input,

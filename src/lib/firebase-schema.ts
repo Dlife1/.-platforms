@@ -46,6 +46,7 @@ const MetadataSchema = z.object({
     ethicalProvenance: z.string(),
   }),
   jsonLd: z.string(), // Store the JSON-LD as a stringified object
+  associatedMedia: z.array(z.string()).optional(), // Array of stringified JSON-LD for related media
 });
 
 export const TrackSchema = z.object({
