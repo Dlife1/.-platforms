@@ -9,7 +9,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import * as admin from 'firebase-admin';
-import { Artist, ArtistSchema } from '@/lib/firebase-schema';
+import { ArtistSchema } from '@/lib/firebase-schema';
 import seedData from '@/lib/placeholder-images.json';
 
 
@@ -33,7 +33,6 @@ export const onUserCreate = ai.defineFlow(
     outputSchema: z.void(),
   },
   async ({ uid, ...rest }) => {
-    let artistData: Omit<Artist, 'uid'>;
     const docRef = db.collection('artists').doc(uid);
     const doc = await docRef.get();
 
@@ -41,12 +40,15 @@ export const onUserCreate = ai.defineFlow(
     if (doc.exists) {
         return;
     }
+    
+    let artistData;
 
     // Check if the user is the pioneer artist
     if (rest.email === 'zacd87@gmail.com') {
         const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
         artistData = {
             ...rest,
+            profilePicture: rest.profilePicture || `https://avatar.vercel.sh/${uid}.png`, // Ensure profile picture exists
             displayName: pioneerData?.displayName || rest.displayName,
             website: 'https://zacdwatts.com',
             monthlyListeners: pioneerData?.monthlyListeners || 0,
