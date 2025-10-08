@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
+import { app, auth as firebaseAuth } from '@/lib/firebase-client';
 
 // --- MOCK USER FOR OWNER ---
 const ownerUser: User = {
@@ -46,8 +47,11 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate logging in the owner immediately.
-    setUser(ownerUser);
+    // Ensure firebase is initialized before trying to use it.
+    if (app && firebaseAuth) {
+        // Simulate logging in the owner immediately.
+        setUser(ownerUser);
+    }
     setLoading(false);
   }, []);
 
