@@ -38,6 +38,7 @@ export const onUserCreate = ai.defineFlow(
 
     // Do not overwrite existing artist data
     if (doc.exists) {
+        console.log(`Artist document for ${uid} already exists. Skipping creation.`);
         return;
     }
     
@@ -48,7 +49,7 @@ export const onUserCreate = ai.defineFlow(
         const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
         artistData = {
             ...rest,
-            profilePicture: rest.profilePicture || `https://avatar.vercel.sh/${uid}.png`, // Ensure profile picture exists
+            profilePicture: rest.profilePicture || `https://avatar.vercel.sh/${uid}.png`, // GUARANTEE a profile picture
             displayName: pioneerData?.displayName || rest.displayName,
             website: 'https://zacdwatts.com',
             monthlyListeners: pioneerData?.monthlyListeners || 0,
@@ -60,6 +61,7 @@ export const onUserCreate = ai.defineFlow(
         // Default data for any other new user
         artistData = {
           ...rest,
+          profilePicture: rest.profilePicture || `https://avatar.vercel.sh/${uid}.png`,
           monthlyListeners: 0,
           totalStreams: 0,
           totalMerchOrders: 0,
