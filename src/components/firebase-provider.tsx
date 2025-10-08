@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { onUserCreate } from '@/ai/flows/on-user-create';
 
 // --- MOCK USER FOR OWNER ---
 const ownerUser: User = {
@@ -48,19 +47,8 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Simulate logging in the owner immediately.
-    const setupOwner = async () => {
-        // Ensure the owner's document exists in Firestore.
-        // This is important for the rest of the app to function.
-        await onUserCreate({
-            uid: ownerUser.uid,
-            displayName: ownerUser.displayName || 'Owner',
-            email: ownerUser.email || 'owner@linkz.ai',
-            profilePicture: ownerUser.photoURL || `https://avatar.vercel.sh/${ownerUser.uid}.png`,
-        });
-        setUser(ownerUser);
-        setLoading(false);
-    };
-    setupOwner();
+    setUser(ownerUser);
+    setLoading(false);
   }, []);
 
   return (
