@@ -33,7 +33,7 @@ const navItems = [
   { href: '/dashboard/connections', icon: LinkIcon, label: 'Connections' },
   { href: '/dashboard/mission-control', icon: Rocket, label: 'Mission Control' },
   { href: '/dashboard/debrief', icon: FileJson, label: 'Debrief' },
-  { href: '/dashboard/studio', icon: Wand, label: 'Studio AI' },
+  { href: '/dashboard/studio', icon: Wand, label: 'Catalyst GTM' },
   { href: '/dashboard/gemini-extension', icon: Icons.gemini, label: 'Gemini Extension' },
 ];
 
@@ -103,5 +103,3 @@ export default function AppSidebar() {
     </Sidebar>
   );
 }
-
-    

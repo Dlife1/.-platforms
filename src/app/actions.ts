@@ -20,6 +20,7 @@ import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
 import { assembleAlbum, AssembleAlbumInputSchema, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
 import { executePayout, ExecutePayoutInputSchema, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
 import { onTrackUpload, OnTrackUploadInputSchema } from '@/ai/flows/on-track-upload';
+import { catalystGtmStrategy, CatalystGtmStrategyInputSchema, type CatalystGtmStrategyInput } from '@/ai/flows/catalyst-gtm-flow';
 import { getArtistDetails } from '@/ai/tools/spotify';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
@@ -128,5 +129,18 @@ export async function getSpotifyArtistDetailsAction(input: { accessToken: string
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };
+    }
+}
+
+export async function catalystGtmStrategyAction(input: CatalystGtmStrategyInput) {
+    const parsed = CatalystGtmStrategyInputSchema.safeParse(input);
+    if (!parsed.success) {
+        return { error: JSON.stringify(parsed.error.format()) };
+    }
+    try {
+        const result = await catalystGtmStrategy(parsed.data);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred during GTM strategy generation.' };
     }
 }

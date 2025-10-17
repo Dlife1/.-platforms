@@ -16,7 +16,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/assembler': 'ARIA Album Assembler',
   '/dashboard/connections': 'Manage Connections',
   '/dashboard/mission-control': 'Mission Control',
-  '/dashboard/studio': 'Studio AI',
+  '/dashboard/studio': 'Catalyst GTM',
   '/dashboard/gemini-extension': 'Gemini Extension',
 };
 
@@ -33,5 +33,3 @@ export default function AppHeader() {
     </header>
   );
 }
-
-    
