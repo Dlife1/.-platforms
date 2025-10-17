@@ -54,7 +54,8 @@
               "analyzeDigitalLandscapeFlow",
               "getTailoredSuggestionsFromARIAFlow",
               "automateDataBackedPitchesFlow",
-              "assembleAlbum"
+              "assembleAlbum",
+              "generateAuraMetadataFlow"
             ]
           },
           "data": {
@@ -107,6 +108,30 @@
           }
         },
         "required": ["trackIds"]
+      },
+      "GenerateAuraMetadataInput": {
+        "type": "object",
+        "description": "Input data for the 'generateAuraMetadataFlow', based on the Aura prompt. Provide one of the asset identifiers.",
+        "properties": {
+          "assetUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the digital asset to analyze."
+          },
+          "assetFilePath": {
+            "type": "string",
+            "description": "File path of the digital asset to analyze."
+          },
+          "assetDescription": {
+            "type": "string",
+            "description": "A detailed textual description of the asset to analyze."
+          }
+        },
+        "oneOf": [
+          { "required": ["assetUrl"] },
+          { "required": ["assetFilePath"] },
+          { "required": ["assetDescription"] }
+        ]
       }
     }
   }
