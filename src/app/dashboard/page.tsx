@@ -1,8 +1,9 @@
-
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { FileUp, Mic, Bot, Star, Youtube, ListMusic, BrainCircuit, Search, Music, CheckCircle, Clock, Lightbulb, X, Menu } from 'lucide-react';
+import type { SVGProps } from "react";
+
 
 // --- MOCK DATA & HELPERS ---
 // In a real app, this would come from the Gemini API and your backend.
