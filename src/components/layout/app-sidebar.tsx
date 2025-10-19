@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '../firebase-provider';
 import { auth } from '@/lib/firebase-client';
 import { Button } from '../ui/button';
-import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand } from 'lucide-react';
+import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -36,6 +36,12 @@ const navItems = [
   { href: '/dashboard/studio', icon: Wand, label: 'Catalyst GTM' },
   { href: '/dashboard/gemini-extension', icon: Icons.gemini, label: 'Gemini Extension' },
 ];
+
+const newNavItems = [
+    { href: '/dashboard/engagement', icon: Heart, label: 'Engagement' },
+    { href: '/dashboard/touring', icon: Map, label: 'Touring' },
+    { href: '/dashboard/collaborations', icon: Users, label: 'Collaborations' },
+]
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -68,6 +74,23 @@ export default function AppSidebar() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           {navItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                className="justify-start"
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon className="h-5 w-5" />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+          <Separator className="my-2" />
+          <p className="px-4 text-xs text-muted-foreground font-semibold tracking-wider uppercase mb-1 group-data-[collapsible=icon]:hidden">Strategy</p>
+           {newNavItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild

@@ -55,7 +55,10 @@
               "getTailoredSuggestionsFromARIAFlow",
               "automateDataBackedPitchesFlow",
               "assembleAlbum",
-              "generateAuraMetadataFlow"
+              "generateAuraMetadataFlow",
+              "optimizeFanEngagementStrategyFlow",
+              "identifyTouringHotspotsFlow",
+              "discoverCollaborationOpportunitiesFlow"
             ]
           },
           "data": {
@@ -132,6 +135,56 @@
           { "required": ["assetFilePath"] },
           { "required": ["assetDescription"] }
         ]
+      },
+      "OptimizeFanEngagementStrategyInput": {
+        "type": "object",
+        "properties": {
+            "artistName": { "type": "string" },
+            "primaryGenre": { "type": "string" },
+            "socialMediaHandles": {
+                "type": "object",
+                "properties": {
+                    "instagram": { "type": "string" },
+                    "tiktok": { "type": "string" },
+                    "twitter": { "type": "string" }
+                }
+            },
+            "streamingPlatformLinks": {
+                "type": "object",
+                "properties": {
+                    "spotify": { "type": "string", "format": "uri" },
+                    "appleMusic": { "type": "string", "format": "uri" }
+                }
+            },
+            "recentCampaigns": { "type": "string" },
+            "engagementGoal": { "type": "string" }
+        },
+        "required": ["artistName", "primaryGenre", "socialMediaHandles", "streamingPlatformLinks", "recentCampaigns", "engagementGoal"]
+      },
+      "IdentifyTouringHotspotsInput": {
+        "type": "object",
+        "properties": {
+            "artistName": { "type": "string" },
+            "genre": { "type": "string" },
+            "listenerDataFile": { "type": "string", "description": "gs:// path to listener data" },
+            "socialEngagementData": { "type": "string" },
+            "targetAudience": { "type": "string" },
+            "venueSizePreference": { "type": "string" },
+            "shazamDataLink": { "type": "string", "format": "uri" }
+        },
+        "required": ["artistName", "genre", "listenerDataFile", "socialEngagementData", "targetAudience", "venueSizePreference"]
+      },
+      "DiscoverCollaborationOpportunitiesInput": {
+        "type": "object",
+        "properties": {
+            "artistName": { "type": "string" },
+            "artistMusicalStyle": { "type": "string" },
+            "artistAudienceDemographics": { "type": "string" },
+            "desiredCollaborationType": { "type": "string" },
+            "pastCollaborators": { "type": "array", "items": { "type": "string" } },
+            "spotifyArtistURI": { "type": "string" }
+        },
+        "required": ["artistName", "artistMusicalStyle", "artistAudienceDemographics", "desiredCollaborationType"]
       }
     }
   }

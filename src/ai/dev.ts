@@ -12,3 +12,6 @@ import '@/ai/flows/execute-payout.ts';
 import '@/ai/flows/synergy-radar.ts';
 import '@/ai/flows/catalyst-gtm-flow.ts';
 import '@/ai/tools/spotify.ts';
+import '@/ai/flows/optimize-fan-engagement-strategy.ts';
+import '@/ai/flows/identify-touring-hotspots.ts';
+import '@/ai/flows/discover-collaboration-opportunities.ts';

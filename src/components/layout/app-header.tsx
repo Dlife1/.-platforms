@@ -18,6 +18,9 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/mission-control': 'Mission Control',
   '/dashboard/studio': 'Catalyst GTM',
   '/dashboard/gemini-extension': 'Gemini Extension',
+  '/dashboard/engagement': 'Fan Engagement Strategy',
+  '/dashboard/touring': 'Touring Hotspots',
+  '/dashboard/collaborations': 'Collaboration Discovery',
 };
 
 export default function AppHeader() {

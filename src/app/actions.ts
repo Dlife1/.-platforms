@@ -22,6 +22,21 @@ import { executePayout, ExecutePayoutInputSchema, type ExecutePayoutInput } from
 import { onTrackUpload, OnTrackUploadInputSchema } from '@/ai/flows/on-track-upload';
 import { catalystGtmStrategy, CatalystGtmStrategyInputSchema, type CatalystGtmStrategyInput } from '@/ai/flows/catalyst-gtm-flow';
 import { getArtistDetails } from '@/ai/tools/spotify';
+import { 
+  optimizeFanEngagementStrategy, 
+  OptimizeFanEngagementStrategyInputSchema, 
+  type OptimizeFanEngagementStrategyInput 
+} from '@/ai/flows/optimize-fan-engagement-strategy';
+import { 
+  identifyTouringHotspots, 
+  IdentifyTouringHotspotsInputSchema, 
+  type IdentifyTouringHotspotsInput 
+} from '@/ai/flows/identify-touring-hotspots';
+import { 
+  discoverCollaborationOpportunities, 
+  DiscoverCollaborationOpportunitiesInputSchema, 
+  type DiscoverCollaborationOpportunitiesInput 
+} from '@/ai/flows/discover-collaboration-opportunities';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -142,5 +157,44 @@ export async function catalystGtmStrategyAction(input: CatalystGtmStrategyInput)
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during GTM strategy generation.' };
+    }
+}
+
+export async function optimizeFanEngagementAction(input: OptimizeFanEngagementStrategyInput) {
+    const parsed = OptimizeFanEngagementStrategyInputSchema.safeParse(input);
+    if (!parsed.success) {
+        return { error: JSON.stringify(parsed.error.format()) };
+    }
+    try {
+        const result = await optimizeFanEngagementStrategy(parsed.data);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred.' };
+    }
+}
+
+export async function identifyTouringHotspotsAction(input: IdentifyTouringHotspotsInput) {
+    const parsed = IdentifyTouringHotspotsInputSchema.safeParse(input);
+    if (!parsed.success) {
+        return { error: JSON.stringify(parsed.error.format()) };
+    }
+    try {
+        const result = await identifyTouringHotspots(parsed.data);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred.' };
+    }
+}
+
+export async function discoverCollaborationOpportunitiesAction(input: DiscoverCollaborationOpportunitiesInput) {
+    const parsed = DiscoverCollaborationOpportunitiesInputSchema.safeParse(input);
+    if (!parsed.success) {
+        return { error: JSON.stringify(parsed.error.format()) };
+    }
+    try {
+        const result = await discoverCollaborationOpportunities(parsed.data);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred.' };
     }
 }
