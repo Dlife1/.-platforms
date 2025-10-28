@@ -177,7 +177,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A01</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00001</ISRC>
+                <ISRC>US-LNK-25-00001</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -203,7 +203,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A02</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00002</ISRC>
+                <ISRC>US-LNK-25-00002</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -229,7 +229,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A03</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00003</ISRC>
+                <ISRC>US-LNK-25-00003</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -255,7 +255,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A04</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00004</ISRC>
+                <ISRC>US-LNK-25-00004</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -281,7 +281,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A05</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00005</ISRC>
+                <ISRC>US-LNK-25-00005</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -307,7 +307,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A06</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00006</ISRC>
+                <ISRC>US-LNK-25-00006</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -333,7 +333,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A07</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00007</ISRC>
+                <ISRC>US-LNK-25-00007</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -359,7 +359,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A08</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00008</ISRC>
+                <ISRC>US-LNK-25-00008</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -385,7 +385,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A09</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00009</ISRC>
+                <ISRC>US-LNK-25-00009</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -411,7 +411,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <ResourceReference>A10</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
             <SoundRecordingId>
-                <ISRC>US-XYZ-25-00010</ISRC>
+                <ISRC>US-LNK-25-00010</ISRC>
             </SoundRecordingId>
             <ResourceDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
@@ -861,6 +861,8 @@ export default function UploadPage() {
     </>
   );
 }
+
+    
 
     
 
