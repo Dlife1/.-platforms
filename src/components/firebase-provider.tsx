@@ -8,7 +8,7 @@ import { app, auth as firebaseAuth } from '@/lib/firebase-client';
 const ownerUser: User = {
     uid: 'pO38Monp8hVrG4PkIXkKl7oB2l23',
     email: 'zacd87@gmail.com',
-    displayName: 'Zac𝕯ʷ प्रॉब्लमᵃ𝔠ᵗ❦︎ᵗˢ',
+    displayName: 'Zacdwatts',
     photoURL: `https://avatar.vercel.sh/pO38Monp8hVrG4PkIXkKl7oB2l23.png`,
     emailVerified: true,
     isAnonymous: false,
