@@ -58,7 +58,8 @@
               "generateAuraMetadataFlow",
               "optimizeFanEngagementStrategyFlow",
               "identifyTouringHotspotsFlow",
-              "discoverCollaborationOpportunitiesFlow"
+              "discoverCollaborationOpportunitiesFlow",
+              "dreamTrackFlow"
             ]
           },
           "data": {
@@ -185,6 +186,14 @@
             "spotifyArtistURI": { "type": "string" }
         },
         "required": ["artistName", "artistMusicalStyle", "artistAudienceDemographics", "desiredCollaborationType"]
+      },
+      "DreamTrackInput": {
+        "type": "object",
+        "properties": {
+          "prompt": { "type": "string" },
+          "imageDataUri": { "type": "string", "format": "uri", "description": "Optional image as a data URI." }
+        },
+        "required": ["prompt"]
       }
     }
   }

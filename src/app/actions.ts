@@ -37,6 +37,7 @@ import {
   DiscoverCollaborationOpportunitiesInputSchema, 
   type DiscoverCollaborationOpportunitiesInput 
 } from '@/ai/flows/discover-collaboration-opportunities';
+import { dreamTrackFlow, DreamTrackInputSchema, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -193,6 +194,19 @@ export async function discoverCollaborationOpportunitiesAction(input: DiscoverCo
     }
     try {
         const result = await discoverCollaborationOpportunities(parsed.data);
+        return { success: result };
+    } catch (e: any) {
+        return { error: e.message || 'An unexpected error occurred.' };
+    }
+}
+
+export async function dreamTrackAction(input: DreamTrackInput) {
+    const parsed = DreamTrackInputSchema.safeParse(input);
+    if (!parsed.success) {
+        return { error: JSON.stringify(parsed.error.format()) };
+    }
+    try {
+        const result = await dreamTrackFlow(parsed.data);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };

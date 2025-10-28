@@ -21,6 +21,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/engagement': 'Fan Engagement Strategy',
   '/dashboard/touring': 'Touring Hotspots',
   '/dashboard/collaborations': 'Collaboration Discovery',
+  '/dashboard/dreamtrack': 'DreamTrack Video Studio',
 };
 
 export default function AppHeader() {

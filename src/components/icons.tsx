@@ -22,6 +22,7 @@ import {
   Star,
   Wand,
   Gem,
+  Film,
 } from "lucide-react";
 
 export const Icons = {
@@ -42,6 +43,7 @@ export const Icons = {
   ),
   gemini: Gem,
   wand: Wand,
+  film: Film,
   dashboard: LayoutDashboard,
   opportunities: Search,
   pitch: Send,

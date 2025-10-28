@@ -15,3 +15,4 @@ import '@/ai/tools/spotify.ts';
 import '@/ai/flows/optimize-fan-engagement-strategy.ts';
 import '@/ai/flows/identify-touring-hotspots.ts';
 import '@/ai/flows/discover-collaboration-opportunities.ts';
+import '@/ai/flows/dream-track-flow.ts';
