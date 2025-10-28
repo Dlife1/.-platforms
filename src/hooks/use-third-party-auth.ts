@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -49,15 +50,17 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
   const { toast } = useToast();
 
   useEffect(() => {
-    if (artistData) {
-      setSpotifyConnected(!!artistData.spotifyArtistId);
-      setAppleMusicConnected(!!artistData.appleMusicArtistId);
-      setYoutubeConnected(!!artistData.youtubeChannelId);
-      setAuthLoading(false);
-    } else {
-      // Keep loading if artistData is not yet available
+    if (artistData === undefined) {
+      // Still loading, do nothing
       setAuthLoading(true);
+      return;
     }
+    
+    setSpotifyConnected(!!artistData?.spotifyArtistId);
+    setAppleMusicConnected(!!artistData?.appleMusicArtistId);
+    setYoutubeConnected(!!artistData?.youtubeChannelId);
+    setAuthLoading(false);
+    
   }, [artistData]);
 
 
