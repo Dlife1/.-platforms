@@ -47,7 +47,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                        xsi:schemaLocation="http://ddex.net/xml/ern/382 http://ddex.net/xml/ern/382/release-notification.xsd"
                        MessageSchemaVersionId="382">
-    
     <MessageHeader>
         <MessageId>LinkZ-ZacDWatts-TriDTercet-1234567890</MessageId>
         <MessageSender>
@@ -65,7 +64,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
         <MessageCreatedDateTime>2025-10-28T10:00:00Z</MessageCreatedDateTime>
         <MessageControlType>LiveMessage</MessageControlType>
     </MessageHeader>
-    
     <PartyList>
         <Party>
             <PartyId>DPID:ZacDWattsDPID001</PartyId>
@@ -80,7 +78,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             </PartyName>
         </Party>
     </PartyList>
-
     <ReleaseList>
         <Release IsMainRelease="true">
             <ReleaseReference>R01</ReleaseReference>
@@ -175,7 +172,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             </ReleaseDetailsByTerritory>
         </Release>
     </ReleaseList>
-    
     <ResourceList>
         <SoundRecording>
             <ResourceReference>A01</ResourceReference>
@@ -203,7 +199,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-
         <SoundRecording>
             <ResourceReference>A02</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -230,7 +225,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A03</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -257,7 +251,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A04</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -284,7 +277,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A05</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -311,7 +303,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A06</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -338,7 +329,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A07</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -365,7 +355,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A08</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -392,7 +381,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A09</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -419,7 +407,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-        
         <SoundRecording>
             <ResourceReference>A10</ResourceReference>
             <Type>MusicalWorkSoundRecording</Type>
@@ -446,7 +433,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </TechnicalSoundRecordingDetails>
             </ResourceDetailsByTerritory>
         </SoundRecording>
-
         <Image>
             <ResourceReference>D01</ResourceReference>
             <Type>FrontCoverImage</Type>
@@ -464,7 +450,6 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             </ResourceDetailsByTerritory>
         </Image>
     </ResourceList>
-
     <DealList>
         <ReleaseDeal>
             <DealReleaseReference>R01</DealReleaseReference>
@@ -876,5 +861,7 @@ export default function UploadPage() {
     </>
   );
 }
+
+    
 
     
