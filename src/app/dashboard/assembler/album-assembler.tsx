@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
 import { assembleAlbumAction, onTrackUploadAction } from '@/app/actions';
-import { AssembleAlbumOutput } from '@/ai/flows/assemble-album';
+import { type AssembleAlbumOutput } from '@/lib/firebase-schema';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { useAuth } from '@/components/firebase-provider';

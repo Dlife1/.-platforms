@@ -119,3 +119,21 @@ export const DebriefSchema = z.object({
   upcomingMissions: z.array(UpcomingMissionsSchema),
 });
 export type DebriefData = z.infer<typeof DebriefSchema>;
+
+
+// assemble-album flow
+export const AssembleAlbumInputSchema = z.object({
+  trackIds: z.array(z.string()).min(1, 'At least one track ID is required.'),
+});
+export type AssembleAlbumInput = z.infer<typeof AssembleAlbumInputSchema>;
+
+export const AssembleAlbumOutputSchema = z.object({
+  albumTitle: z.string(),
+  tracklist: z.array(z.object({
+    originalId: z.string(),
+    newName: z.string(),
+    sequence: z.number(),
+  })),
+  artworkUrls: z.array(z.string().url()),
+});
+export type AssembleAlbumOutput = z.infer<typeof AssembleAlbumOutputSchema>;

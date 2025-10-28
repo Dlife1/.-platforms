@@ -14,8 +14,8 @@ import {
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
 import { importDebrief } from '@/ai/flows/import-debrief-flow';
-import { type DebriefData } from '@/lib/firebase-schema';
-import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
+import { type DebriefData, type AssembleAlbumInput } from '@/lib/firebase-schema';
+import { assembleAlbum } from '@/ai/flows/assemble-album';
 import { executePayout, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
 import { onTrackUpload, type OnTrackUploadInput } from '@/ai/flows/on-track-upload';
 import { catalystGtmStrategy, type CatalystGtmStrategyInput } from '@/ai/flows/catalyst-gtm-flow';

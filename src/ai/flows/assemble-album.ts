@@ -10,23 +10,10 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { getFirebaseAdminDb } from '@/lib/firebase-admin';
-import { TrackSchema } from '@/lib/firebase-schema';
+import { TrackSchema, AssembleAlbumInputSchema, AssembleAlbumOutputSchema, type AssembleAlbumInput, type AssembleAlbumOutput } from '@/lib/firebase-schema';
 
-export const AssembleAlbumInputSchema = z.object({
-  trackIds: z.array(z.string()).min(1, 'At least one track ID is required.'),
-});
-export type AssembleAlbumInput = z.infer<typeof AssembleAlbumInputSchema>;
+export type { AssembleAlbumInput, AssembleAlbumOutput };
 
-export const AssembleAlbumOutputSchema = z.object({
-  albumTitle: z.string(),
-  tracklist: z.array(z.object({
-    originalId: z.string(),
-    newName: z.string(),
-    sequence: z.number(),
-  })),
-  artworkUrls: z.array(z.string().url()),
-});
-export type AssembleAlbumOutput = z.infer<typeof AssembleAlbumOutputSchema>;
 
 const albumPrompt = ai.definePrompt({
     name: 'assembleAlbumPrompt',
