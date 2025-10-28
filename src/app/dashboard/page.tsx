@@ -1,14 +1,13 @@
 
 'use client';
 
-import React, { useState } from 'react';
-import type { SVGProps } from "react";
+import React from 'react';
 import Link from 'next/link';
-import { FileUp, Mic, Bot, Star, Youtube, ListMusic, Music, CheckCircle, Lightbulb, X, Menu } from 'lucide-react';
+import { FileUp, Mic, Bot, Music, ListMusic, Youtube, CheckCircle, Lightbulb, Users, Map, Heart, Film, Combine, Rocket, FileJson, Link as LinkIcon, Send, Search, LayoutDashboard, User, DollarSign, Wand, Gem, LucideIcon } from 'lucide-react';
 
 
-// --- MOCK DATA & HELPERS ---
-// In a real app, this would come from the Gemini API and your backend.
+// --- DATA & HELPERS ---
+// In a real app, this would come from your backend.
 const mockProject = {
   title: "Orion's Belt",
   description: "Synthwave track, focusing on 80s nostalgia with a modern twist.",
@@ -30,12 +29,26 @@ Synaptic ghosts haunt the machine
 Lost the a-data stream
 Will find our way home again`;
 
-const mockAiTools = [
-  { name: "AI Lyric & Sentiment Analyzer", icon: Bot, platform: "LinKZ" },
-  { name: "New Album AI Metalic", icon: Music, platform: "Sectibe" },
-  { name: "VersaTune Flow", icon: ListMusic, platform: "LinKZ" },
-  { name: "YouTube Placement Radar", icon: Youtube, platform: "LinKZ" },
+const allAiTools: { name: string; icon: LucideIcon; platform: string; href: string }[] = [
+    { name: 'Dashboard', icon: LayoutDashboard, platform: 'LinKZ', href: '/dashboard' },
+    { name: 'Opportunity Analysis', icon: Search, platform: 'LinKZ', href: '/dashboard/opportunities' },
+    { name: 'Pitch Automation', icon: Send, platform: 'LinKZ', href: '/dashboard/pitch' },
+    { name: 'ARIA Companion', icon: Bot, platform: 'LinKZ', href: '/dashboard/aria' },
+    { name: 'Album Assembler', icon: Combine, platform: 'LinKZ', href: '/dashboard/assembler' },
+    { name: 'Music Upload & Mgmt', icon: FileUp, platform: 'LinKZ', href: '/dashboard/upload' },
+    { name: 'Impact Profile', icon: User, platform: 'LinKZ', href: '/dashboard/profile' },
+    { name: 'Cash Out', icon: DollarSign, platform: 'LinKZ', href: '/dashboard/cash-out' },
+    { name: 'Manage Connections', icon: LinkIcon, platform: 'LinKZ', href: '/dashboard/connections' },
+    { name: 'Mission Control', icon: Rocket, platform: 'LinKZ', href: '/dashboard/mission-control' },
+    { name: 'Debrief Importer', icon: FileJson, platform: 'LinKZ', href: '/dashboard/debrief' },
+    { name: 'Catalyst GTM', icon: Wand, platform: 'LinKZ', href: '/dashboard/studio' },
+    { name: 'Gemini Extension', icon: Gem, platform: 'LinKZ', href: '/dashboard/gemini-extension' },
+    { name: 'Fan Engagement', icon: Heart, platform: 'LinKZ', href: '/dashboard/engagement' },
+    { name: 'Touring Hotspots', icon: Map, platform: 'LinKZ', href: '/dashboard/touring' },
+    { name: 'Collaboration Discovery', icon: Users, platform: 'LinKZ', href: '/dashboard/collaborations' },
+    { name: 'DreamTrack Video', icon: Film, platform: 'LinKZ', href: '/dashboard/dreamtrack' },
 ];
+
 
 const mockGeminiSuggestions = [
     "Optimize 'Orion's Belt' bass for car speakers.",
@@ -59,7 +72,7 @@ const ActiveProjectCard = ({ project }: { project: typeof mockProject }) => (
                         <p className="text-slate-400 text-sm mt-1">{project.description}</p>
                     </div>
                     <button className="p-2 text-slate-400 hover:text-white">
-                        <Star size={20} />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                     </button>
                 </div>
                 <div className="mt-4">
@@ -127,7 +140,7 @@ const LyricAnalyzerCard = ({ lyrics }: { lyrics: string }) => (
         <div className="flex justify-between items-center">
             <h4 className="font-bold text-white">AI Lyric & Sentiment Analyzer</h4>
             <button className="p-2 text-slate-400 hover:text-white">
-                <Star size={18} />
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </button>
         </div>
         <div className="my-4 p-4 bg-slate-900/50 rounded-lg text-slate-300 text-sm whitespace-pre-wrap font-mono flex-grow">
@@ -167,16 +180,18 @@ const AudioAnalysisCard = () => (
 );
 
 // AI Tool Catalog Card
-const AIToolCard = ({ tool }: { tool: { name: string; icon: React.ElementType; platform: string; } }) => (
-    <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex items-center gap-4 hover:bg-slate-700/50 transition-colors duration-200">
-        <div className="p-2 bg-slate-700 rounded-md">
-            <tool.icon className="w-6 h-6 text-purple-400" />
+const AIToolCard = ({ tool }: { tool: { name: string; icon: React.ElementType; platform: string; href: string } }) => (
+    <Link href={tool.href} className="block">
+        <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex items-center gap-4 hover:bg-slate-700/50 transition-colors duration-200">
+            <div className="p-2 bg-slate-700 rounded-md">
+                <tool.icon className="w-6 h-6 text-purple-400" />
+            </div>
+            <div>
+                <h5 className="font-semibold text-white text-sm">{tool.name}</h5>
+                <p className="text-xs text-slate-400">{tool.platform}</p>
+            </div>
         </div>
-        <div>
-            <h5 className="font-semibold text-white text-sm">{tool.name}</h5>
-            <p className="text-xs text-slate-400">{tool.platform}</p>
-        </div>
-    </div>
+    </Link>
 );
 
 
@@ -220,7 +235,7 @@ export default function GeminiUIPage() {
                             <div>
                                 <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">AI Tool Catalog</h2>
                                 <div className="space-y-4">
-                                    {mockAiTools.map((tool, index) => <AIToolCard key={index} tool={tool} />)}
+                                    {allAiTools.map((tool, index) => <AIToolCard key={index} tool={tool} />)}
                                 </div>
                             </div>
                             <div>
