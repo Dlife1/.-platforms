@@ -499,6 +499,8 @@ const DdexImporter = () => {
         }
         setIsRegistering(true);
         const tracks = parsedData['ern:NewReleaseMessage'].ResourceList.SoundRecording;
+        const artistName = user.displayName || 'Unknown Artist';
+
 
         try {
             let registeredCount = 0;
@@ -507,7 +509,7 @@ const DdexImporter = () => {
                 const title = track.ResourceDetailsByTerritory.Title.TitleText._text;
                 const response = await onTrackUploadAction({
                     artistId: user.uid,
-                    artistName: user.displayName || 'Unknown Artist',
+                    artistName: artistName,
                     title: title,
                     storagePath: `ddex_import/tracks/${user.uid}/${title}.wav`,
                     artworkPath: `ddex_import/artwork/${user.uid}/${title}.jpg`,
@@ -862,9 +864,3 @@ export default function UploadPage() {
     </>
   );
 }
-
-    
-
-    
-
-    
