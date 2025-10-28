@@ -183,7 +183,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
     <ReleaseList>
         <Release>
             <ReleaseId><ICPN IsEan="false">191234567892</ICPN></ReleaseId>
-            <ReferenceTitle><TitleText>I'm Zacdwatts</TitleText></ReferenceTitle>
+            <ReferenceTitle><TitleText>I am Zacdwatts</TitleText></ReferenceTitle>
             <ReleaseResourceReferenceList>
                 <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A1</ReleaseResourceReference>
                 <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A2</ReleaseResourceReference>
