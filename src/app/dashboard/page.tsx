@@ -3,7 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { FileUp, Mic, Bot, Music, ListMusic, Youtube, CheckCircle, Lightbulb, Users, Map, Heart, Film, Combine, Rocket, FileJson, Link as LinkIcon, Send, Search, LayoutDashboard, User, DollarSign, Wand, Gem, LucideIcon, Smartphone } from 'lucide-react';
+import { FileUp, Mic, BotMessageSquare, Music, ListMusic, Youtube, CheckCircle, Lightbulb, Users, Map, Heart, Film, Combine, Rocket, FileJson, Link as LinkIcon, Send, Search, LayoutDashboard, User, DollarSign, Wand, Gem, LucideIcon, Smartphone } from 'lucide-react';
 
 
 // --- DATA & HELPERS ---
@@ -33,7 +33,7 @@ const allAiTools: { name: string; icon: LucideIcon; platform: string; href: stri
     { name: 'Dashboard', icon: LayoutDashboard, platform: 'LinKZ', href: '/dashboard' },
     { name: 'Opportunity Analysis', icon: Search, platform: 'LinKZ', href: '/dashboard/opportunities' },
     { name: 'Pitch Automation', icon: Send, platform: 'LinKZ', href: '/dashboard/pitch' },
-    { name: 'ARIA Companion', icon: Bot, platform: 'LinKZ', href: '/dashboard/aria' },
+    { name: 'ARIA Companion', icon: BotMessageSquare, platform: 'LinKZ', href: '/dashboard/aria' },
     { name: 'Album Assembler', icon: Combine, platform: 'LinKZ', href: '/dashboard/assembler' },
     { name: 'Music Upload & Mgmt', icon: FileUp, platform: 'LinKZ', href: '/dashboard/upload' },
     { name: 'Impact Profile', icon: User, platform: 'LinKZ', href: '/dashboard/profile' },
@@ -249,7 +249,7 @@ export default function GeminiUIPage() {
                                         </div>
                                     ))}
                                      <button className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200">
-                                        <Bot size={18} />
+                                        <BotMessageSquare size={18} />
                                         <span>Ask Gemini</span>
                                     </button>
                                 </div>
