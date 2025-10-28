@@ -38,4 +38,3 @@ export default function AppHeader() {
       <h1 className="font-headline text-xl font-semibold">{title}</h1>
     </header>
   );
-}

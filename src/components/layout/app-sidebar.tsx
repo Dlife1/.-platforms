@@ -60,6 +60,7 @@ export default function AppSidebar() {
   const router = useRouter();
 
   const handleLogout = async () => {
+    if (!auth) return;
     await auth.signOut();
     router.push('/login');
   };
