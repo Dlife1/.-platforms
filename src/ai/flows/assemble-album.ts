@@ -58,7 +58,7 @@ const assembleAlbumFlow = ai.defineFlow(
     // Generate AI artwork
     const artworkGenerationPromises = Array(4).fill(null).map(async (_, index) => {
         const { media } = await ai.generate({
-            model: 'googleai/imagen-4.0-fast-generate-001',
+            model: 'googleai/imagen-4.0-image-generate-001',
             prompt: `Generate an abstract, vibrant album cover for a music album titled "${title}". The style should be modern and minimalist, with a mix of electric blue, vibrant purple, and dark grey. Hint: ${tracks.map(t => t.sonicFingerprint.mood).join(', ')}. Variation ${index + 1}.`,
         });
         if (!media.url) throw new Error('Artwork generation failed');

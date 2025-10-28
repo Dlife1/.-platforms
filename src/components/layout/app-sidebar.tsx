@@ -34,6 +34,7 @@ const navItems = [
 ];
 
 const mcpTools = [
+    { href: '/dashboard/gresham', icon: Icons.dashboard, label: 'Gresham Dashboard'},
     { href: '/dashboard/mission-control', icon: Rocket, label: 'Mission Control' },
     { href: '/dashboard/debrief', icon: FileJson, label: 'Debrief' },
 ];
