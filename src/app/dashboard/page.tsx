@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
-import { FileUp, Mic, Bot, Star, Youtube, ListMusic, BrainCircuit, Search, Music, CheckCircle, Clock, Lightbulb, X, Menu } from 'lucide-react';
+import React, { useState } from 'react';
 import type { SVGProps } from "react";
+import { FileUp, Mic, Bot, Star, Youtube, ListMusic, BrainCircuit, Music, CheckCircle, Lightbulb, X, Menu } from 'lucide-react';
 
 
 // --- MOCK DATA & HELPERS ---
@@ -43,48 +43,6 @@ const mockGeminiSuggestions = [
 
 
 // --- INDIVIDUAL UI LEGO BLOCKS ---
-
-// Header Component
-const Header = ({ onMenuClick }: { onMenuClick: () => void }) => (
-    <header className="bg-slate-900/50 backdrop-blur-lg sticky top-0 z-50 flex items-center justify-between p-4 border-b border-slate-700/50">
-        <div className="flex items-center gap-3">
-            <Bot className="w-8 h-8 text-purple-400" />
-            <h1 className="text-xl font-bold text-white tracking-wider">LinkZ <span className="font-light text-purple-300">| Gemini UI</span></h1>
-        </div>
-        <button onClick={onMenuClick} className="md:hidden p-2 text-white">
-            <Menu className="w-6 h-6" />
-        </button>
-    </header>
-);
-
-// Main Navigation / Sidebar
-const Sidebar = ({ isVisible, onClose }: { isVisible: boolean, onClose: () => void }) => (
-    <>
-        <div 
-            className={`fixed inset-0 bg-black/60 z-40 transition-opacity md:hidden ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
-            onClick={onClose}
-        ></div>
-        <nav className={`fixed top-0 left-0 h-full w-64 bg-slate-900/80 backdrop-blur-xl z-50 transform transition-transform ${isVisible ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 md:w-56 md:flex-shrink-0`}>
-            <div className="flex items-center justify-between p-4 border-b border-slate-700/50 md:hidden">
-                <h2 className="text-lg font-bold text-white">Menu</h2>
-                <button onClick={onClose} className="p-2 text-white">
-                    <X className="w-6 h-6" />
-                </button>
-            </div>
-            <ul className="flex flex-col p-4 space-y-2 text-slate-300">
-                {['Dashboard', 'Radar', 'Projects', 'Payouts', 'Album Build'].map(item => (
-                    <li key={item}>
-                        <a href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-500/10 hover:text-white transition-all duration-200">
-                            <Bot size={20} />
-                            <span>{item}</span>
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </nav>
-    </>
-);
-
 
 // Active Project Card Component
 const ActiveProjectCard = ({ project }: { project: typeof mockProject }) => (
@@ -222,73 +180,65 @@ const AIToolCard = ({ tool }: { tool: { name: string; icon: React.ElementType; p
 
 // Main App Component - The "Generative UI Engine" Simulator
 export default function GeminiUIPage() {
-    const [isSidebarVisible, setSidebarVisible] = useState(false);
-
-    const toggleSidebar = () => setSidebarVisible(!isSidebarVisible);
-
     return (
-        <div className="min-h-screen bg-slate-900 text-white font-sans antialiased">
+        <div className="text-white font-sans antialiased -m-4 sm:-m-6 lg:-m-8">
             {/* Background Gradient */}
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-900/50 opacity-50"></div>
+            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-900/50 opacity-50 z-[-1]"></div>
             <div className="absolute top-[-20%] left-[-20%] w-96 h-96 bg-purple-900/30 rounded-full filter blur-3xl animate-pulse"></div>
             <div className="absolute bottom-[-20%] right-[-20%] w-96 h-96 bg-indigo-900/30 rounded-full filter blur-3xl animate-pulse delay-1000"></div>
 
-            <div className="relative flex">
-                <Sidebar isVisible={isSidebarVisible} onClose={() => setSidebarVisible(false)} />
-                <main className="flex-grow p-4 md:p-8 transition-all duration-300">
-                    <Header onMenuClick={toggleSidebar} />
-                    <div className="mt-8 space-y-8">
-                        
-                        {/* Section: Active Project */}
-                        <section>
-                            <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">Project Hub</h2>
-                            <ActiveProjectCard project={mockProject} />
-                        </section>
+            <div className="relative p-4 md:p-8">
+                <div className="space-y-8">
+                    
+                    {/* Section: Active Project */}
+                    <section>
+                        <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">Project Hub</h2>
+                        <ActiveProjectCard project={mockProject} />
+                    </section>
 
-                        {/* Section: Gemini Powered Lego Blocks Grid */}
-                        <section>
-                             <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">AI Analysis Dashboard</h2>
-                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                                <div className="lg:col-span-1">
-                                    <AudioAnalysisCard />
-                                </div>
-                                <div className="lg:col-span-1">
-                                    <LyricAnalyzerCard lyrics={mockLyrics} />
-                                </div>
-                                <div className="lg:col-span-1">
-                                    <GeminiInsightsCard insights={mockGeminiInsights} />
+                    {/* Section: Gemini Powered Lego Blocks Grid */}
+                    <section>
+                         <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">AI Analysis Dashboard</h2>
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div className="lg:col-span-1">
+                                <AudioAnalysisCard />
+                            </div>
+                            <div className="lg:col-span-1">
+                                <LyricAnalyzerCard lyrics={mockLyrics} />
+                            </div>
+                            <div className="lg:col-span-1">
+                                <GeminiInsightsCard insights={mockGeminiInsights} />
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Section: AI Tools and Suggestions */}
+                    <section>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">AI Tool Catalog</h2>
+                                <div className="space-y-4">
+                                    {mockAiTools.map((tool, index) => <AIToolCard key={index} tool={tool} />)}
                                 </div>
                             </div>
-                        </section>
-                        
-                        {/* Section: AI Tools and Suggestions */}
-                        <section>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                <div>
-                                    <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">AI Tool Catalog</h2>
-                                    <div className="space-y-4">
-                                        {mockAiTools.map((tool, index) => <AIToolCard key={index} tool={tool} />)}
-                                    </div>
-                                </div>
-                                <div>
-                                    <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">Gemini Suggestions</h2>
-                                    <div className="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 space-y-4">
-                                        {mockGeminiSuggestions.map((suggestion, index) => (
-                                            <div key={index} className="flex items-start gap-3 text-slate-300">
-                                                <Lightbulb className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-1" />
-                                                <p>{suggestion}</p>
-                                            </div>
-                                        ))}
-                                         <button className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200">
-                                            <Bot size={18} />
-                                            <span>Ask Gemini</span>
-                                        </button>
-                                    </div>
+                            <div>
+                                <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">Gemini Suggestions</h2>
+                                <div className="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 space-y-4">
+                                    {mockGeminiSuggestions.map((suggestion, index) => (
+                                        <div key={index} className="flex items-start gap-3 text-slate-300">
+                                            <Lightbulb className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-1" />
+                                            <p>{suggestion}</p>
+                                        </div>
+                                    ))}
+                                     <button className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200">
+                                        <Bot size={18} />
+                                        <span>Ask Gemini</span>
+                                    </button>
                                 </div>
                             </div>
-                        </section>
-                    </div>
-                </main>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
     );
