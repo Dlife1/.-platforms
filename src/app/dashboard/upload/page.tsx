@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState } from 'react';
@@ -42,6 +41,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from '@/components/ui/textarea';
 import convert from 'xml-js';
+import { useDropzone } from 'react-dropzone';
+import { UploadCloud, Music, Image as ImageIcon } from 'lucide-react';
+import Image from 'next/image';
 
 const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
 <ern:NewReleaseMessage xmlns:ern="http://ddex.net/xml/ern/382"
@@ -504,7 +506,6 @@ const DdexImporter = () => {
 
         try {
             let registeredCount = 0;
-            // Use for...of loop to ensure sequential processing
             for (const track of (Array.isArray(tracks) ? tracks : [tracks])) {
                 const title = track.ResourceDetailsByTerritory.Title.TitleText._text;
                 const response = await onTrackUploadAction({
@@ -610,25 +611,55 @@ const ManualUpload = () => {
     const { toast } = useToast();
     const [isUploading, setIsUploading] = useState(false);
     const [songTitle, setSongTitle] = useState('');
+    const [audioFile, setAudioFile] = useState<File | null>(null);
+    const [artworkFile, setArtworkFile] = useState<File | null>(null);
+
+    const onAudioDrop = (acceptedFiles: File[]) => {
+        if (acceptedFiles.length > 0) {
+            setAudioFile(acceptedFiles[0]);
+        }
+    };
+
+    const onArtworkDrop = (acceptedFiles: File[]) => {
+        if (acceptedFiles.length > 0) {
+            setArtworkFile(acceptedFiles[0]);
+        }
+    };
+
+    const { getRootProps: getAudioRootProps, getInputProps: getAudioInputProps, isDragActive: isAudioDragActive } = useDropzone({
+        onDrop: onAudioDrop,
+        accept: { 'audio/*': [] },
+        maxFiles: 1,
+    });
+
+    const { getRootProps: getArtworkRootProps, getInputProps: getArtworkInputProps, isDragActive: isArtworkDragActive } = useDropzone({
+        onDrop: onArtworkDrop,
+        accept: { 'image/*': ['.jpeg', '.png', '.jpg'] },
+        maxFiles: 1,
+    });
 
      const handleUpload = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!user || !songTitle) {
-            toast({ variant: 'destructive', title: 'Missing Information', description: 'Please enter a song title.' });
+        if (!user || !songTitle || !audioFile) {
+            toast({ variant: 'destructive', title: 'Missing Information', description: 'Please provide a song title and an audio file.' });
             return;
         }
         setIsUploading(true);
         try {
+            // In a real app, you'd upload audioFile and artworkFile to a storage service
+            // and get back URLs. We are simulating this by just passing file names.
             const response = await onTrackUploadAction({
                 artistId: user.uid,
                 artistName: user.displayName || 'Unknown Artist',
                 title: songTitle,
-                storagePath: `tracks/${user.uid}/${songTitle}.wav`,
-                artworkPath: `artwork/${user.uid}/${songTitle}.jpg`,
+                storagePath: `tracks/${user.uid}/${audioFile.name}`,
+                artworkPath: artworkFile ? `artwork/${user.uid}/${artworkFile.name}` : `artwork/${user.uid}/default.jpg`,
             });
             if (response.success) {
                 toast({ title: 'Upload Successful!', description: `Track "${songTitle}" is now being processed.` });
                 setSongTitle('');
+                setAudioFile(null);
+                setArtworkFile(null);
             } else {
                 throw new Error(response.error || 'Failed to upload track.');
             }
@@ -642,39 +673,50 @@ const ManualUpload = () => {
     return (
          <Card>
             <CardHeader>
-            <CardTitle className="font-headline">Upload New Music</CardTitle>
+            <CardTitle className="font-headline">Upload New Single</CardTitle>
             <CardDescription>
                 Provide your music, artwork, and metadata. We'll handle the rest.
             </CardDescription>
             </CardHeader>
             <CardContent>
-            <form onSubmit={handleUpload} className="grid gap-6 md:grid-cols-2">
-                <div className="space-y-4">
+            <form onSubmit={handleUpload} className="grid gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="song-title">Song Title</Label>
-                    <Input id="song-title" placeholder="Enter song title" value={songTitle} onChange={(e) => setSongTitle(e.target.value)} />
+                    <Input id="song-title" placeholder="Enter song title" value={songTitle} onChange={(e) => setSongTitle(e.target.value)} required/>
                 </div>
-                <div className="space-y-2">
-                    <Label htmlFor="album-title">Album / EP (Optional)</Label>
-                    <Input id="album-title" placeholder="Enter album or EP title" />
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <Label htmlFor="audio-file">Audio File (WAV, FLAC, MP3)</Label>
+                        <div {...getAudioRootProps()} className={`p-6 border-2 border-dashed rounded-lg text-center cursor-pointer transition-colors ${isAudioDragActive ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50'}`}>
+                            <input {...getAudioInputProps()} />
+                            <UploadCloud className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
+                            {audioFile ? (
+                                <p className="text-sm text-primary font-medium">{audioFile.name}</p>
+                            ) : (
+                                <p className="text-sm text-muted-foreground">{isAudioDragActive ? 'Drop the file here...' : 'Drag & drop or click to select'}</p>
+                            )}
+                        </div>
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="artwork-file">Cover Art (JPG, PNG)</Label>
+                         <div {...getArtworkRootProps()} className={`p-6 border-2 border-dashed rounded-lg text-center cursor-pointer transition-colors aspect-square flex flex-col justify-center items-center ${isArtworkDragActive ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50'}`}>
+                            <input {...getArtworkInputProps()} />
+                            {artworkFile ? (
+                                <Image src={URL.createObjectURL(artworkFile)} alt="Artwork preview" width={128} height={128} className="max-h-full w-auto rounded-md" />
+                            ) : (
+                                <>
+                                    <ImageIcon className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
+                                    <p className="text-sm text-muted-foreground">{isArtworkDragActive ? 'Drop the image...' : 'Drag & drop or click'}</p>
+                                </>
+                            )}
+                        </div>
+                    </div>
                 </div>
-                </div>
-                <div className="space-y-4">
-                <div className="space-y-2">
-                    <Label htmlFor="audio-file">Audio File (WAV, FLAC, MP3)</Label>
-                    <Input id="audio-file" type="file" />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="artwork-file">Artwork (JPG, PNG)</Label>
-                    <Input id="artwork-file" type="file" />
-                </div>
-                </div>
-                <div className="md:col-span-2">
                 <Button type="submit" className="w-full md:w-auto" disabled={isUploading}>
                     {isUploading ? <Icons.spinner className="animate-spin mr-2" /> : <Icons.upload className="mr-2 h-4 w-4" />}
                     {isUploading ? 'Processing...' : 'Upload & Analyze'}
                 </Button>
-                </div>
             </form>
             </CardContent>
         </Card>
@@ -777,7 +819,7 @@ export default function UploadPage() {
        <Tabs defaultValue="ddex">
             <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="ddex">DDEX Import</TabsTrigger>
-                <TabsTrigger value="upload">Upload</TabsTrigger>
+                <TabsTrigger value="upload">Manual Upload</TabsTrigger>
             </TabsList>
             <TabsContent value="upload" className="mt-6">
                 <ManualUpload />
