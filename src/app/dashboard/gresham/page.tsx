@@ -227,7 +227,7 @@ const RecentActivity = () => {
 
 export default function GreshamDashboardPage() {
     const { user } = useAuth();
-    const artistRef = user ? db.collection('artists').doc(user.uid) : null;
+    const artistRef = user ? doc(db, 'artists', user.uid) : null;
     const [artistDoc, artistLoading] = useDocument(artistRef);
     const artistData = artistDoc?.data() as Artist | undefined;
     
