@@ -87,3 +87,35 @@ export const YouTubeOpportunitySchema = z.object({
   matchedTrackId: z.string(),
 });
 export type YouTubeOpportunity = z.infer<typeof YouTubeOpportunitySchema>;
+
+// debrief_reports collection
+const PioneerCohortSchema = z.object({
+  artistID: z.string(),
+  name: z.string(),
+  status: z.string(),
+  keySuccess: z.string(),
+});
+
+const KeyMetricsSchema = z.object({
+  totalStreams: z.number(),
+  monthlyListeners: z.number(),
+  totalMerchOrders: z.number(),
+  combinedRevenueUSD: z.number(),
+});
+
+const UpcomingMissionsSchema = z.object({
+  missionName: z.string(),
+  targetDate: z.string(),
+  description: z.string(),
+});
+
+export const DebriefSchema = z.object({
+  projectID: z.string(),
+  debriefTimestamp: z.string(),
+  operationalHub: z.string(),
+  currentStrategicDirective: z.string(),
+  pioneerCohort: z.array(PioneerCohortSchema),
+  keyMetrics_Pioneer01: KeyMetricsSchema,
+  upcomingMissions: z.array(UpcomingMissionsSchema),
+});
+export type DebriefData = z.infer<typeof DebriefSchema>;

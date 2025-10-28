@@ -13,7 +13,8 @@ import {
   getTailoredSuggestionsFromARIA,
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
-import { importDebrief, type DebriefData } from '@/ai/flows/import-debrief-flow';
+import { importDebrief } from '@/ai/flows/import-debrief-flow';
+import { type DebriefData } from '@/lib/firebase-schema';
 import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
 import { executePayout, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
 import { onTrackUpload, type OnTrackUploadInput } from '@/ai/flows/on-track-upload';

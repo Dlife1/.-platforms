@@ -9,38 +9,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { getFirebaseAdminDb } from '@/lib/firebase-admin';
-
-// Define the Zod schema for the new debrief object
-const PioneerCohortSchema = z.object({
-  artistID: z.string(),
-  name: z.string(),
-  status: z.string(),
-  keySuccess: z.string(),
-});
-
-const KeyMetricsSchema = z.object({
-  totalStreams: z.number(),
-  monthlyListeners: z.number(),
-  totalMerchOrders: z.number(),
-  combinedRevenueUSD: z.number(),
-});
-
-const UpcomingMissionsSchema = z.object({
-  missionName: z.string(),
-  targetDate: z.string(),
-  description: z.string(),
-});
-
-export const DebriefSchema = z.object({
-  projectID: z.string(),
-  debriefTimestamp: z.string(),
-  operationalHub: z.string(),
-  currentStrategicDirective: z.string(),
-  pioneerCohort: z.array(PioneerCohortSchema),
-  keyMetrics_Pioneer01: KeyMetricsSchema,
-  upcomingMissions: z.array(UpcomingMissionsSchema),
-});
-export type DebriefData = z.infer<typeof DebriefSchema>;
+import { DebriefSchema, type DebriefData } from '@/lib/firebase-schema';
 
 const importDebriefFlow = ai.defineFlow(
   {
