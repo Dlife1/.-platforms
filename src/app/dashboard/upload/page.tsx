@@ -55,7 +55,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
         <MessageId>MSG_191234567892_01</MessageId>
         <MessageSender>
             <PartyId>DPID:WEARETRIDTERCET</PartyId>
-            <PartyName><FullName>WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</FullName></PartyName>
+            <PartyName><FullName>WE ARE Tri Tercet DA ZacDWatts Music</FullName></PartyName>
         </MessageSender>
         <MessageRecipient>
             <PartyId>DPID:AMAZONMUSIC</PartyId>
@@ -74,7 +74,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT3M15S</Duration>
             <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -84,7 +84,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT3M05S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -94,7 +94,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT2M10S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -104,7 +104,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT3M00S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -114,7 +114,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT2M30S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -124,7 +124,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT3M12S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -134,7 +134,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT2M25S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -144,7 +144,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT2M18S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -154,7 +154,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT3M02S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
         <SoundRecording>
@@ -164,7 +164,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             <Duration>PT1M30S</Duration>
              <SoundRecordingDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText></PLine>
+                 <PLine><Year>2025</Year><PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText></PLine>
             </SoundRecordingDetailsByTerritory>
         </SoundRecording>
 
@@ -209,11 +209,11 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                 </Genre>
                 <PLine>
                     <Year>2025</Year>
-                    <PLineText>℗ 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</PLineText>
+                    <PLineText>℗ 2025 WE ARE Tri Tercet DA ZacDWatts Music</PLineText>
                 </PLine>
                 <CLine>
                     <Year>2025</Year>
-                    <CLineText>© 2025 WE ARE Tri 𝕯Tercet DA Zac𝕯ʷ𝔷ᵃ𝔠ᵗ❦︎ᵗˢ Music</CLineText>
+                    <CLineText>© 2025 WE ARE Tri Tercet DA ZacDWatts Music</CLineText>
                 </CLine>
                 <ReleaseDate>2025-11-21</ReleaseDate>
             </ReleaseDetailsByTerritory>
