@@ -1,9 +1,10 @@
+
 'use client';
 
 import React, { useState } from 'react';
 import type { SVGProps } from "react";
 import Link from 'next/link';
-import { FileUp, Mic, Bot, Star, Youtube, ListMusic, BrainCircuit, Music, CheckCircle, Lightbulb, X, Menu } from 'lucide-react';
+import { FileUp, Mic, Bot, Star, Youtube, ListMusic, Music, CheckCircle, Lightbulb, X, Menu } from 'lucide-react';
 
 
 // --- MOCK DATA & HELPERS ---
@@ -30,7 +31,7 @@ Lost the a-data stream
 Will find our way home again`;
 
 const mockAiTools = [
-  { name: "AI Lyric & Sentiment Analyzer", icon: BrainCircuit, platform: "LinKZ" },
+  { name: "AI Lyric & Sentiment Analyzer", icon: Bot, platform: "LinKZ" },
   { name: "New Album AI Metalic", icon: Music, platform: "Sectibe" },
   { name: "VersaTune Flow", icon: ListMusic, platform: "LinKZ" },
   { name: "YouTube Placement Radar", icon: Youtube, platform: "LinKZ" },
