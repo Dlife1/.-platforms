@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -520,7 +521,7 @@ const DdexImporter = () => {
             toast({ title: "Release Registered!", description: `${registeredCount} tracks have been sent for processing.` });
             setParsedData(null);
         } catch (error: any) {
-            toast({ variant: 'destructive', title: 'Registration Failed', description: error.message });
+             toast({ variant: 'destructive', title: 'Registration Failed', description: error.message });
         } finally {
             setIsRegistering(false);
         }
