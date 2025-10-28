@@ -10,7 +10,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const OptimizeFanEngagementStrategyInputSchema = z.object({
+const OptimizeFanEngagementStrategyInputSchema = z.object({
   artistName: z.string(),
   primaryGenre: z.string(),
   socialMediaHandles: z.object({
@@ -27,7 +27,7 @@ export const OptimizeFanEngagementStrategyInputSchema = z.object({
 });
 export type OptimizeFanEngagementStrategyInput = z.infer<typeof OptimizeFanEngagementStrategyInputSchema>;
 
-export const OptimizeFanEngagementStrategyOutputSchema = z.object({
+const OptimizeFanEngagementStrategyOutputSchema = z.object({
   strategyOverview: z.string().describe('A high-level overview of the recommended strategy.'),
   contentPillars: z.array(z.object({
     pillar: z.string().describe('e.g., "Behind the Music," "Fan Spotlight," "Interactive Q&A"'),

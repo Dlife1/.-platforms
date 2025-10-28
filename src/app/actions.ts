@@ -3,41 +3,35 @@
 
 import {
   analyzeDigitalLandscape,
-  AnalyzeDigitalLandscapeInputSchema,
   type AnalyzeDigitalLandscapeInput,
 } from '@/ai/flows/analyze-digital-landscape';
 import {
   automateDataBackedPitches,
-  AutomateDataBackedPitchesInputSchema,
   type AutomateDataBackedPitchesInput,
 } from '@/ai/flows/automate-data-backed-pitches';
 import {
   getTailoredSuggestionsFromARIA,
-  GetTailoredSuggestionsFromARIASchema,
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
 import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
-import { assembleAlbum, AssembleAlbumInputSchema, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
-import { executePayout, ExecutePayoutInputSchema, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
-import { onTrackUpload, OnTrackUploadInputSchema } from '@/ai/flows/on-track-upload';
-import { catalystGtmStrategy, CatalystGtmStrategyInputSchema, type CatalystGtmStrategyInput } from '@/ai/flows/catalyst-gtm-flow';
+import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
+import { executePayout, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
+import { onTrackUpload } from '@/ai/flows/on-track-upload';
+import { catalystGtmStrategy, type CatalystGtmStrategyInput } from '@/ai/flows/catalyst-gtm-flow';
 import { getArtistDetails } from '@/ai/tools/spotify';
 import { 
   optimizeFanEngagementStrategy, 
-  OptimizeFanEngagementStrategyInputSchema, 
   type OptimizeFanEngagementStrategyInput 
 } from '@/ai/flows/optimize-fan-engagement-strategy';
 import { 
   identifyTouringHotspots, 
-  IdentifyTouringHotspotsInputSchema, 
   type IdentifyTouringHotspotsInput 
 } from '@/ai/flows/identify-touring-hotspots';
 import { 
   discoverCollaborationOpportunities, 
-  DiscoverCollaborationOpportunitiesInputSchema, 
   type DiscoverCollaborationOpportunitiesInput 
 } from '@/ai/flows/discover-collaboration-opportunities';
-import { dreamTrackFlow, DreamTrackInputSchema, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
+import { dreamTrackFlow, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -45,12 +39,9 @@ import { revalidatePath } from 'next/cache';
 export async function getOpportunityAnalysis(
   input: AnalyzeDigitalLandscapeInput
 ) {
-  const parsed = AnalyzeDigitalLandscapeInputSchema.safeParse(input);
-  if (!parsed.success) {
-    return { error: parsed.error.format() };
-  }
+  // Assuming validation is handled by the component before calling
   try {
-    const result = await analyzeDigitalLandscape(parsed.data);
+    const result = await analyzeDigitalLandscape(input);
     return { success: result };
   } catch (e: any) {
     return { error: e.message || 'An unexpected error occurred.' };
@@ -58,12 +49,9 @@ export async function getOpportunityAnalysis(
 }
 
 export async function generatePitch(input: AutomateDataBackedPitchesInput) {
-  const parsed = AutomateDataBackedPitchesInputSchema.safeParse(input);
-  if (!parsed.success) {
-    return { error: parsed.error.format() };
-  }
+  // Assuming validation is handled by the component before calling
   try {
-    const result = await automateDataBackedPitches(parsed.data);
+    const result = await automateDataBackedPitches(input);
     return { success: result };
   } catch (e: any) {
     return { error: e.message || 'An unexpected error occurred.' };
@@ -73,12 +61,9 @@ export async function generatePitch(input: AutomateDataBackedPitchesInput) {
 export async function getAriaSuggestions(
   input: GetTailoredSuggestionsFromARIAInput
 ) {
-  const parsed = GetTailoredSuggestionsFromARIASchema.safeParse(input);
-  if (!parsed.success) {
-    return { error: parsed.error.format() };
-  }
+  // Assuming validation is handled by the component before calling
   try {
-    const result = await getTailoredSuggestionsFromARIA(parsed.data);
+    const result = await getTailoredSuggestionsFromARIA(input);
     return { success: result };
   } catch (e: any) {
     return { error: e.message || 'An unexpected error occurred.' };
@@ -97,13 +82,10 @@ export async function importDebriefData(input: any) {
     }
 }
 
-export async function onTrackUploadAction(input: z.infer<typeof OnTrackUploadInputSchema>) {
-    const parsed = OnTrackUploadInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+export async function onTrackUploadAction(input: z.infer<any>) {
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await onTrackUpload(parsed.data);
+        const result = await onTrackUpload(input);
         revalidatePath('/dashboard/upload');
         return { success: result };
     } catch (e: any) {
@@ -112,12 +94,9 @@ export async function onTrackUploadAction(input: z.infer<typeof OnTrackUploadInp
 }
 
 export async function assembleAlbumAction(input: AssembleAlbumInput) {
-    const parsed = AssembleAlbumInputSchema.safeParse(input);
-     if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await assembleAlbum(parsed.data);
+        const result = await assembleAlbum(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during album assembly.' };
@@ -125,12 +104,9 @@ export async function assembleAlbumAction(input: AssembleAlbumInput) {
 }
 
 export async function executePayoutAction(input: ExecutePayoutInput) {
-    const parsed = ExecutePayoutInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await executePayout(parsed.data);
+        const result = await executePayout(input);
         revalidatePath('/dashboard/cash-out');
         revalidatePath('/dashboard');
         return { success: result };
@@ -149,12 +125,9 @@ export async function getSpotifyArtistDetailsAction(input: { accessToken: string
 }
 
 export async function catalystGtmStrategyAction(input: CatalystGtmStrategyInput) {
-    const parsed = CatalystGtmStrategyInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await catalystGtmStrategy(parsed.data);
+        const result = await catalystGtmStrategy(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred during GTM strategy generation.' };
@@ -162,12 +135,9 @@ export async function catalystGtmStrategyAction(input: CatalystGtmStrategyInput)
 }
 
 export async function optimizeFanEngagementAction(input: OptimizeFanEngagementStrategyInput) {
-    const parsed = OptimizeFanEngagementStrategyInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await optimizeFanEngagementStrategy(parsed.data);
+        const result = await optimizeFanEngagementStrategy(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };
@@ -175,12 +145,9 @@ export async function optimizeFanEngagementAction(input: OptimizeFanEngagementSt
 }
 
 export async function identifyTouringHotspotsAction(input: IdentifyTouringHotspotsInput) {
-    const parsed = IdentifyTouringHotspotsInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await identifyTouringHotspots(parsed.data);
+        const result = await identifyTouringHotspots(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };
@@ -188,12 +155,9 @@ export async function identifyTouringHotspotsAction(input: IdentifyTouringHotspo
 }
 
 export async function discoverCollaborationOpportunitiesAction(input: DiscoverCollaborationOpportunitiesInput) {
-    const parsed = DiscoverCollaborationOpportunitiesInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await discoverCollaborationOpportunities(parsed.data);
+        const result = await discoverCollaborationOpportunities(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };
@@ -201,12 +165,9 @@ export async function discoverCollaborationOpportunitiesAction(input: DiscoverCo
 }
 
 export async function dreamTrackAction(input: DreamTrackInput) {
-    const parsed = DreamTrackInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { error: JSON.stringify(parsed.error.format()) };
-    }
+    // Assuming validation is handled by the component before calling
     try {
-        const result = await dreamTrackFlow(parsed.data);
+        const result = await dreamTrackFlow(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };

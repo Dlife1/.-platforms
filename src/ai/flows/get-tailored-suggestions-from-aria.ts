@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const GetTailoredSuggestionsFromARIASchema = z.object({
+const GetTailoredSuggestionsFromARIASchema = z.object({
   artistMusicalStyle: z
     .string()
     .describe('The musical style of the artist, e.g., pop, rock, hip-hop.'),

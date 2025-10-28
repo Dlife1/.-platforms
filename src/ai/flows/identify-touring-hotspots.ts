@@ -10,7 +10,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const IdentifyTouringHotspotsInputSchema = z.object({
+const IdentifyTouringHotspotsInputSchema = z.object({
   artistName: z.string().describe('The name of the artist.'),
   genre: z.string().describe('The primary genre of the artist.'),
   listenerDataFile: z.string().describe('A path or link to a file (e.g., CSV) containing listener data by location.'),
@@ -21,7 +21,7 @@ export const IdentifyTouringHotspotsInputSchema = z.object({
 });
 export type IdentifyTouringHotspotsInput = z.infer<typeof IdentifyTouringHotspotsInputSchema>;
 
-export const IdentifyTouringHotspotsOutputSchema = z.object({
+const IdentifyTouringHotspotsOutputSchema = z.object({
   topHotspots: z.array(z.object({
     city: z.string(),
     country: z.string(),

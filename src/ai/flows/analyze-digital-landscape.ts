@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const AnalyzeDigitalLandscapeInputSchema = z.object({
+const AnalyzeDigitalLandscapeInputSchema = z.object({
   artistName: z.string().describe('The name of the artist.'),
   musicGenre: z.string().describe('The genre of the artist\u0027s music.'),
   currentReach: z

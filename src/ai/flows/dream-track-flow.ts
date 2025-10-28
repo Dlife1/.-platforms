@@ -2,7 +2,7 @@
 /**
  * @fileOverview A Genkit flow to generate a short promotional video using the Veo model.
  *
- * - dreamTrack - The main function that generates the video.
+ * - dreamTrackFlow - The main function that generates the video.
  * - DreamTrackInput - The input type for the dreamTrack function.
  * - DreamTrackOutput - The return type for the dreamTrack function.
  */
@@ -12,13 +12,13 @@ import { z } from 'zod';
 import { googleAI } from '@genkit-ai/googleai';
 import { GenerateRequest, MediaPart } from 'genkit';
 
-export const DreamTrackInputSchema = z.object({
+const DreamTrackInputSchema = z.object({
   prompt: z.string().describe("The text prompt to guide video generation."),
   imageDataUri: z.string().optional().describe("A reference image for the video as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."),
 });
 export type DreamTrackInput = z.infer<typeof DreamTrackInputSchema>;
 
-export const DreamTrackOutputSchema = z.object({
+const DreamTrackOutputSchema = z.object({
   videoUrl: z.string().url().describe("The data URI of the generated video."),
 });
 export type DreamTrackOutput = z.infer<typeof DreamTrackOutputSchema>;

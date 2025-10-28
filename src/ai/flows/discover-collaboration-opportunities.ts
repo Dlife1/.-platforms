@@ -10,7 +10,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const DiscoverCollaborationOpportunitiesInputSchema = z.object({
+const DiscoverCollaborationOpportunitiesInputSchema = z.object({
   artistName: z.string().describe('The name of the artist seeking collaboration.'),
   artistMusicalStyle: z.string().describe('Detailed description of the artist\'s musical style, genre, and unique sound.'),
   artistAudienceDemographics: z.string().describe('Description of the artist\'s primary audience demographics (age, gender, location).'),
@@ -20,7 +20,7 @@ export const DiscoverCollaborationOpportunitiesInputSchema = z.object({
 });
 export type DiscoverCollaborationOpportunitiesInput = z.infer<typeof DiscoverCollaborationOpportunitiesInputSchema>;
 
-export const DiscoverCollaborationOpportunitiesOutputSchema = z.object({
+const DiscoverCollaborationOpportunitiesOutputSchema = z.object({
   suggestions: z.array(z.object({
     suggestedArtistName: z.string(),
     collaborationType: z.string().describe('e.g., Vocal Feature, Production, Co-write'),

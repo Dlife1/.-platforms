@@ -18,7 +18,7 @@ if (!admin.apps.length) {
 }
 const db = admin.firestore();
 
-export const OnUserCreateInputSchema = z.object({
+const OnUserCreateInputSchema = z.object({
   uid: z.string(),
   displayName: z.string(),
   email: z.string().email(),

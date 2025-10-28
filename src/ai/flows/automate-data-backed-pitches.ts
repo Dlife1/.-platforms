@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const AutomateDataBackedPitchesInputSchema = z.object({
+const AutomateDataBackedPitchesInputSchema = z.object({
   artistName: z.string().describe('The name of the artist.'),
   songTitle: z.string().describe('The title of the song.'),
   genre: z.string().describe('The genre of the song.'),

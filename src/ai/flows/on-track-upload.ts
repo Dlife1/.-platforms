@@ -17,7 +17,7 @@ if (!admin.apps.length) {
 }
 const db = admin.firestore();
 
-export const OnTrackUploadInputSchema = z.object({
+const OnTrackUploadInputSchema = z.object({
   artistId: z.string(),
   artistName: z.string(),
   title: z.string(),

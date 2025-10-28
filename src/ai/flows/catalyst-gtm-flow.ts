@@ -14,7 +14,7 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 // Input Schema: Consolidates all required user inputs for the entire GTM plan.
-export const CatalystGtmStrategyInputSchema = z.object({
+const CatalystGtmStrategyInputSchema = z.object({
   // For Discovery & Creative Blueprint
   artistMusicalStyle: z.string(),
   artistPreferences: z.string(),
@@ -34,7 +34,7 @@ export type CatalystGtmStrategyInput = z.infer<typeof CatalystGtmStrategyInputSc
 
 
 // Output Schema: Defines the structure of the final, comprehensive GTM strategy brief.
-export const CatalystGtmStrategyOutputSchema = z.object({
+const CatalystGtmStrategyOutputSchema = z.object({
   creativeDirections: z.array(z.object({
       title: z.string().describe("The title of the creative direction."),
       description: z.string().describe("A detailed description of the sound palette, visual aesthetic, and lyrical themes."),
