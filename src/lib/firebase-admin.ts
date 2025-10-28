@@ -1,3 +1,4 @@
+
 import * as admin from 'firebase-admin';
 
 let dbInstance: admin.firestore.Firestore | null = null;
@@ -5,7 +6,7 @@ let dbInstance: admin.firestore.Firestore | null = null;
 /**
  * Initializes and returns a singleton instance of the Firestore database.
  * This pattern ensures that initializeApp() is only called once.
- * @returns {Promise<admin.firestore.Firestore>} A promise that resolves to the Firestore instance.
+ * @returns {admin.firestore.Firestore} A promise that resolves to the Firestore instance.
  */
 export function getFirebaseAdminDb(): admin.firestore.Firestore {
     if (dbInstance) {
