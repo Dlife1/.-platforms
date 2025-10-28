@@ -2,9 +2,9 @@
 /**
  * @fileOverview A Genkit flow to generate a short promotional video using the Veo model.
  *
- * - dreamTrackFlow - The main function that generates the video.
- * - DreamTrackInput - The input type for the dreamTrackFlow function.
- * - DreamTrackOutput - The return type for the dreamTrackFlow function.
+ * - dreamTrack - The main function that generates the video.
+ * - DreamTrackInput - The input type for the dreamTrack function.
+ * - DreamTrackOutput - The return type for the dreamTrack function.
  */
 
 import { ai } from '@/ai/genkit';
@@ -23,7 +23,7 @@ export const DreamTrackOutputSchema = z.object({
 });
 export type DreamTrackOutput = z.infer<typeof DreamTrackOutputSchema>;
 
-export async function dreamTrackFlow(input: DreamTrackInput): Promise<DreamTrackOutput> {
+async function dreamTrack(input: DreamTrackInput): Promise<DreamTrackOutput> {
   let generatePrompt: GenerateRequest['prompt'];
   
   if (input.imageDataUri) {
@@ -80,3 +80,12 @@ export async function dreamTrackFlow(input: DreamTrackInput): Promise<DreamTrack
     videoUrl: `data:${contentType};base64,${videoBuffer.toString('base64')}`,
   };
 }
+
+export const dreamTrackFlow = ai.defineFlow(
+    {
+        name: 'dreamTrackFlow',
+        inputSchema: DreamTrackInputSchema,
+        outputSchema: DreamTrackOutputSchema,
+    },
+    dreamTrack
+);
