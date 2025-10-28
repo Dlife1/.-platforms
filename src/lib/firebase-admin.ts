@@ -1,3 +1,4 @@
+'use server';
 
 import * as admin from 'firebase-admin';
 
@@ -5,8 +6,8 @@ let dbInstance: admin.firestore.Firestore | null = null;
 
 /**
  * Initializes and returns a singleton instance of the Firestore database.
- * This pattern ensures that initializeApp() is only called once.
- * @returns {admin.firestore.Firestore} A promise that resolves to the Firestore instance.
+ * This pattern ensures that initializeApp() is only called once per server instance.
+ * @returns {admin.firestore.Firestore} The initialized Firestore instance.
  */
 export function getFirebaseAdminDb(): admin.firestore.Firestore {
     if (dbInstance) {
@@ -28,7 +29,3 @@ export function getFirebaseAdminDb(): admin.firestore.Firestore {
     dbInstance = admin.firestore();
     return dbInstance;
 }
-
-// For convenience, you can also export a ready-to-use db object.
-// The function will ensure it's initialized on the first call.
-export const db = getFirebaseAdminDb();

@@ -8,23 +8,23 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { db } from '@/lib/firebase-admin';
+import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { TrackSchema, MissionSchema, SonicFingerprintSchema } from '@/lib/firebase-schema';
 import { Timestamp } from 'firebase-admin/firestore';
 
-export const OnTrackUploadInputSchema = z.object({
+export type OnTrackUploadInput = z.infer<typeof OnTrackUploadInputSchema>;
+const OnTrackUploadInputSchema = z.object({
   artistId: z.string(),
   artistName: z.string(),
   title: z.string(),
   storagePath: z.string(),
   artworkPath: z.string(),
 });
-export type OnTrackUploadInput = z.infer<typeof OnTrackUploadInputSchema>;
 
-export const OnTrackUploadOutputSchema = z.object({
+export type OnTrackUploadOutput = z.infer<typeof OnTrackUploadOutputSchema>;
+const OnTrackUploadOutputSchema = z.object({
     trackId: z.string(),
 });
-export type OnTrackUploadOutput = z.infer<typeof OnTrackUploadOutputSchema>;
 
 const MetadataGenerationPromptInputSchema = z.object({
     title: z.string(),
@@ -111,6 +111,7 @@ const onTrackUploadFlow = ai.defineFlow(
     outputSchema: OnTrackUploadOutputSchema,
   },
   async (input) => {
+    const db = getFirebaseAdminDb();
     const artistRef = db.collection('artists').doc(input.artistId);
     const artistDoc = await artistRef.get();
     if (!artistDoc.exists) {

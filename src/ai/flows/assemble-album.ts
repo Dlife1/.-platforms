@@ -9,7 +9,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { db } from '@/lib/firebase-admin';
+import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { TrackSchema } from '@/lib/firebase-schema';
 
 export const AssembleAlbumInputSchema = z.object({
@@ -48,6 +48,7 @@ const assembleAlbumFlow = ai.defineFlow(
     outputSchema: AssembleAlbumOutputSchema,
   },
   async ({ trackIds }) => {
+    const db = getFirebaseAdminDb();
     const trackDocs = await Promise.all(trackIds.map(id => db.collection('tracks').doc(id).get()));
     const tracks = trackDocs.map(doc => TrackSchema.parse(doc.data()));
 

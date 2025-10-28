@@ -7,17 +7,18 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { db } from '@/lib/firebase-admin';
+import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { TrackSchema, MissionSchema, ArtistSchema } from '@/lib/firebase-schema';
 import { Timestamp } from 'firebase-admin/firestore';
 
-export const synergyRadar = ai.defineFlow(
+const synergyRadarFlow = ai.defineFlow(
     {
         name: 'synergyRadar',
         inputSchema: z.void(),
         outputSchema: z.void(),
     },
     async () => {
+        const db = getFirebaseAdminDb();
         const tracksSnapshot = await db.collection('tracks').limit(50).get();
         if (tracksSnapshot.empty || tracksSnapshot.size < 2) {
             console.log('Not enough tracks to find a collaboration.');
@@ -75,3 +76,7 @@ export const synergyRadar = ai.defineFlow(
         console.log(`Created synergy mission between ${artist1.displayName} and ${artist2.displayName}.`);
     }
 );
+
+export async function synergyRadar(): Promise<void> {
+    return synergyRadarFlow();
+}

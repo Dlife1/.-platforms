@@ -8,7 +8,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { db } from '@/lib/firebase-admin';
+import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 
 export const ExecutePayoutInputSchema = z.object({
@@ -33,6 +33,7 @@ const executePayoutFlow = ai.defineFlow(
         outputSchema: ExecutePayoutOutputSchema,
     },
     async ({ artistId, amount, recipient }) => {
+        const db = getFirebaseAdminDb();
         const artistRef = db.collection('artists').doc(artistId);
 
         return db.runTransaction(async (transaction) => {

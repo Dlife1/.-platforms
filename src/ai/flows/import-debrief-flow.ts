@@ -8,7 +8,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { db } from '@/lib/firebase-admin';
+import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 
 // Define the Zod schema for the new debrief object
 const PioneerCohortSchema = z.object({
@@ -42,7 +42,7 @@ export const DebriefSchema = z.object({
 });
 export type DebriefData = z.infer<typeof DebriefSchema>;
 
-export const importDebriefFlow = ai.defineFlow(
+const importDebriefFlow = ai.defineFlow(
   {
     name: 'importDebriefFlow',
     inputSchema: DebriefSchema,
@@ -53,6 +53,7 @@ export const importDebriefFlow = ai.defineFlow(
   },
   async (debrief) => {
     try {
+      const db = getFirebaseAdminDb();
       const docRef = await db
         .collection('debrief_reports')
         .add(debrief);
@@ -67,3 +68,8 @@ export const importDebriefFlow = ai.defineFlow(
     }
   }
 );
+
+
+export async function importDebrief(input: DebriefData) {
+    return importDebriefFlow(input);
+}

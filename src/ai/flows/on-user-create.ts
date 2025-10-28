@@ -8,18 +8,17 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { db } from '@/lib/firebase-admin';
+import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { ArtistSchema } from '@/lib/firebase-schema';
 import seedData from '@/lib/placeholder-images.json';
 
-
-export const OnUserCreateInputSchema = z.object({
+export type OnUserCreateInput = z.infer<typeof OnUserCreateInputSchema>;
+const OnUserCreateInputSchema = z.object({
   uid: z.string(),
   displayName: z.string(),
   email: z.string().email(),
   profilePicture: z.string().url(),
 });
-export type OnUserCreateInput = z.infer<typeof OnUserCreateInputSchema>;
 
 const onUserCreateFlow = ai.defineFlow(
   {
@@ -28,6 +27,7 @@ const onUserCreateFlow = ai.defineFlow(
     outputSchema: z.void(),
   },
   async ({ uid, ...rest }) => {
+    const db = getFirebaseAdminDb();
     const docRef = db.collection('artists').doc(uid);
     const doc = await docRef.get();
 

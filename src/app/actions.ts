@@ -13,7 +13,7 @@ import {
   getTailoredSuggestionsFromARIA,
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
-import { importDebriefFlow, type DebriefData } from '@/ai/flows/import-debrief-flow';
+import { importDebrief, type DebriefData } from '@/ai/flows/import-debrief-flow';
 import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
 import { executePayout, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
 import { onTrackUpload, type OnTrackUploadInput } from '@/ai/flows/on-track-upload';
@@ -71,7 +71,7 @@ export async function getAriaSuggestions(
 
 export async function importDebriefData(input: DebriefData) {
     try {
-        const result = await importDebriefFlow(input);
+        const result = await importDebrief(input);
         revalidatePath('/dashboard');
         return { success: result };
     } catch (e: any) {
