@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import type { SVGProps } from "react";
+import Link from 'next/link';
 import { FileUp, Mic, Bot, Star, Youtube, ListMusic, BrainCircuit, Music, CheckCircle, Lightbulb, X, Menu } from 'lucide-react';
 
 
@@ -156,10 +157,10 @@ const AudioAnalysisCard = () => (
                 <Music className="w-10 h-10 text-purple-300" />
             </div>
         </div>
-        <button className="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 mb-2">
+        <Link href="/dashboard/upload" className="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 mb-2">
             <FileUp size={18} />
             <span>Upload FLAC/WAV</span>
-        </button>
+        </Link>
         <p className="text-xs text-slate-400">Describe your track, e.g., "futuristic ambient techno."</p>
     </div>
 );
