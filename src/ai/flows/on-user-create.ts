@@ -13,7 +13,7 @@ import { ArtistSchema } from '@/lib/firebase-schema';
 import seedData from '@/lib/placeholder-images.json';
 
 
-const OnUserCreateInputSchema = z.object({
+export const OnUserCreateInputSchema = z.object({
   uid: z.string(),
   displayName: z.string(),
   email: z.string().email(),
@@ -21,7 +21,7 @@ const OnUserCreateInputSchema = z.object({
 });
 export type OnUserCreateInput = z.infer<typeof OnUserCreateInputSchema>;
 
-export const onUserCreate = ai.defineFlow(
+const onUserCreateFlow = ai.defineFlow(
   {
     name: 'onUserCreate',
     inputSchema: OnUserCreateInputSchema,
@@ -70,3 +70,7 @@ export const onUserCreate = ai.defineFlow(
     await docRef.set(parsedData);
   }
 );
+
+export async function onUserCreate(input: OnUserCreateInput): Promise<void> {
+    return onUserCreateFlow(input);
+}

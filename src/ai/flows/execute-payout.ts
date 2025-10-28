@@ -11,7 +11,7 @@ import { z } from 'zod';
 import { db } from '@/lib/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 
-const ExecutePayoutInputSchema = z.object({
+export const ExecutePayoutInputSchema = z.object({
     artistId: z.string(),
     recipient: z.string(),
     amount: z.number().positive(),
@@ -20,13 +20,13 @@ const ExecutePayoutInputSchema = z.object({
 });
 export type ExecutePayoutInput = z.infer<typeof ExecutePayoutInputSchema>;
 
-const ExecutePayoutOutputSchema = z.object({
+export const ExecutePayoutOutputSchema = z.object({
     transactionId: z.string(),
     newBalance: z.number(),
 });
 export type ExecutePayoutOutput = z.infer<typeof ExecutePayoutOutputSchema>;
 
-export const executePayout = ai.defineFlow(
+const executePayoutFlow = ai.defineFlow(
     {
         name: 'executePayout',
         inputSchema: ExecutePayoutInputSchema,
@@ -72,3 +72,7 @@ export const executePayout = ai.defineFlow(
         });
     }
 );
+
+export async function executePayout(input: ExecutePayoutInput): Promise<ExecutePayoutOutput> {
+    return executePayoutFlow(input);
+}

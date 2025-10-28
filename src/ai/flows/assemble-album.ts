@@ -12,12 +12,12 @@ import { z } from 'zod';
 import { db } from '@/lib/firebase-admin';
 import { TrackSchema } from '@/lib/firebase-schema';
 
-const AssembleAlbumInputSchema = z.object({
+export const AssembleAlbumInputSchema = z.object({
   trackIds: z.array(z.string()).min(1, 'At least one track ID is required.'),
 });
 export type AssembleAlbumInput = z.infer<typeof AssembleAlbumInputSchema>;
 
-const AssembleAlbumOutputSchema = z.object({
+export const AssembleAlbumOutputSchema = z.object({
   albumTitle: z.string(),
   tracklist: z.array(z.object({
     originalId: z.string(),
@@ -41,7 +41,7 @@ Tracks:
 `,
 });
 
-export const assembleAlbum = ai.defineFlow(
+const assembleAlbumFlow = ai.defineFlow(
   {
     name: 'assembleAlbum',
     inputSchema: AssembleAlbumInputSchema,
@@ -86,3 +86,7 @@ export const assembleAlbum = ai.defineFlow(
     };
   }
 );
+
+export async function assembleAlbum(input: AssembleAlbumInput): Promise<AssembleAlbumOutput> {
+  return assembleAlbumFlow(input);
+}

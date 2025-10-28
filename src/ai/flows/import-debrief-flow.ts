@@ -3,7 +3,7 @@
 /**
  * @fileOverview A Genkit flow with an HTTPS trigger to import debrief JSON data into Firestore.
  *
- * - importDebrief - A function that takes a JSON object and writes it to a Firestore collection.
+ * - importDebriefFlow - A function that takes a JSON object and writes it to a Firestore collection.
  */
 
 import { ai } from '@/ai/genkit';
@@ -31,7 +31,7 @@ const UpcomingMissionsSchema = z.object({
   description: z.string(),
 });
 
-const DebriefSchema = z.object({
+export const DebriefSchema = z.object({
   projectID: z.string(),
   debriefTimestamp: z.string(),
   operationalHub: z.string(),
@@ -40,7 +40,7 @@ const DebriefSchema = z.object({
   keyMetrics_Pioneer01: KeyMetricsSchema,
   upcomingMissions: z.array(UpcomingMissionsSchema),
 });
-
+export type DebriefData = z.infer<typeof DebriefSchema>;
 
 export const importDebriefFlow = ai.defineFlow(
   {

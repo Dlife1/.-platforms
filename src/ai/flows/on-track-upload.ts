@@ -12,7 +12,7 @@ import { db } from '@/lib/firebase-admin';
 import { TrackSchema, MissionSchema, SonicFingerprintSchema } from '@/lib/firebase-schema';
 import { Timestamp } from 'firebase-admin/firestore';
 
-const OnTrackUploadInputSchema = z.object({
+export const OnTrackUploadInputSchema = z.object({
   artistId: z.string(),
   artistName: z.string(),
   title: z.string(),
@@ -21,7 +21,7 @@ const OnTrackUploadInputSchema = z.object({
 });
 export type OnTrackUploadInput = z.infer<typeof OnTrackUploadInputSchema>;
 
-const OnTrackUploadOutputSchema = z.object({
+export const OnTrackUploadOutputSchema = z.object({
     trackId: z.string(),
 });
 export type OnTrackUploadOutput = z.infer<typeof OnTrackUploadOutputSchema>;
@@ -104,7 +104,7 @@ function simulateLyricalAnalysis(): string {
     return themes[Math.floor(Math.random() * themes.length)];
 }
 
-export const onTrackUpload = ai.defineFlow(
+const onTrackUploadFlow = ai.defineFlow(
   {
     name: 'onTrackUpload',
     inputSchema: OnTrackUploadInputSchema,
@@ -169,3 +169,7 @@ export const onTrackUpload = ai.defineFlow(
     return { trackId: trackRef.id };
   }
 );
+
+export async function onTrackUpload(input: OnTrackUploadInput): Promise<OnTrackUploadOutput> {
+    return onTrackUploadFlow(input);
+}

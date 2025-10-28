@@ -13,10 +13,10 @@ import {
   getTailoredSuggestionsFromARIA,
   type GetTailoredSuggestionsFromARIAInput,
 } from '@/ai/flows/get-tailored-suggestions-from-aria';
-import { importDebriefFlow } from '@/ai/flows/import-debrief-flow';
+import { importDebriefFlow, type DebriefData } from '@/ai/flows/import-debrief-flow';
 import { assembleAlbum, type AssembleAlbumInput } from '@/ai/flows/assemble-album';
 import { executePayout, type ExecutePayoutInput } from '@/ai/flows/execute-payout';
-import { onTrackUpload } from '@/ai/flows/on-track-upload';
+import { onTrackUpload, type OnTrackUploadInput } from '@/ai/flows/on-track-upload';
 import { catalystGtmStrategy, type CatalystGtmStrategyInput } from '@/ai/flows/catalyst-gtm-flow';
 import { getArtistDetails } from '@/ai/tools/spotify';
 import { 
@@ -32,7 +32,6 @@ import {
   type DiscoverCollaborationOpportunitiesInput 
 } from '@/ai/flows/discover-collaboration-opportunities';
 import { dreamTrackFlow, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
-import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
 
@@ -70,10 +69,8 @@ export async function getAriaSuggestions(
   }
 }
 
-export async function importDebriefData(input: any) {
+export async function importDebriefData(input: DebriefData) {
     try {
-        // Zod schema for debrief data is within the flow, so we pass it directly.
-        // A more robust implementation might share the schema.
         const result = await importDebriefFlow(input);
         revalidatePath('/dashboard');
         return { success: result };
@@ -82,7 +79,7 @@ export async function importDebriefData(input: any) {
     }
 }
 
-export async function onTrackUploadAction(input: z.infer<any>) {
+export async function onTrackUploadAction(input: OnTrackUploadInput) {
     // Assuming validation is handled by the component before calling
     try {
         const result = await onTrackUpload(input);
