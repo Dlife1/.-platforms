@@ -43,195 +43,440 @@ import { Textarea } from '@/components/ui/textarea';
 import convert from 'xml-js';
 
 const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
-<ern:NewReleaseMessage 
-    xmlns:ern="http://ddex.net/xml/ern/382" 
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-    xsi:schemaLocation="http://ddex.net/xml/ern/382 http://ddex.net/xml/ern/382/ern-messaging.xsd" 
-    MessageSchemaVersionId="2016/12/21" 
-    LanguageAndScriptCode="en">
-
+<ern:NewReleaseMessage xmlns:ern="http://ddex.net/xml/ern/382"
+                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                       xsi:schemaLocation="http://ddex.net/xml/ern/382 http://ddex.net/xml/ern/382/release-notification.xsd"
+                       MessageSchemaVersionId="382">
+    
     <MessageHeader>
-        <MessageThreadId>ERN_191234567892</MessageThreadId>
-        <MessageId>MSG_191234567892_01</MessageId>
+        <MessageId>LinkZ-ZacDWatts-TriDTercet-1234567890</MessageId>
         <MessageSender>
-            <PartyId>DPID:WEARETRIDTERCET</PartyId>
-            <PartyName><FullName>We Are Tri Tercet DA ZacDWatts Music</FullName></PartyName>
+            <PartyId>PADPIDA2014022001A</PartyId>
+            <PartyName>
+                <FullName>LinkZ Platform</FullName>
+            </PartyName>
         </MessageSender>
         <MessageRecipient>
-            <PartyId>DPID:AMAZONMUSIC</PartyId>
-            <PartyName><FullName>Amazon Music</FullName></PartyName>
+            <PartyId>PADPIDA2012011000A</PartyId>
+            <PartyName>
+                <FullName>Amazon Music</FullName>
+            </PartyName>
         </MessageRecipient>
-        <MessageCreatedDateTime>2025-10-10T20:36:00Z</MessageCreatedDateTime>
+        <MessageCreatedDateTime>2025-10-28T10:00:00Z</MessageCreatedDateTime>
+        <MessageControlType>LiveMessage</MessageControlType>
     </MessageHeader>
-
-    <UpdateIndicator>OriginalMessage</UpdateIndicator>
     
-    <ResourceList>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500012</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>flipa rhythm outflow EM</TitleText></ReferenceTitle>
-            <Duration>PT3M15S</Duration>
-            <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500013</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>break free</TitleText></ReferenceTitle>
-            <Duration>PT3M05S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500014</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>flip a rhythm</TitleText></ReferenceTitle>
-            <Duration>PT2M10S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500015</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>sk8 zilla</TitleText></ReferenceTitle>
-            <Duration>PT3M00S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500016</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>ninja word smith</TitleText></ReferenceTitle>
-            <Duration>PT2M30S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500017</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>mind flipping 2.1</TitleText></ReferenceTitle>
-            <Duration>PT3M12S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500018</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>future's present for the past</TitleText></ReferenceTitle>
-            <Duration>PT2M25S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500019</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>acrobat anthems</TitleText></ReferenceTitle>
-            <Duration>PT2M18S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500020</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>dream team is in the house</TitleText></ReferenceTitle>
-            <Duration>PT3M02S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
-        <SoundRecording>
-            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
-            <ResourceId><ISRC>QZ1232500021</ISRC></ResourceId>
-            <ReferenceTitle><TitleText>landing switch</TitleText></ReferenceTitle>
-            <Duration>PT1M30S</Duration>
-             <SoundRecordingDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                 <PLine><Year>2025</Year><PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText></PLine>
-            </SoundRecordingDetailsByTerritory>
-        </SoundRecording>
+    <PartyList>
+        <Party>
+            <PartyId>DPID:ZacDWattsDPID001</PartyId>
+            <PartyName>
+                <FullName>ZacDWatts</FullName>
+            </PartyName>
+        </Party>
+        <Party>
+            <PartyId>DPID:ZacDwattsLabel001</PartyId>
+            <PartyName>
+                <FullName>ZacDwatts</FullName>
+            </PartyName>
+        </Party>
+    </PartyList>
 
-        <Image>
-            <ImageType>FrontCoverImage</ImageType>
-            <ResourceId>
-                <ProprietaryId Namespace="DPID:WEARETRIDTERCET">IMG_191234567892</ProprietaryId>
-            </ResourceId>
-            <ImageDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                <ParentalWarningType>Explicit</ParentalWarningType>
-            </ImageDetailsByTerritory>
-        </Image>
-    </ResourceList>
-    
     <ReleaseList>
-        <Release>
-            <ReleaseId><ICPN IsEan="false">191234567892</ICPN></ReleaseId>
-            <ReferenceTitle><TitleText>I am Zacdwatts</TitleText></ReferenceTitle>
-            <ReleaseResourceReferenceList>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A1</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A2</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A3</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A4</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A5</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A6</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A7</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A8</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A9</ReleaseResourceReference>
-                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">A10</ReleaseResourceReference>
-            </ReleaseResourceReferenceList>
+        <Release IsMainRelease="true">
+            <ReleaseReference>R01</ReleaseReference>
+            <ReleaseType>Album</ReleaseType>
+            <ReleaseId>
+                <ICPN>197771234567</ICPN>
+                <ProprietaryId Namespace="ZacDwatts">TRI-D-TERCET-ALBUM-01</ProprietaryId>
+            </ReleaseId>
             <ReleaseDetailsByTerritory>
                 <TerritoryCode>Worldwide</TerritoryCode>
                 <DisplayArtist>
-                    <PartyName><FullName>ZacDWatts</FullName></PartyName>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
                     <ArtistRole>MainArtist</ArtistRole>
                 </DisplayArtist>
-                <ParentalWarningType>Explicit</ParentalWarningType>
-                <Genre>
-                    <GenreText>Hip-Hop/Rap</GenreText>
-                    <SubGenre>Lyrical Hip-Hop</SubGenre>
-                </Genre>
+                <Title>
+                    <TitleText>Tri D Tercet</TitleText>
+                    <SubTitle>Album</SubTitle>
+                </Title>
+                <LabelName>ZacDwatts</LabelName>
+                <ReleaseDate>2025-11-15</ReleaseDate>
                 <PLine>
                     <Year>2025</Year>
-                    <PLineText>(P) 2025 We Are Tri Tercet DA ZacDWatts Music</PLineText>
+                    <PLineText>(P) 2025 ZacDwatts</PLineText>
                 </PLine>
                 <CLine>
                     <Year>2025</Year>
-                    <CLineText>(C) 2025 We Are Tri Tercet DA ZacDWatts Music</CLineText>
+                    <CLineText>(C) 2025 ZacDwatts</CLineText>
                 </CLine>
-                <ReleaseDate>2025-11-21</ReleaseDate>
+                <Genre>
+                    <GenreText>Hip-Hop/Rap</GenreText>
+                </Genre>
+                <ParentalWarningType>Explicit</ParentalWarningType>
+                <ResourceGroup>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>1</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A01</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>2</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A02</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>3</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A03</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>4</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A04</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>5</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A05</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>6</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A06</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>7</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A07</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>8</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A08</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>9</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A09</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>10</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A10</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>11</SequenceNumber>
+                        <ResourceType>Image</ResourceType>
+                        <ResourceReference>D01</ResourceReference>
+                    </ResourceGroupContentItem>
+                </ResourceGroup>
             </ReleaseDetailsByTerritory>
         </Release>
     </ReleaseList>
     
+    <ResourceList>
+        <SoundRecording>
+            <ResourceReference>A01</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00001</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Acrobat Anthems</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>acrobat_anthems.m4a</FileName>
+                        <FilePath>audio_files/acrobat_anthems.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+
+        <SoundRecording>
+            <ResourceReference>A02</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00002</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Dream Team Is In The House</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>dream_team_is_in_the_house.m4a</FileName>
+                        <FilePath>audio_files/dream_team_is_in_the_house.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A03</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00003</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Ninja Word Smith</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>ninja_word_smith.m4a</FileName>
+                        <FilePath>audio_files/ninja_word_smith.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A04</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00004</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Landing Switch</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>landing_switch.m4a</FileName>
+                        <FilePath>audio_files/landing_switch.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A05</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00005</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Future's Present For The Past</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>futures_present_for_the_past.m4a</FileName>
+                        <FilePath>audio_files/futures_present_for_the_past.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A06</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00006</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Sk8 Zilla</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>sk8_zilla.m4a</FileName>
+                        <FilePath>audio_files/sk8_zilla.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A07</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00007</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Mind Flipping 2.1</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>mind_flipping_2.1.m4a</FileName>
+                        <FilePath>audio_files/mind_flipping_2.1.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A08</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00008</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Flip A Rhythm</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>flip_a_rhythm.m4a</FileName>
+                        <FilePath>audio_files/flip_a_rhythm.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A09</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00009</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Break Free</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>break_free.m4a</FileName>
+                        <FilePath>audio_files/break_free.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+        
+        <SoundRecording>
+            <ResourceReference>A10</ResourceReference>
+            <Type>MusicalWorkSoundRecording</Type>
+            <SoundRecordingId>
+                <ISRC>US-XYZ-25-00010</ISRC>
+            </SoundRecordingId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <Title>
+                    <TitleText>Flip A Rhythm Outflow EM</TitleText>
+                </Title>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <TechnicalSoundRecordingDetails>
+                    <TechnicalResourceDetailsReference>T01</TechnicalResourceDetailsReference>
+                    <File>
+                        <FileName>flip_a_rhythm_outflow_em.m4a</FileName>
+                        <FilePath>audio_files/flip_a_rhythm_outflow_em.m4a</FilePath>
+                    </File>
+                </TechnicalSoundRecordingDetails>
+            </ResourceDetailsByTerritory>
+        </SoundRecording>
+
+        <Image>
+            <ResourceReference>D01</ResourceReference>
+            <Type>FrontCoverImage</Type>
+            <ResourceId>
+                <ProprietaryId Namespace="ZacDwatts">TRI-D-TERCET-COVER-01</ProprietaryId>
+            </ResourceId>
+            <ResourceDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                 <TechnicalImageDetails>
+                     <File>
+                        <FileName>cover.jpg</FileName>
+                        <FilePath>images/cover.jpg</FilePath>
+                    </File>
+                 </TechnicalImageDetails>
+            </ResourceDetailsByTerritory>
+        </Image>
+    </ResourceList>
+
     <DealList>
         <ReleaseDeal>
-            <DealReleaseReference>R0</DealReleaseReference>
+            <DealReleaseReference>R01</DealReleaseReference>
             <Deal>
                 <DealTerms>
                     <TerritoryCode>Worldwide</TerritoryCode>
-                    <ValidityPeriod><StartDate>2025-11-21</StartDate></ValidityPeriod>
+                    <ValidityPeriod>
+                        <StartDate>2025-11-15</StartDate>
+                    </ValidityPeriod>
                     <CommercialModelType>AdvertisementSupportedModel</CommercialModelType>
                     <CommercialModelType>SubscriptionModel</CommercialModelType>
                     <CommercialModelType>PayAsYouGoModel</CommercialModelType>
-                    <Usage><UseType>Stream</UseType></Usage>
-                    <Usage><UseType>PermanentDownload</UseType></Usage>
                 </DealTerms>
             </Deal>
         </ReleaseDeal>
@@ -272,8 +517,8 @@ const DdexImporter = () => {
         try {
             let registeredCount = 0;
             // Use for...of loop to ensure sequential processing
-            for (const track of tracks) {
-                const title = track.ReferenceTitle.TitleText._text;
+            for (const track of (Array.isArray(tracks) ? tracks : [tracks])) {
+                const title = track.ResourceDetailsByTerritory.Title.TitleText._text;
                 const response = await onTrackUploadAction({
                     artistId: user.uid,
                     artistName: user.displayName || 'Unknown Artist',
@@ -325,7 +570,7 @@ const DdexImporter = () => {
             {parsedData && release && (
                 <Card className="animate-in fade-in-50">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl text-primary">Review Release: {release.ReferenceTitle.TitleText._text}</CardTitle>
+                        <CardTitle className="font-headline text-2xl text-primary">Review Release: {release.ReleaseDetailsByTerritory.Title.TitleText._text}</CardTitle>
                         <CardDescription>Artist: {release.ReleaseDetailsByTerritory.DisplayArtist.PartyName.FullName._text}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
@@ -337,15 +582,13 @@ const DdexImporter = () => {
                                         <TableRow>
                                             <TableHead>ISRC</TableHead>
                                             <TableHead>Title</TableHead>
-                                            <TableHead>Duration</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {(Array.isArray(tracks) ? tracks : [tracks]).map((track: any, index: number) => (
                                             <TableRow key={index}>
-                                                <TableCell className="font-mono text-xs">{track.ResourceId.ISRC._text}</TableCell>
-                                                <TableCell>{track.ReferenceTitle.TitleText._text}</TableCell>
-                                                <TableCell>{track.Duration._text.replace('PT','').replace('M',':').replace('S','')}</TableCell>
+                                                <TableCell className="font-mono text-xs">{track.SoundRecordingId.ISRC._text}</TableCell>
+                                                <TableCell>{track.ResourceDetailsByTerritory.Title.TitleText._text}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -357,7 +600,7 @@ const DdexImporter = () => {
                             <div>
                                 <h3 className="font-semibold mb-2">Artwork</h3>
                                 <p className="text-sm text-muted-foreground">
-                                    <span className="font-medium text-foreground">{image.ImageType._text}:</span> {image.ResourceId.ProprietaryId._text}
+                                    <span className="font-medium text-foreground">{image.Type._text}:</span> {image.ResourceId.ProprietaryId._text}
                                 </p>
                             </div>
                         )}
@@ -633,3 +876,5 @@ export default function UploadPage() {
     </>
   );
 }
+
+    
