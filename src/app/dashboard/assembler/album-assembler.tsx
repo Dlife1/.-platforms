@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -38,14 +39,17 @@ export function AlbumAssembler() {
     setResult(null);
 
     try {
-      setLoadingMessage('Uploading and analyzing tracks...');
       const trackIds: string[] = [];
-
-      for (const file of files) {
+      
+      // Use a for...of loop to process tracks sequentially and avoid race conditions.
+      for (const [index, file] of files.entries()) {
+        setLoadingMessage(`Uploading and analyzing track ${index + 1} of ${files.length}: ${file.name}`);
+        
         // In a real app, you would upload to Cloud Storage and get a path.
         // We simulate this and call the onTrackUpload flow.
         const response = await onTrackUploadAction({
           artistId: user.uid,
+          artistName: user.displayName || 'Unknown Artist',
           title: file.name.replace(/\.[^/.]+$/, ""), // remove file extension
           storagePath: `tracks/${user.uid}/${file.name}`,
           artworkPath: `artwork/${user.uid}/${file.name}.jpg`, // dummy path
