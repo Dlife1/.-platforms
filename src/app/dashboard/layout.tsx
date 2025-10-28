@@ -1,5 +1,7 @@
+
 'use client';
 import type { ReactNode } from "react";
+import { usePathname } from 'next/navigation';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/app-sidebar";
 import AppHeader from "@/components/layout/app-header";
@@ -9,13 +11,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
-  
+  const pathname = usePathname();
+
   if (loading || !user) {
     return (
         <div className="w-screen h-screen flex items-center justify-center">
             <Skeleton className="h-full w-full" />
         </div>
     );
+  }
+
+  // Render children directly for full-screen pages
+  if (pathname === '/dashboard/gresham' || pathname === '/dashboard/native') {
+    return <>{children}</>;
   }
 
   return (
