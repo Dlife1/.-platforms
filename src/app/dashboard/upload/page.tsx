@@ -271,6 +271,7 @@ const DdexImporter = () => {
 
         try {
             let registeredCount = 0;
+            // Use for...of loop to ensure sequential processing
             for (const track of tracks) {
                 const title = track.ReferenceTitle.TitleText._text;
                 const response = await onTrackUploadAction({
@@ -329,7 +330,7 @@ const DdexImporter = () => {
                     </CardHeader>
                     <CardContent className="space-y-6">
                         <div>
-                            <h3 className="font-semibold mb-2">Tracks ({tracks?.length || 0})</h3>
+                            <h3 className="font-semibold mb-2">Tracks ({Array.isArray(tracks) ? tracks.length : 1})</h3>
                             <div className="border rounded-md">
                                 <Table>
                                     <TableHeader>
@@ -340,7 +341,7 @@ const DdexImporter = () => {
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {tracks?.map((track: any, index: number) => (
+                                        {(Array.isArray(tracks) ? tracks : [tracks]).map((track: any, index: number) => (
                                             <TableRow key={index}>
                                                 <TableCell className="font-mono text-xs">{track.ResourceId.ISRC._text}</TableCell>
                                                 <TableCell>{track.ReferenceTitle.TitleText._text}</TableCell>
@@ -542,12 +543,12 @@ export default function UploadPage() {
   return (
     <>
     <div className="space-y-8">
-       <Tabs defaultValue="manual">
+       <Tabs defaultValue="ddex">
             <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="manual">Manual Upload</TabsTrigger>
                 <TabsTrigger value="ddex">DDEX Import</TabsTrigger>
+                <TabsTrigger value="upload">Upload</TabsTrigger>
             </TabsList>
-            <TabsContent value="manual" className="mt-6">
+            <TabsContent value="upload" className="mt-6">
                 <ManualUpload />
             </TabsContent>
             <TabsContent value="ddex" className="mt-6">
