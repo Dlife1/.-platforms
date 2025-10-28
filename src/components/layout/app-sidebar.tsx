@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '../firebase-provider';
 import { auth } from '@/lib/firebase-client';
 import { Button } from '../ui/button';
-import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users, Film } from 'lucide-react';
+import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users, Film, Smartphone } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -42,6 +42,10 @@ const newNavItems = [
     { href: '/dashboard/touring', icon: Map, label: 'Touring' },
     { href: '/dashboard/collaborations', icon: Users, label: 'Collaborations' },
     { href: '/dashboard/dreamtrack', icon: Film, label: 'DreamTrack' },
+]
+
+const experimentalNavItems = [
+    { href: '/dashboard/native', icon: Smartphone, label: 'Native UI' },
 ]
 
 export default function AppSidebar() {
@@ -92,6 +96,23 @@ export default function AppSidebar() {
           <Separator className="my-2" />
           <p className="px-4 text-xs text-muted-foreground font-semibold tracking-wider uppercase mb-1 group-data-[collapsible=icon]:hidden">Strategy</p>
            {newNavItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                className="justify-start"
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon className="h-5 w-5" />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+           <Separator className="my-2" />
+          <p className="px-4 text-xs text-muted-foreground font-semibold tracking-wider uppercase mb-1 group-data-[collapsible=icon]:hidden">Experiments</p>
+           {experimentalNavItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
