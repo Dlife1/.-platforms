@@ -8,15 +8,10 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-const db = admin.firestore();
-
-export const ExecutePayoutInputSchema = z.object({
+const ExecutePayoutInputSchema = z.object({
     artistId: z.string(),
     recipient: z.string(),
     amount: z.number().positive(),
@@ -25,7 +20,7 @@ export const ExecutePayoutInputSchema = z.object({
 });
 export type ExecutePayoutInput = z.infer<typeof ExecutePayoutInputSchema>;
 
-export const ExecutePayoutOutputSchema = z.object({
+const ExecutePayoutOutputSchema = z.object({
     transactionId: z.string(),
     newBalance: z.number(),
 });

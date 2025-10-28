@@ -7,14 +7,9 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebase-admin';
 import { TrackSchema, MissionSchema, ArtistSchema } from '@/lib/firebase-schema';
 import { Timestamp } from 'firebase-admin/firestore';
-
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-const db = admin.firestore();
 
 export const synergyRadar = ai.defineFlow(
     {

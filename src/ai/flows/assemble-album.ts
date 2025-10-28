@@ -9,20 +9,15 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebase-admin';
 import { TrackSchema } from '@/lib/firebase-schema';
 
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-const db = admin.firestore();
-
-export const AssembleAlbumInputSchema = z.object({
+const AssembleAlbumInputSchema = z.object({
   trackIds: z.array(z.string()).min(1, 'At least one track ID is required.'),
 });
 export type AssembleAlbumInput = z.infer<typeof AssembleAlbumInputSchema>;
 
-export const AssembleAlbumOutputSchema = z.object({
+const AssembleAlbumOutputSchema = z.object({
   albumTitle: z.string(),
   tracklist: z.array(z.object({
     originalId: z.string(),

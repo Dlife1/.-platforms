@@ -8,7 +8,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebase-admin';
 
 // Define the Zod schema for the new debrief object
 const PioneerCohortSchema = z.object({
@@ -41,10 +41,6 @@ const DebriefSchema = z.object({
   upcomingMissions: z.array(UpcomingMissionsSchema),
 });
 
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-const firestore = admin.firestore();
 
 export const importDebriefFlow = ai.defineFlow(
   {
@@ -57,7 +53,7 @@ export const importDebriefFlow = ai.defineFlow(
   },
   async (debrief) => {
     try {
-      const docRef = await firestore
+      const docRef = await db
         .collection('debrief_reports')
         .add(debrief);
       console.log('Document written with ID: ', docRef.id);

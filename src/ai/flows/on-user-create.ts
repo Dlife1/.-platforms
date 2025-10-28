@@ -8,15 +8,10 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebase-admin';
 import { ArtistSchema } from '@/lib/firebase-schema';
 import seedData from '@/lib/placeholder-images.json';
 
-
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-const db = admin.firestore();
 
 const OnUserCreateInputSchema = z.object({
   uid: z.string(),

@@ -8,14 +8,9 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebase-admin';
 import { TrackSchema, MissionSchema, SonicFingerprintSchema } from '@/lib/firebase-schema';
 import { Timestamp } from 'firebase-admin/firestore';
-
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-const db = admin.firestore();
 
 const OnTrackUploadInputSchema = z.object({
   artistId: z.string(),
@@ -26,7 +21,7 @@ const OnTrackUploadInputSchema = z.object({
 });
 export type OnTrackUploadInput = z.infer<typeof OnTrackUploadInputSchema>;
 
-export const OnTrackUploadOutputSchema = z.object({
+const OnTrackUploadOutputSchema = z.object({
     trackId: z.string(),
 });
 export type OnTrackUploadOutput = z.infer<typeof OnTrackUploadOutputSchema>;
