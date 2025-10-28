@@ -3,7 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { FileUp, Mic, Bot, Music, ListMusic, Youtube, CheckCircle, Lightbulb, Users, Map, Heart, Film, Combine, Rocket, FileJson, Link as LinkIcon, Send, Search, LayoutDashboard, User, DollarSign, Wand, Gem, LucideIcon } from 'lucide-react';
+import { FileUp, Mic, Bot, Music, ListMusic, Youtube, CheckCircle, Lightbulb, Users, Map, Heart, Film, Combine, Rocket, FileJson, Link as LinkIcon, Send, Search, LayoutDashboard, User, DollarSign, Wand, Gem, LucideIcon, Smartphone } from 'lucide-react';
 
 
 // --- DATA & HELPERS ---
@@ -39,14 +39,15 @@ const allAiTools: { name: string; icon: LucideIcon; platform: string; href: stri
     { name: 'Impact Profile', icon: User, platform: 'LinKZ', href: '/dashboard/profile' },
     { name: 'Cash Out', icon: DollarSign, platform: 'LinKZ', href: '/dashboard/cash-out' },
     { name: 'Manage Connections', icon: LinkIcon, platform: 'LinKZ', href: '/dashboard/connections' },
-    { name: 'Mission Control', icon: Rocket, platform: 'LinKZ', href: '/dashboard/mission-control' },
-    { name: 'Debrief Importer', icon: FileJson, platform: 'LinKZ', href: '/dashboard/debrief' },
+    { name: 'Mission Control', icon: Rocket, platform: 'MCP', href: '/dashboard/mission-control' },
+    { name: 'Debrief Importer', icon: FileJson, platform: 'MCP', href: '/dashboard/debrief' },
     { name: 'Catalyst GTM', icon: Wand, platform: 'LinKZ', href: '/dashboard/studio' },
     { name: 'Gemini Extension', icon: Gem, platform: 'LinKZ', href: '/dashboard/gemini-extension' },
     { name: 'Fan Engagement', icon: Heart, platform: 'LinKZ', href: '/dashboard/engagement' },
     { name: 'Touring Hotspots', icon: Map, platform: 'LinKZ', href: '/dashboard/touring' },
     { name: 'Collaboration Discovery', icon: Users, platform: 'LinKZ', href: '/dashboard/collaborations' },
     { name: 'DreamTrack Video', icon: Film, platform: 'LinKZ', href: '/dashboard/dreamtrack' },
+    { name: 'Native UI', icon: Smartphone, platform: 'LinKZ', href: '/dashboard/native' },
 ];
 
 
