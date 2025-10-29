@@ -36,12 +36,8 @@ async function dreamTrack(input: DreamTrackInput): Promise<DreamTrackOutput> {
   }
   
   let { operation } = await ai.generate({
-    model: googleAI.model('veo-2.0-generate-001'),
+    model: googleAI.model('veo-3.0-generate-preview'),
     prompt: generatePrompt,
-    config: {
-      durationSeconds: 5,
-      aspectRatio: '9:16', // Ideal for social media shorts
-    },
   });
 
   if (!operation) {
