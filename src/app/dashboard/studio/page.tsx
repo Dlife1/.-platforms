@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -23,7 +24,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { catalystGtmStrategyAction } from '@/app/actions';
-import { CatalystGtmStrategyOutput } from '@/ai/flows/catalyst-gtm-flow';
+import { type CatalystGtmStrategyOutput } from '@/ai/flows/catalyst-gtm-flow';
+import { Badge } from '@/components/ui/badge';
 
 
 const formSchema = z.object({

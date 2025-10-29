@@ -2,6 +2,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { 
     Star, 
     CheckCircle, 
@@ -59,10 +60,10 @@ const geminiSuggestions = [
 
 // --- Bottom Nav Icons ---
 const bottomNavItems = [
-    { icon: Home, label: 'Dashboard', active: true },
-    { icon: Target, label: 'Radar' },
-    { icon: BookOpen, label: 'Projects' },
-    { icon: PlusCircle, label: 'Album Build' },
+    { icon: Home, label: 'Dashboard', active: true, href: '/dashboard' },
+    { icon: Target, label: 'Radar', href: '/dashboard/mission-control' },
+    { icon: BookOpen, label: 'Projects', href: '/dashboard/upload' },
+    { icon: PlusCircle, label: 'Album Build', href: '/dashboard/assembler' },
 ];
 
 
@@ -189,15 +190,15 @@ const BottomNavBar = () => (
     <div className="sticky bottom-0 bg-slate-900/70 backdrop-blur-xl border-t border-slate-700/50 p-2">
         <div className="flex justify-around items-center">
             {bottomNavItems.map(item => (
-                <button key={item.label} className={`flex flex-col items-center gap-1 w-16 ${item.active ? 'text-green-400' : 'text-slate-400'}`}>
+                <Link href={item.href} key={item.label} className={`flex flex-col items-center gap-1 w-16 ${item.active ? 'text-green-400' : 'text-slate-400'}`}>
                     <item.icon size={24} strokeWidth={item.active ? 2.5 : 2} />
                     <span className="text-xs font-medium">{item.label}</span>
-                </button>
+                </Link>
             ))}
-             <button className="flex flex-col items-center gap-1 w-16 text-slate-400">
+             <Link href="/dashboard/profile" className="flex flex-col items-center gap-1 w-16 text-slate-400">
                 <User size={24} />
                 <span className="text-xs font-medium">Profile</span>
-            </button>
+            </Link>
         </div>
     </div>
 );
