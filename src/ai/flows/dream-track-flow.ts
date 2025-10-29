@@ -9,7 +9,6 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { googleAI } from '@genkit-ai/google-genai';
 import { GenerateRequest, MediaPart } from 'genkit';
 
 const DreamTrackInputSchema = z.object({
@@ -36,7 +35,7 @@ async function dreamTrack(input: DreamTrackInput): Promise<DreamTrackOutput> {
   }
   
   let { operation } = await ai.generate({
-    model: googleAI.model('veo-3.0-generate-preview'),
+    model: 'googleAI/veo-3.0-generate-preview',
     prompt: generatePrompt,
   });
 
