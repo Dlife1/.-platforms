@@ -45,7 +45,7 @@ const dreamTrackFlow = ai.defineFlow(
         }
         
         let { operation } = await ai.generate({
-            model: 'googleAI/veo-3.0-generate-preview',
+            model: 'googleai/veo-3.0-generate-preview',
             prompt: generatePrompt,
         });
 
