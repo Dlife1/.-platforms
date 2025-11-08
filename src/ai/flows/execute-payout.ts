@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Executes a payout transaction.
@@ -7,24 +8,17 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'zod';
 import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
+import { 
+    ExecutePayoutInputSchema, 
+    ExecutePayoutOutputSchema, 
+    type ExecutePayoutInput, 
+    type ExecutePayoutOutput 
+} from '@/lib/firebase-schema';
 
-export const ExecutePayoutInputSchema = z.object({
-    artistId: z.string(),
-    recipient: z.string(),
-    amount: z.number().positive(),
-    intentMandateId: z.string(),
-    cartMandateId: z.string(),
-});
-export type ExecutePayoutInput = z.infer<typeof ExecutePayoutInputSchema>;
+export type { ExecutePayoutInput, ExecutePayoutOutput };
 
-export const ExecutePayoutOutputSchema = z.object({
-    transactionId: z.string(),
-    newBalance: z.number(),
-});
-export type ExecutePayoutOutput = z.infer<typeof ExecutePayoutOutputSchema>;
 
 const executePayoutFlow = ai.defineFlow(
     {

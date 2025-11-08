@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 import { Timestamp } from 'firebase-admin/firestore';
 
@@ -137,3 +138,19 @@ export const AssembleAlbumOutputSchema = z.object({
   artworkUrls: z.array(z.string().url()),
 });
 export type AssembleAlbumOutput = z.infer<typeof AssembleAlbumOutputSchema>;
+
+// execute-payout flow
+export const ExecutePayoutInputSchema = z.object({
+    artistId: z.string(),
+    recipient: z.string(),
+    amount: z.number().positive(),
+    intentMandateId: z.string(),
+    cartMandateId: z.string(),
+});
+export type ExecutePayoutInput = z.infer<typeof ExecutePayoutInputSchema>;
+
+export const ExecutePayoutOutputSchema = z.object({
+    transactionId: z.string(),
+    newBalance: z.number(),
+});
+export type ExecutePayoutOutput = z.infer<typeof ExecutePayoutOutputSchema>;
