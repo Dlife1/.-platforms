@@ -156,7 +156,7 @@ function ResultsSkeleton() {
                 <Skeleton className="h-4 w-1/2 mt-1" />
             </CardHeader>
             <CardContent className="space-y-6">
-                <Skeleton className="w-full aspect-[9/16]" />
+                <Skeleton className="w-full aspect-video" />
             </CardContent>
         </Card>
     )
