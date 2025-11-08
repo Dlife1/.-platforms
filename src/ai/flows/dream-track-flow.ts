@@ -78,11 +78,11 @@ const dreamTrackFlow = ai.defineFlow(
             if (!videoDownloadResponse.ok || !videoDownloadResponse.body) {
                 throw new Error(`Failed to download video file from temporary URL. Status: ${videoDownloadResponse.status}`);
             }
-            const videoBuffer = await videoDownloadResponse.buffer();
+            const videoBuffer = await videoDownloadResponse.arrayBuffer();
             const contentType = videoPart.media.contentType || 'video/mp4';
 
         return {
-            videoUrl: `data:${contentType};base64,${videoBuffer.toString('base64')}`,
+            videoUrl: `data:${contentType};base64,${Buffer.from(videoBuffer).toString('base64')}`,
         };
     }
 );
