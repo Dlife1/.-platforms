@@ -32,7 +32,7 @@ import {
   discoverCollaborationOpportunities, 
   type DiscoverCollaborationOpportunitiesInput 
 } from '@/ai/flows/discover-collaboration-opportunities';
-import { dreamTrackFlow, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
+import { dreamTrack, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
 import { revalidatePath } from 'next/cache';
 
 
@@ -165,7 +165,7 @@ export async function discoverCollaborationOpportunitiesAction(input: DiscoverCo
 export async function dreamTrackAction(input: DreamTrackInput) {
     // Assuming validation is handled by the component before calling
     try {
-        const result = await dreamTrackFlow(input);
+        const result = await dreamTrack(input);
         return { success: result };
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };
