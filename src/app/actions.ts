@@ -34,6 +34,7 @@ import {
 } from '@/ai/flows/discover-collaboration-opportunities';
 import { dreamTrack, type DreamTrackInput } from '@/ai/flows/dream-track-flow';
 import { revalidatePath } from 'next/cache';
+import { processSrm, type ProcessSrmInput } from '@/ai/flows/process-srm-flow';
 
 
 export async function getOpportunityAnalysis(
@@ -170,4 +171,16 @@ export async function dreamTrackAction(input: DreamTrackInput) {
     } catch (e: any) {
         return { error: e.message || 'An unexpected error occurred.' };
     }
+}
+
+export async function processSrmAction(input: ProcessSrmInput) {
+  try {
+    const result = await processSrm(input);
+    revalidatePath('/dashboard/royalties');
+    revalidatePath('/dashboard/cash-out');
+    revalidatePath('/dashboard');
+    return { success: result };
+  } catch (e: any) {
+    return { error: e.message || 'An unexpected error occurred during SRM processing.' };
+  }
 }

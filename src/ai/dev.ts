@@ -1,3 +1,4 @@
+
 'use server';
 import { config } from 'dotenv';
 config();
@@ -17,6 +18,7 @@ import '@/ai/flows/optimize-fan-engagement-strategy.ts';
 import '@/ai/flows/identify-touring-hotspots.ts';
 import '@/ai/flows/discover-collaboration-opportunities.ts';
 import '@/ai/flows/dream-track-flow.ts';
+import '@/ai/flows/process-srm-flow.ts';
 
 // Note: If you have scheduled flows, you would export them here.
 // For example:

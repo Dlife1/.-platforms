@@ -1,3 +1,4 @@
+
 import type { SVGProps } from "react";
 import {
   LayoutDashboard,
@@ -23,6 +24,7 @@ import {
   Wand,
   Gem,
   Film,
+  Banknote,
 } from "lucide-react";
 
 export const Icons = {
@@ -44,6 +46,7 @@ export const Icons = {
   gemini: Gem,
   wand: Wand,
   film: Film,
+  banknote: Banknote,
   dashboard: LayoutDashboard,
   opportunities: Search,
   pitch: Send,
@@ -108,5 +111,3 @@ export const Icons = {
 };
 
 export type Icon = LucideIcon;
-
-    

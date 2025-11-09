@@ -24,6 +24,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/collaborations': 'Collaboration Discovery',
   '/dashboard/dreamtrack': 'DreamTrack Video Studio',
   '/dashboard/native': 'Native UI',
+  '/dashboard/royalties': 'Royalty & Revenue Management',
 };
 
 export default function AppHeader() {
