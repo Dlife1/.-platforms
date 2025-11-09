@@ -1,41 +1,56 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { RefreshCw, TrendingUp, DollarSign, Users, CheckCircle } from 'lucide-react';
+import { RefreshCw, DollarSign, Users, CheckCircle, AlertTriangle, MessageSquare, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Icons } from '@/components/icons';
 
-// Mock data derived directly from the 'royalty_calculator.py' output
+
+// --- MOCK DATA ---
 const MOCK_ROYALTY_RESULTS = [
     { 
         isrc: 'US-XYZ-25-00001', 
+        track_title: 'Acrobat Anthems',
         full_name: 'ZacDWatts', 
         payout_role: 'MainArtist', 
         share_percentage: 0.70, 
-        total_net_revenue: 100.00, 
-        calculated_payout: 70.0000, 
-        payout_method: 'Wallet' 
+        calculated_payout: 70.00, 
+        share_assignment_id: 101,
     },
     { 
         isrc: 'US-XYZ-25-00001', 
+        track_title: 'Acrobat Anthems',
         full_name: 'LinkZ Platform Label', 
         payout_role: 'Label', 
         share_percentage: 0.20, 
-        total_net_revenue: 100.00, 
-        calculated_payout: 20.0000, 
-        payout_method: 'Wire' 
+        calculated_payout: 20.00, 
+        share_assignment_id: 102,
     },
     { 
         isrc: 'US-XYZ-25-00001', 
+        track_title: 'Acrobat Anthems',
         full_name: 'Beat Maker B', 
         payout_role: 'Producer', 
         share_percentage: 0.10, 
-        total_net_revenue: 100.00, 
-        calculated_payout: 10.0000, 
-        payout_method: 'PayPal' 
+        calculated_payout: 10.00, 
+        share_assignment_id: 103, 
     },
 ];
 
-// Helper to format currency
+const MOCK_FETCH_APPROVAL_STATUS = (shareId: number) => {
+    return new Promise<{status: string, share_assignment_id: number, contributor_name: string}>(resolve => setTimeout(() => {
+        resolve({
+            status: 'PENDING',
+            share_assignment_id: shareId,
+            contributor_name: 'Beat Maker B',
+        });
+    }, 500));
+};
+
 const formatCurrency = (amount: number) => new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -43,152 +58,163 @@ const formatCurrency = (amount: number) => new Intl.NumberFormat('en-US', {
     maximumFractionDigits: 2,
 }).format(amount);
 
-// Simulate fetching and processing data
-const useRoyaltyData = (artistName: string) => {
-    const [data, setData] = useState<any[] | null>(null);
-    const [loading, setLoading] = useState(true);
+
+const SplitApprovalCard = ({ shareData }: { shareData: any }) => {
+    const [approvalState, setApprovalState] = useState('PENDING'); // PENDING, APPROVED, DISPUTED
+    const [disputeModalOpen, setDisputeModalOpen] = useState(false);
+    const [disputeReason, setDisputeReason] = useState('');
+    const [isProcessing, setIsProcessing] = useState(false);
 
     useEffect(() => {
-        setLoading(true);
-        // Simulate network delay and filtering for the current artist
-        setTimeout(() => {
-            const artistData = MOCK_ROYALTY_RESULTS.filter(r => r.full_name === artistName);
-            setData(artistData);
-            setLoading(false);
-        }, 1500);
-    }, [artistName]);
-
-    return { data, loading };
-};
-
-const PayoutSummaryCard = ({ icon: Icon, title, value, detail }: { icon: React.ElementType, title: string, value: string, detail: string}) => (
-    <div className="bg-card p-4 rounded-xl shadow-lg flex flex-col justify-between h-32 border-b-4 border-primary">
-        <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-muted-foreground">{title}</p>
-            <Icon className="w-6 h-6 text-primary" />
-        </div>
-        <div className="mt-2">
-            <p className="text-3xl font-extrabold text-foreground">{value}</p>
-            {detail && <p className="text-xs text-muted-foreground mt-1">{detail}</p>}
-        </div>
-    </div>
-);
-
-
-export default function RoyaltyStatementPage() {
-    const currentArtist = "ZacDWatts"; // The authenticated user (you)
-    const { data, loading } = useRoyaltyData(currentArtist);
-
-    const totals = useMemo(() => {
-        if (!data || data.length === 0) return { totalPayout: 0, totalRevenue: 0 };
-        
-        const totalPayout = data.reduce((sum, item) => sum + item.calculated_payout, 0);
-        
-        const uniqueIsrcs = [...new Set(data.map(item => item.isrc))];
-        let totalRevenue = 0;
-        
-        uniqueIsrcs.forEach(isrc => {
-            const fullRevenueItem = MOCK_ROYALTY_RESULTS.find(item => item.isrc === isrc);
-            if (fullRevenueItem) {
-                totalRevenue += fullRevenueItem.total_net_revenue;
-            }
+        MOCK_FETCH_APPROVAL_STATUS(shareData.share_assignment_id).then(result => {
+            setApprovalState(result.status);
         });
+    }, [shareData.share_assignment_id]);
 
-        return { totalPayout, totalRevenue };
-    }, [data]);
+    const handleAction = async (action: string) => {
+        setIsProcessing(true);
+        await new Promise(resolve => setTimeout(resolve, 1000)); 
+        
+        if (action === 'DISPUTED') {
+            console.log(`Dispute submitted for ${shareData.full_name}: ${disputeReason}`);
+        }
 
+        setApprovalState(action);
+        setDisputeModalOpen(false);
+        setIsProcessing(false);
+    };
 
-    if (loading) {
-        return (
-            <div className="min-h-[60vh] flex items-center justify-center p-4">
-                <div className="text-primary flex flex-col items-center">
-                    <RefreshCw className="w-8 h-8 animate-spin" />
-                    <p className="mt-3 text-lg font-medium">Crunching SRM Reports...</p>
-                    <p className="text-sm text-muted-foreground">Connecting RDR splits to revenue...</p>
-                </div>
-            </div>
-        );
-    }
-
-    if (!data || data.length === 0) {
-        return (
-            <div className="min-h-[60vh] p-6 text-center">
-                <p className="text-lg font-medium text-muted-foreground">No royalty data found for {currentArtist} this period.</p>
-            </div>
-        );
-    }
-
-    const { totalPayout, totalRevenue } = totals;
+    const StatusBadge = ({ status }: { status: string }) => {
+        switch (status) {
+            case 'APPROVED':
+                return <Badge variant="default" className="bg-green-500/20 text-green-400 border-green-500/30"><CheckCircle className="w-4 h-4 mr-1" /> Approved</Badge>;
+            case 'DISPUTED':
+                return <Badge variant="destructive"><AlertTriangle className="w-4 h-4 mr-1" /> Disputed</Badge>;
+            case 'PENDING':
+            default:
+                return <Badge variant="secondary"><RefreshCw className="w-4 h-4 mr-1" /> Pending Review</Badge>;
+        }
+    };
 
     return (
-        <div className="font-sans antialiased max-w-4xl mx-auto">
-            
-            <header className="mb-8 border-b pb-4">
-                <h1 className="text-3xl font-extrabold text-foreground">
-                    <span className="text-primary">LinkZ</span> Royalty Dashboard
+        <>
+            <Card className="border-t-4 border-primary">
+                <CardHeader>
+                    <CardTitle className="font-headline">My Royalty Share: {shareData.track_title}</CardTitle>
+                    <CardDescription>Review this statement to confirm your share (RDR data) matches the revenue (SRM data) before payout.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    <div className="flex justify-between items-center p-4 bg-muted rounded-lg">
+                        <div>
+                            <p className="text-sm font-medium text-muted-foreground">Calculated Payout</p>
+                            <p className="text-4xl font-extrabold text-foreground">{formatCurrency(shareData.calculated_payout)}</p>
+                        </div>
+                        <div className="text-right">
+                            <p className="text-lg font-bold text-foreground">{(shareData.share_percentage * 100).toFixed(0)}%</p>
+                            <p className="text-sm text-muted-foreground">{shareData.payout_role} Share</p>
+                        </div>
+                    </div>
+
+                    <div className="mb-4">
+                        <p className="font-semibold text-foreground">Current Status:</p>
+                        <StatusBadge status={approvalState} />
+                    </div>
+
+                    {approvalState === 'PENDING' && (
+                        <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                            <Button
+                                onClick={() => handleAction('APPROVED')}
+                                disabled={isProcessing}
+                                className="flex-1 bg-green-600 hover:bg-green-700"
+                            >
+                                {isProcessing ? 'Processing...' : 'Approve Split'}
+                            </Button>
+                            <Button
+                                onClick={() => setDisputeModalOpen(true)}
+                                disabled={isProcessing}
+                                variant="destructive"
+                                className="flex-1"
+                            >
+                                Dispute Split
+                            </Button>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+
+            <Dialog open={disputeModalOpen} onOpenChange={setDisputeModalOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center text-destructive"><AlertTriangle className="w-5 h-5 mr-2" /> Submit Dispute</DialogTitle>
+                        <DialogDescription>
+                            Please detail why you are disputing the 10% share. This will pause payment until resolved.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <Textarea
+                        placeholder="Reason for dispute (e.g., 'I was promised 15% in the initial agreement.')"
+                        value={disputeReason}
+                        onChange={(e) => setDisputeReason(e.target.value)}
+                        rows={3}
+                    />
+                    <div className="flex justify-end space-x-2">
+                        <Button variant="ghost" onClick={() => setDisputeModalOpen(false)}>Cancel</Button>
+                        <Button
+                            variant="destructive"
+                            onClick={() => handleAction('DISPUTED')}
+                            disabled={isProcessing || disputeReason.length < 10}
+                        >
+                            {isProcessing && <Icons.spinner className="animate-spin mr-2" />}
+                            Submit Dispute
+                        </Button>
+                    </div>
+                </DialogContent>
+            </Dialog>
+        </>
+    );
+};
+
+
+export default function CollaboratorReviewPage() {
+    const loggedInUser = "Beat Maker B"; 
+    const shareToReview = MOCK_ROYALTY_RESULTS.find(r => r.full_name === loggedInUser);
+
+    const trackNetRevenue = useMemo(() => {
+        if (!shareToReview) return 0;
+        const mainArtistShare = MOCK_ROYALTY_RESULTS.find(r => r.isrc === shareToReview.isrc && r.payout_role === 'MainArtist');
+        if (mainArtistShare && mainArtistShare.share_percentage > 0) {
+            return mainArtistShare.calculated_payout / mainArtistShare.share_percentage;
+        }
+        return 0;
+    }, [shareToReview]);
+
+    if (!shareToReview) {
+        return <div className="p-6 text-center">Error: User '{loggedInUser}' not found in mock royalty data.</div>;
+    }
+
+    return (
+        <div className="space-y-8">
+            <header>
+                <h1 className="text-2xl font-headline font-bold tracking-tight">
+                    Collaborator Share Review
                 </h1>
-                <p className="text-md text-muted-foreground mt-1">
-                    Welcome back, {currentArtist}. November 2025 Payout Statement.
+                <p className="text-muted-foreground mt-1">
+                    Welcome, {loggedInUser}. You are reviewing the payout for **{shareToReview.track_title}**.
                 </p>
             </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <PayoutSummaryCard 
-                    icon={DollarSign}
-                    title="Estimated Payout"
-                    value={formatCurrency(totalPayout)}
-                    detail={`Paid via ${data[0].payout_method}`}
-                />
-                <PayoutSummaryCard 
-                    icon={TrendingUp}
-                    title="Gross Revenue Tracked"
-                    value={formatCurrency(totalRevenue)}
-                    detail="Total revenue generated by your tracks."
-                />
-            </div>
-            
-            <div className="bg-card rounded-xl shadow-2xl overflow-hidden ring-1 ring-border">
-                <div className="p-4 bg-primary/10 border-b border-primary/20">
-                    <h2 className="text-xl font-bold text-primary">Track-Level Payout Details</h2>
-                    <p className="text-sm text-primary/80">Derived from SRM Usage Reports and RDR Splits.</p>
-                </div>
-                
-                <div className="p-4 border-b bg-muted/50">
-                    <h3 className="text-lg font-semibold text-foreground">
-                        {data.length} Entry for ISRC: <code className="text-sm font-mono bg-yellow-400/20 p-1 rounded text-yellow-300">{data[0].isrc}</code>
-                    </h3>
-                    <p className="text-xs text-muted-foreground mt-1">Your share is calculated from the total net revenue of {formatCurrency(data[0].total_net_revenue)}.</p>
-                </div>
-
-                <div className="divide-y divide-border">
-                    {MOCK_ROYALTY_RESULTS.map((item, index) => (
-                        <div key={index} className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4">
-                            <div className="flex items-center mb-2 sm:mb-0">
-                                <Users className={`w-5 h-5 mr-3 ${item.full_name === currentArtist ? 'text-primary' : 'text-muted-foreground'}`} />
-                                <div>
-                                    <p className="font-semibold text-foreground">{item.full_name}</p>
-                                    <p className="text-xs text-muted-foreground">{item.payout_role}</p>
-                                </div>
-                            </div>
-                            
-                            <div className="text-right">
-                                <p className={`text-lg font-bold ${item.full_name === currentArtist ? 'text-green-400' : 'text-foreground'}`}>
-                                    {formatCurrency(item.calculated_payout)}
-                                </p>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    {(item.share_percentage * 100).toFixed(0)}% Share
-                                </p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+            <div className="p-4 bg-accent/10 rounded-xl border border-accent/20">
+                <p className="text-sm font-medium text-accent-foreground flex items-start">
+                    <MessageSquare className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                    This review is your final step to confirm the **{shareToReview.payout_role}** split ({shareToReview.share_percentage * 100}%) of the total track net revenue of {formatCurrency(trackNetRevenue)}.
+                </p>
             </div>
 
-            <footer className="mt-8 p-4 bg-primary/10 border border-primary/20 rounded-xl text-center">
-                <CheckCircle className="w-5 h-5 inline text-primary mr-2" />
-                <span className="text-sm font-medium text-primary/90">
-                    Payout scheduled for processing. Your system, powered by high-quality DDEX data, ensures all splits are executed automatically via the Collaborator Contract model.
-                </span>
+            <div className="max-w-md mx-auto">
+                <SplitApprovalCard shareData={shareToReview} />
+            </div>
+
+            <footer className="mt-8 text-center text-sm text-muted-foreground">
+                DDEX RDR Accountability Layer: Ensures transparent, trustless payments.
             </footer>
         </div>
     );
