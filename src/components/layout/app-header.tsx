@@ -24,6 +24,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/dreamtrack': 'DreamTrack Video Studio',
   '/dashboard/native': 'Native UI',
   '/dashboard/royalties': 'Royalty & Revenue Management',
+  '/dashboard/statement': 'Royalty Statement',
 };
 
 export default function AppHeader() {
@@ -38,3 +39,5 @@ export default function AppHeader() {
       <h1 className="font-headline text-xl font-semibold">{title}</h1>
     </header>
   );
+
+}

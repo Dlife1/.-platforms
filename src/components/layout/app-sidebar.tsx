@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '../firebase-provider';
 import { auth } from '@/lib/firebase-client';
 import { Button } from '../ui/button';
-import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users, Film, Smartphone, Banknote } from 'lucide-react';
+import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users, Film, Smartphone, Banknote, FileText } from 'lucide-react';
 
 const navItems = [
     { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -30,6 +30,7 @@ const navItems = [
     { href: '/dashboard/upload', icon: Icons.upload, label: 'Music Upload' },
     { href: '/dashboard/profile', icon: Icons.profile, label: 'Impact Profile' },
     { href: '/dashboard/royalties', icon: Banknote, label: 'Royalties' },
+    { href: '/dashboard/statement', icon: FileText, label: 'Royalty Statement' },
     { href: '/dashboard/cash-out', icon: Icons.cashOut, label: 'Cash Out' },
     { href: '/dashboard/connections', icon: LinkIcon, label: 'Connections' },
 ];
