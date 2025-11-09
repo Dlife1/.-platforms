@@ -65,7 +65,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
 
 
   // --- GENERAL SYNC FUNCTION --- //
-  const syncToFirestore = useCallback(async (uid: string, data: Partial<Artist>) => {
+  const syncToFirestore = useCallback(async (uid: string, data: Partial<Artist>, serviceName: 'Spotify' | 'Apple Music' | 'YouTube') => {
     if (!uid || !data || !db) return;
     const artistRef = doc(db, 'artists', uid);
     try {
@@ -79,7 +79,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
       };
 
       await setDoc(artistRef, newData, { merge: true });
-      toast({ title: 'Sync Successful', description: 'Your data has been updated.' });
+      toast({ title: `${serviceName} Sync Successful`, description: `Your ${serviceName} data has been updated.` });
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Firestore Sync Failed', description: error.message });
     }
@@ -162,7 +162,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
             lastSpotifySync: new Date().toISOString(),
         };
 
-        await syncToFirestore(user.uid, syncData);
+        await syncToFirestore(user.uid, syncData, 'Spotify');
         setSpotifyConnected(true);
 
     } catch (error: any) {
@@ -199,7 +199,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
             appleMusicArtistId: 'apple_music_connected', // Placeholder
             lastAppleMusicSync: new Date().toISOString(),
         };
-        if(user) await syncToFirestore(user.uid, syncData);
+        if(user) await syncToFirestore(user.uid, syncData, 'Apple Music');
         setAppleMusicConnected(true);
 
     } catch (error: any) {
@@ -242,7 +242,7 @@ export function useThirdPartyAuth(user: User | null, artistData: Artist | undefi
                     totalStreams: parseInt(stats.viewCount),
                     lastYouTubeSync: new Date().toISOString(),
                 };
-                if(user) await syncToFirestore(user.uid, syncData);
+                if(user) await syncToFirestore(user.uid, syncData, 'YouTube');
                 setYoutubeConnected(true);
                 setAuthLoading(false);
             },
