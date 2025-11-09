@@ -50,6 +50,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                        xsi:schemaLocation="http://ddex.net/xml/ern/382 http://ddex.net/xml/ern/382/release-notification.xsd"
                        MessageSchemaVersionId="382">
+    
     <MessageHeader>
         <MessageId>LinkZ-ZacDWatts-TriDTercet-1234567890</MessageId>
         <MessageSender>
@@ -67,6 +68,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
         <MessageCreatedDateTime>2025-10-28T10:00:00Z</MessageCreatedDateTime>
         <MessageControlType>LiveMessage</MessageControlType>
     </MessageHeader>
+    
     <PartyList>
         <Party>
             <PartyId>DPID:ZacDWattsDPID001</PartyId>
@@ -81,100 +83,7 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             </PartyName>
         </Party>
     </PartyList>
-    <ReleaseList>
-        <Release IsMainRelease="true">
-            <ReleaseReference>R01</ReleaseReference>
-            <ReleaseType>Album</ReleaseType>
-            <ReleaseId>
-                <ICPN>197771234567</ICPN>
-                <ProprietaryId Namespace="ZacDwatts">TRI-D-TERCET-ALBUM-01</ProprietaryId>
-            </ReleaseId>
-            <ReleaseDetailsByTerritory>
-                <TerritoryCode>Worldwide</TerritoryCode>
-                <DisplayArtist>
-                    <PartyName>
-                        <FullName>ZacDWatts</FullName>
-                    </PartyName>
-                    <ArtistRole>MainArtist</ArtistRole>
-                </DisplayArtist>
-                <Title>
-                    <TitleText>Tri D Tercet</TitleText>
-                    <SubTitle>Album</SubTitle>
-                </Title>
-                <LabelName>ZacDwatts</LabelName>
-                <ReleaseDate>2025-11-15</ReleaseDate>
-                <PLine>
-                    <Year>2025</Year>
-                    <PLineText>(P) 2025 ZacDwatts</PLineText>
-                </PLine>
-                <CLine>
-                    <Year>2025</Year>
-                    <CLineText>(C) 2025 ZacDwatts</CLineText>
-                </CLine>
-                <Genre>
-                    <GenreText>Hip-Hop/Rap</GenreText>
-                </Genre>
-                <ParentalWarningType>Explicit</ParentalWarningType>
-                <ResourceGroup>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>1</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A01</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>2</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A02</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>3</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A03</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>4</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A04</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>5</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A05</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>6</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A06</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>7</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A07</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>8</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A08</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>9</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A09</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>10</SequenceNumber>
-                        <ResourceType>SoundRecording</ResourceType>
-                        <ResourceReference>A10</ResourceReference>
-                    </ResourceGroupContentItem>
-                    <ResourceGroupContentItem>
-                        <SequenceNumber>11</SequenceNumber>
-                        <ResourceType>Image</ResourceType>
-                        <ResourceReference>D01</ResourceReference>
-                    </ResourceGroupContentItem>
-                </ResourceGroup>
-            </ReleaseDetailsByTerritory>
-        </Release>
-    </ReleaseList>
+
     <ResourceList>
         <SoundRecording>
             <ResourceReference>A01</ResourceReference>
@@ -453,18 +362,149 @@ const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
             </ResourceDetailsByTerritory>
         </Image>
     </ResourceList>
+    <ReleaseList>
+        <Release IsMainRelease="true">
+            <ReleaseReference>R01</ReleaseReference>
+            <ReleaseType>Album</ReleaseType>
+            <ReleaseId>
+                <ICPN>197771234567</ICPN>
+                <ProprietaryId Namespace="ZacDwatts">TRI-D-TERCET-ALBUM-01</ProprietaryId>
+            </ReleaseId>
+            <ReleaseDetailsByTerritory>
+                <TerritoryCode>Worldwide</TerritoryCode>
+                <DisplayArtist>
+                    <PartyName>
+                        <FullName>ZacDWatts</FullName>
+                    </PartyName>
+                    <ArtistRole>MainArtist</ArtistRole>
+                </DisplayArtist>
+                <Title>
+                    <TitleText>Tri D Tercet</TitleText>
+                    <SubTitle>Album</SubTitle>
+                </Title>
+                <LabelName>ZacDwatts</LabelName>
+                <ReleaseDate>2025-11-15</ReleaseDate>
+                <PLine>
+                    <Year>2025</Year>
+                    <PLineText>(P) 2025 ZacDwatts</PLineText>
+                </PLine>
+                <CLine>
+                    <Year>2025</Year>
+                    <CLineText>(C) 2025 ZacDwatts</CLineText>
+                </CLine>
+                <Genre>
+                    <GenreText>Hip-Hop/Rap</GenreText>
+                </Genre>
+                <ParentalWarningType>Explicit</ParentalWarningType>
+                <ResourceGroup>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>1</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A01</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>2</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A02</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>3</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A03</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>4</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A04</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>5</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A05</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>6</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A06</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>7</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A07</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>8</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A08</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>9</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A09</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>10</SequenceNumber>
+                        <ResourceType>SoundRecording</ResourceType>
+                        <ResourceReference>A10</ResourceReference>
+                    </ResourceGroupContentItem>
+                    <ResourceGroupContentItem>
+                        <SequenceNumber>11</SequenceNumber>
+                        <ResourceType>Image</ResourceType>
+                        <ResourceReference>D01</ResourceReference>
+                    </ResourceGroupContentItem>
+                </ResourceGroup>
+            </ReleaseDetailsByTerritory>
+        </Release>
+    </ReleaseList>
     <DealList>
+        <!-- Deal 1: Standard Worldwide release, excluding US and CA -->
         <ReleaseDeal>
             <DealReleaseReference>R01</DealReleaseReference>
             <Deal>
                 <DealTerms>
                     <TerritoryCode>Worldwide</TerritoryCode>
+                    <ExcludedTerritoryCode>US</ExcludedTerritoryCode>
+                    <ExcludedTerritoryCode>CA</ExcludedTerritoryCode>
                     <ValidityPeriod>
                         <StartDate>2025-11-15</StartDate>
                     </ValidityPeriod>
                     <CommercialModelType>AdvertisementSupportedModel</CommercialModelType>
                     <CommercialModelType>SubscriptionModel</CommercialModelType>
                     <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+                </DealTerms>
+            </Deal>
+        </ReleaseDeal>
+        <!-- Deal 2: Pre-order available only in the US, for a limited time -->
+        <ReleaseDeal>
+            <DealReleaseReference>R01</DealReleaseReference>
+            <Deal>
+                <DealTerms>
+                    <TerritoryCode>US</TerritoryCode>
+                    <ValidityPeriod>
+                        <StartDate>2025-10-15</StartDate>
+                        <EndDate>2025-11-14</EndDate>
+                    </ValidityPeriod>
+                    <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+                    <PriceInformation>
+                        <Description>Pre-Order Price</Description>
+                        <PriceCode>PRE</PriceCode>
+                    </PriceInformation>
+                </DealTerms>
+            </Deal>
+        </ReleaseDeal>
+        <!-- Deal 3: Custom Preview for the lead single 'Acrobat Anthems' -->
+        <ReleaseDeal>
+            <DealReleaseReference>A01</DealReleaseReference>
+            <Deal>
+                <DealTerms>
+                    <TerritoryCode>Worldwide</TerritoryCode>
+                    <Usage>
+                        <UseType>Preview</UseType>
+                    </Usage>
+                    <ConsumerDigitalTrackPreview>
+                        <StartPoint>PT30S</StartPoint>
+                        <Duration>PT30S</Duration>
+                    </ConsumerDigitalTrackPreview>
                 </DealTerms>
             </Deal>
         </ReleaseDeal>
