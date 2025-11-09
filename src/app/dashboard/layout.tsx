@@ -1,15 +1,18 @@
 
 'use client';
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/app-sidebar";
 import AppHeader from "@/components/layout/app-header";
 import { useAuth } from "@/components/firebase-provider";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
+  const pathname = usePathname();
 
   if (loading || !user) {
     return (
@@ -18,6 +21,12 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         </div>
     );
   }
+
+  // The Gresham page uses a full-screen, custom layout.
+  if (pathname === '/dashboard/gresham') {
+    return <>{children}</>;
+  }
+
 
   return (
     <SidebarProvider>
