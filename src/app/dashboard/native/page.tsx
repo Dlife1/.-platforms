@@ -139,7 +139,7 @@ const AiToolCatalogCard = () => (
         <div className="grid grid-cols-4 gap-2 mb-4">
             {catalogImages.map((img, i) => (
                 <div key={i} className="relative aspect-square">
-                    <Image src={img.src} alt={`Catalog item ${i+1}`} fill className="rounded-lg object-cover"/>
+                    <Image src={img.src} alt={`Catalog item ${''}${i+1}`} fill className="rounded-lg object-cover"/>
                     <div className="absolute inset-0 bg-black/30 flex flex-col justify-between p-1">
                         <span className="text-xs bg-black/50 text-white font-bold rounded-full px-1.5 self-start">AI</span>
                         <button className="text-xs bg-slate-900/80 text-white font-semibold py-1 w-full rounded-md backdrop-blur-sm">Select</button>
