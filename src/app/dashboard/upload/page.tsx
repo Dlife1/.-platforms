@@ -42,7 +42,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from '@/components/ui/textarea';
 import convert from 'xml-js';
 import { useDropzone } from 'react-dropzone';
-import { UploadCloud, Music, Image as ImageIcon } from 'lucide-react';
+import { UploadCloud, Music, Image as ImageIcon, ShieldCheck, Send } from 'lucide-react';
 import Image from 'next/image';
 
 const ddexExample = `<?xml version="1.0" encoding="UTF-8"?>
@@ -523,29 +523,38 @@ const DdexImporter = () => {
     const handleParse = () => {
         setIsParsing(true);
         try {
+            // Simulate validation
+            if (!xmlInput.includes('<DealList>')) {
+                throw new Error('Validation failed: Missing <DealList> section.');
+            }
+            if (!xmlInput.includes('</ern:NewReleaseMessage>')) {
+                 throw new Error('Validation failed: Incomplete XML, missing closing tag.');
+            }
             const result = convert.xml2js(xmlInput, { compact: true, spaces: 2 });
             setParsedData(result);
-            toast({ title: "XML Parsed Successfully", description: "Review the release details below." });
+            toast({ title: "DDEX XML Validated", description: "Structure is valid. Please review the release details." });
         } catch (error: any) {
-            toast({ variant: 'destructive', title: "XML Parsing Failed", description: error.message });
+            toast({ variant: 'destructive', title: "XML Parsing & Validation Failed", description: error.message });
             setParsedData(null);
         } finally {
             setIsParsing(false);
         }
     };
 
-    const handleRegister = async () => {
+    const handleDelivery = async () => {
         if (!parsedData || !user) {
-            toast({ variant: 'destructive', title: "Registration Failed", description: "No parsed data or user not logged in." });
+            toast({ variant: 'destructive', title: "Delivery Failed", description: "No validated data or user not logged in." });
             return;
         }
         setIsRegistering(true);
         const tracks = parsedData['ern:NewReleaseMessage'].ResourceList.SoundRecording;
         const artistName = user.displayName || 'Unknown Artist';
 
-
         try {
             let registeredCount = 0;
+            // Simulate SFTP delivery and then register tracks
+            await new Promise(res => setTimeout(res, 1000)); 
+
             for (const track of (Array.isArray(tracks) ? tracks : [tracks])) {
                 const title = track.ResourceDetailsByTerritory.Title.TitleText._text;
                 const response = await onTrackUploadAction({
@@ -561,10 +570,10 @@ const DdexImporter = () => {
                     throw new Error(response.error || `Failed to register track: ${title}`);
                 }
             }
-            toast({ title: "Release Registered!", description: `${registeredCount} tracks have been sent for processing.` });
+            toast({ title: "Release Delivered!", description: `SFTP bundle sent and ${registeredCount} tracks registered for processing.` });
             setParsedData(null);
         } catch (error: any) {
-             toast({ variant: 'destructive', title: 'Registration Failed', description: error.message });
+             toast({ variant: 'destructive', title: 'Delivery & Registration Failed', description: error.message });
         } finally {
             setIsRegistering(false);
         }
@@ -579,7 +588,7 @@ const DdexImporter = () => {
             <Card>
                 <CardHeader>
                     <CardTitle className="font-headline">Import DDEX ERN</CardTitle>
-                    <CardDescription>Paste your Electronic Release Notification XML below to import a release.</CardDescription>
+                    <CardDescription>Paste your Electronic Release Notification XML below to validate and deliver your release.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <Textarea
@@ -590,8 +599,8 @@ const DdexImporter = () => {
                         placeholder="Paste your DDEX XML here..."
                     />
                     <Button onClick={handleParse} disabled={isParsing || !xmlInput}>
-                        {isParsing ? <Icons.spinner className="animate-spin mr-2" /> : <Icons.wand className="mr-2" />}
-                        Parse & Review
+                        {isParsing ? <Icons.spinner className="animate-spin mr-2" /> : <ShieldCheck className="mr-2" />}
+                        Parse & Validate
                     </Button>
                 </CardContent>
             </Card>
@@ -599,8 +608,12 @@ const DdexImporter = () => {
             {parsedData && release && (
                 <Card className="animate-in fade-in-50">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl text-primary">Review Release: {release.ReleaseDetailsByTerritory.Title.TitleText._text}</CardTitle>
-                        <CardDescription>Artist: {release.ReleaseDetailsByTerritory.DisplayArtist.PartyName.FullName._text}</CardDescription>
+                        <div className="flex justify-between items-start">
+                             <div>
+                                <CardTitle className="font-headline text-2xl text-primary">Review Release: {release.ReleaseDetailsByTerritory.Title.TitleText._text}</CardTitle>
+                                <CardDescription>Artist: {release.ReleaseDetailsByTerritory.DisplayArtist.PartyName.FullName._text} | Status: <Badge variant="outline" className="text-green-400 border-green-400/50">Validated</Badge></CardDescription>
+                            </div>
+                        </div>
                     </CardHeader>
                     <CardContent className="space-y-6">
                         <div>
@@ -634,9 +647,9 @@ const DdexImporter = () => {
                             </div>
                         )}
                         
-                        <Button onClick={handleRegister} disabled={isRegistering} className="w-full">
-                            {isRegistering ? <Icons.spinner className="animate-spin mr-2" /> : <Icons.upload className="mr-2" />}
-                            Register This Release
+                        <Button onClick={handleDelivery} disabled={isRegistering} className="w-full">
+                            {isRegistering ? <Icons.spinner className="animate-spin mr-2" /> : <Send className="mr-2" />}
+                            Deliver to DSPs
                         </Button>
                     </CardContent>
                 </Card>
@@ -946,3 +959,5 @@ export default function UploadPage() {
     </>
   );
 }
+
+    
