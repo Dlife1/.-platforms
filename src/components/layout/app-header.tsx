@@ -25,6 +25,7 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/native': 'Native UI',
   '/dashboard/royalties': 'Royalty & Revenue Management',
   '/dashboard/gresham': 'Gresham Protocol Dashboard',
+  '/dashboard/statement': 'Royalty Statement',
 };
 
 export default function AppHeader() {
