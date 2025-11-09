@@ -128,7 +128,7 @@ export function CashOutForm() {
       <Card className="max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="font-headline">Withdraw Your Earnings</CardTitle>
-          <CardDescription className="text-sm text-muted-foreground">
+          <CardDescription>
             Your current available balance is{' '}
             {artistLoading ? 
                 <Skeleton className="h-5 w-24 inline-block ml-1" /> :
@@ -238,5 +238,3 @@ export function CashOutForm() {
     </>
   );
 }
-
-    
