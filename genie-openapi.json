@@ -63,62 +63,69 @@
           },
           "data": {
             "type": "object",
-            "description": "The input data for the flow."
+            "description": "The input data for the flow, which must match the schema for the specified flowId."
           }
         },
         "required": ["flowId", "data"]
       },
       "AnalyzeDigitalLandscapeInput": {
         "type": "object",
+        "title": "analyzeDigitalLandscapeFlow Input",
         "properties": {
-          "artistName": { "type": "string" },
-          "musicGenre": { "type": "string" },
-          "currentReach": { "type": "string" },
-          "recentReleases": { "type": "string" }
+          "artistName": { "type": "string", "description": "Name of the artist." },
+          "musicGenre": { "type": "string", "description": "Primary music genre." },
+          "currentReach": { "type": "string", "description": "Current audience reach (e.g., number of followers, monthly listeners)." },
+          "recentReleases": { "type": "string", "description": "Information on recent music releases." }
         },
         "required": ["artistName", "musicGenre", "currentReach", "recentReleases"]
       },
       "GetTailoredSuggestionsFromARIAInput": {
         "type": "object",
+        "title": "getTailoredSuggestionsFromARIAFlow Input",
         "properties": {
-          "artistMusicalStyle": { "type": "string" },
-          "artistPreferences": { "type": "string" },
-          "desiredMood": { "type": "string" }
+          "artistMusicalStyle": { "type": "string", "description": "Detailed description of the artist's musical style." },
+          "artistPreferences": { "type": "string", "description": "Preferences regarding production, themes, or structure." },
+          "desiredMood": { "type": "string", "description": "The mood or feeling the suggestions should evoke." }
         },
         "required": ["artistMusicalStyle", "artistPreferences", "desiredMood"]
       },
       "AutomateDataBackedPitchesInput": {
         "type": "object",
+        "title": "automateDataBackedPitchesFlow Input",
         "properties": {
-          "artistName": { "type": "string" },
-          "songTitle": { "type": "string" },
-          "genre": { "type": "string" },
-          "targetCurator": { "type": "string" },
-          "songLink": { "type": "string", "format": "uri" },
-          "artistBio": { "type": "string" },
-          "listenerMapData": { "type": "string" },
-          "playlistAddData": { "type": "string" },
-          "shazamData": { "type": "string" }
+          "artistName": { "type": "string", "description": "Name of the artist." },
+          "songTitle": { "type": "string", "description": "Title of the song." },
+          "genre": { "type": "string", "description": "Song genre." },
+          "targetCurator": { "type": "string", "description": "Name or identifier of the curator being pitched to." },
+          "songLink": { "type": "string", "format": "uri", "description": "URI link to the song." },
+          "artistBio": { "type": "string", "description": "Artist's biography." },
+          "listenerMapData": { "type": "string", "description": "Listener map data." },
+          "playlistAddData": { "type": "string", "description": "Playlist addition data." },
+          "shazamData": { "type": "string", "description": "Shazam data." }
         },
         "required": ["artistName", "songTitle", "genre", "targetCurator", "songLink", "artistBio"]
       },
       "AssembleAlbumInput": {
         "type": "object",
+        "title": "assembleAlbum Input",
         "properties": {
           "trackIds": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": { "type": "string" },
+            "description": "A list of track IDs to be included in the album."
           }
         },
         "required": ["trackIds"]
       },
       "OptimizeFanEngagementStrategyInput": {
         "type": "object",
+        "title": "optimizeFanEngagementStrategyFlow Input",
         "properties": {
-            "artistName": { "type": "string" },
-            "primaryGenre": { "type": "string" },
+            "artistName": { "type": "string", "description": "Name of the artist." },
+            "primaryGenre": { "type": "string", "description": "Artist's main genre." },
             "socialMediaHandles": {
                 "type": "object",
+                "description": "Object containing instagram, tiktok, and twitter handles.",
                 "properties": {
                     "instagram": { "type": "string" },
                     "tiktok": { "type": "string" },
@@ -127,46 +134,54 @@
             },
             "streamingPlatformLinks": {
                 "type": "object",
+                "description": "Object containing spotify and appleMusic URIs.",
                 "properties": {
                     "spotify": { "type": "string", "format": "uri" },
                     "appleMusic": { "type": "string", "format": "uri" }
                 }
             },
-            "recentCampaigns": { "type": "string" },
-            "engagementGoal": { "type": "string" }
+            "recentCampaigns": { "type": "string", "description": "Information about recent marketing campaigns." },
+            "engagementGoal": { "type": "string", "description": "The specific goal for the engagement strategy (e.g., increase comments)." }
         },
         "required": ["artistName", "primaryGenre", "socialMediaHandles", "streamingPlatformLinks", "recentCampaigns", "engagementGoal"]
       },
       "IdentifyTouringHotspotsInput": {
         "type": "object",
+        "title": "identifyTouringHotspotsFlow Input",
         "properties": {
-            "artistName": { "type": "string" },
-            "genre": { "type": "string" },
-            "listenerDataFile": { "type": "string", "description": "gs:// path to listener data" },
-            "socialEngagementData": { "type": "string" },
-            "targetAudience": { "type": "string" },
-            "venueSizePreference": { "type": "string" },
-            "shazamDataLink": { "type": "string", "format": "uri" }
+            "artistName": { "type": "string", "description": "Name of the artist." },
+            "genre": { "type": "string", "description": "Artist's genre." },
+            "listenerDataFile": { "type": "string", "description": "gs:// path to the listener data file." },
+            "socialEngagementData": { "type": "string", "description": "Data on social media engagement by location." },
+            "targetAudience": { "type": "string", "description": "Description of the target concert-going audience." },
+            "venueSizePreference": { "type": "string", "description": "Preferred size of the touring venues." },
+            "shazamDataLink": { "type": "string", "format": "uri", "description": "Link to Shazam data." }
         },
         "required": ["artistName", "genre", "listenerDataFile", "socialEngagementData", "targetAudience", "venueSizePreference"]
       },
       "DiscoverCollaborationOpportunitiesInput": {
         "type": "object",
+        "title": "discoverCollaborationOpportunitiesFlow Input",
         "properties": {
-            "artistName": { "type": "string" },
-            "artistMusicalStyle": { "type": "string" },
-            "artistAudienceDemographics": { "type": "string" },
-            "desiredCollaborationType": { "type": "string" },
-            "pastCollaborators": { "type": "array", "items": { "type": "string" } },
-            "spotifyArtistURI": { "type": "string" }
+            "artistName": { "type": "string", "description": "Name of the artist." },
+            "artistMusicalStyle": { "type": "string", "description": "Detailed description of the artist's style." },
+            "artistAudienceDemographics": { "type": "string", "description": "Information on the artist's audience demographics." },
+            "desiredCollaborationType": { "type": "string", "description": "The type of collaboration sought (e.g., feature, production)." },
+            "pastCollaborators": { 
+              "type": "array", 
+              "items": { "type": "string" },
+              "description": "A list of previous collaborators."
+            },
+            "spotifyArtistURI": { "type": "string", "description": "Spotify URI for the artist." }
         },
         "required": ["artistName", "artistMusicalStyle", "artistAudienceDemographics", "desiredCollaborationType"]
       },
       "DreamTrackInput": {
         "type": "object",
+        "title": "dreamTrackFlow Input",
         "properties": {
-          "prompt": { "type": "string" },
-          "imageDataUri": { "type": "string", "format": "uri", "description": "Optional image as a data URI." }
+          "prompt": { "type": "string", "description": "The text prompt describing the desired track." },
+          "imageDataUri": { "type": "string", "format": "uri", "description": "Optional image as a data URI for inspiration." }
         },
         "required": ["prompt"]
       }
