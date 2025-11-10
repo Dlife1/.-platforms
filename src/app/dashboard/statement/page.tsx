@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -224,5 +225,17 @@ const RdrSplitManager = () => {
 
 
 export default function StatementPage() {
+    const { user, loading } = useAuth();
+    
+    // This page requires an authenticated user.
+    // Show a loading spinner while auth state is being determined.
+    if (loading || !user) {
+        return (
+            <div className="flex h-64 items-center justify-center">
+                <Icons.spinner className="h-8 w-8 animate-spin text-primary" />
+            </div>
+        );
+    }
+    
     return <RdrSplitManager />;
 }
