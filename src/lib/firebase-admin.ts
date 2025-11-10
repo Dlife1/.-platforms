@@ -14,11 +14,25 @@ export function getFirebaseAdminDb(): admin.firestore.Firestore {
         return dbInstance;
     }
 
-    // On Google Cloud (Cloud Run, Cloud Functions), the SDK automatically
-    // detects the credentials from the environment. A simple initializeApp()
-    // is all that is needed.
-    if (!getApps().length) {
-        admin.initializeApp();
+    if (getApps().length === 0) {
+        if (process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON) {
+            try {
+                const serviceAccount = JSON.parse(process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON);
+                admin.initializeApp({
+                    credential: admin.credential.cert(serviceAccount)
+                });
+                console.log("Firebase Admin SDK successfully initialized with explicit credentials.");
+            } catch (e) {
+                 console.error("Failed to parse service account credentials, falling back to default init.", e);
+                 admin.initializeApp();
+            }
+        } else {
+             // On Google Cloud (Cloud Run, Cloud Functions), the SDK automatically
+            // detects the credentials from the environment. A simple initializeApp()
+            // is all that is needed.
+            console.log("No explicit credentials found, attempting default initialization.");
+            admin.initializeApp();
+        }
     }
     
     dbInstance = admin.firestore();
