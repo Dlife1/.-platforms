@@ -19,9 +19,14 @@ import {
     Wifi,
     Battery,
     Signal,
-    Smartphone
+    Smartphone,
+    Heart,
+    Map,
+    Users,
+    Wand
 } from 'lucide-react';
 import Image from 'next/image';
+import { AITool, allAiTools } from '@/lib/tools';
 
 // --- Mock Data based on the image ---
 const activeProject = {
@@ -37,21 +42,6 @@ const otherProject = {
     description: "Revenue share model for STEM-based content...",
     logo: "L-AZ"
 }
-
-const aiTools = [
-  { name: 'AI Lyric & Sentiment Analyzer', icon: Mic, platform: 'LinKZ' },
-  { name: 'New Album AI Metadata', icon: Search, platform: 'Sectibe' },
-  { name: 'VersaTune Flow', icon: Search, platform: 'Ricler' },
-  { name: 'VoraTube Placement Radar', icon: Globe, platform: 'LinKZ' },
-  { name: 'YouTube Placement Radar', icon: Youtube, platform: 'LinKZ' },
-];
-
-const catalogImages = [
-    { src: 'https://picsum.photos/seed/catalog1/200/200', label: 'DAT' },
-    { src: 'https://picsum.photos/seed/catalog2/200/200', label: 'JNT' },
-    { src: 'https://picsum.photos/seed/catalog3/200/200', label: 'INS' },
-    { src: 'https://picsum.photos/seed/catalog4/200/200', label: '20.1' },
-];
 
 const geminiSuggestions = [
     "Optimize 'Orion's bio for for anitch listener.",
@@ -128,7 +118,7 @@ const GeminiProjectHubCard = () => (
             <Star className="text-slate-400" size={20} />
         </div>
         <p className="text-slate-400 text-sm mt-1 leading-tight">
-            Denie ricreuarodos ppat itoutiamed kemokdydea. Orane deft itopot med obv bua fae Rompp ACRERE an & DaDiGounds the onveraMS compretdims. / the corsaan bantodd fuisise.
+            An integrated workspace for orchestrating AI-driven music strategies, from market analysis to final release.
         </p>
     </div>
 );
@@ -136,31 +126,22 @@ const GeminiProjectHubCard = () => (
 const AiToolCatalogCard = () => (
     <div className="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-4 shadow-lg">
         <h3 className="font-bold text-lg text-white mb-3">AI Tool Catalog</h3>
-        <div className="grid grid-cols-4 gap-2 mb-4">
-            {catalogImages.map((img, i) => (
-                <div key={i} className="relative aspect-square">
-                    <Image src={img.src} alt={`Catalog item ${''}${i+1}`} fill className="rounded-lg object-cover"/>
-                    <div className="absolute inset-0 bg-black/30 flex flex-col justify-between p-1">
-                        <span className="text-xs bg-black/50 text-white font-bold rounded-full px-1.5 self-start">AI</span>
-                        <button className="text-xs bg-slate-900/80 text-white font-semibold py-1 w-full rounded-md backdrop-blur-sm">Select</button>
-                    </div>
-                </div>
-            ))}
-        </div>
         <div className="space-y-3">
-            {aiTools.map((tool, i) => (
-                <div key={i} className="flex justify-between items-center">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2 bg-slate-700 rounded-md">
-                            <tool.icon className="w-5 h-5 text-purple-400"/>
+            {allAiTools.filter(tool => tool.href.startsWith('/dashboard/') && tool.href !== '/dashboard').map((tool, i) => (
+                <Link href={tool.href} key={i}>
+                    <div className="flex justify-between items-center hover:bg-slate-700/50 p-2 rounded-lg transition-colors">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 bg-slate-700 rounded-md">
+                                <tool.icon className="w-5 h-5 text-purple-400"/>
+                            </div>
+                            <div>
+                                <p className="font-semibold text-white text-sm">{tool.name}</p>
+                                <p className="text-xs text-slate-400">{tool.platform}</p>
+                            </div>
                         </div>
-                        <div>
-                            <p className="font-semibold text-white text-sm">{tool.name}</p>
-                            <p className="text-xs text-slate-400">{tool.platform}</p>
-                        </div>
+                        {tool.platform === 'LinKZ' && <div className="text-xs font-bold bg-purple-600 text-white rounded-md px-2 py-0.5">L-AZ</div>}
                     </div>
-                    {tool.platform === 'LinKZ' && <div className="text-xs font-bold bg-purple-600 text-white rounded-md px-2 py-0.5">L-AZ</div>}
-                </div>
+                </Link>
             ))}
         </div>
     </div>

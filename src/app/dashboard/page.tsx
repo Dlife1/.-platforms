@@ -3,7 +3,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { FileUp, Mic, BotMessageSquare, Music, ListMusic, Youtube, CheckCircle, Lightbulb, Users, Map, Heart, Film, Combine, Rocket, FileJson, Link as LinkIcon, Send, Search, LayoutDashboard, User, DollarSign, Wand, Gem, LucideIcon, Smartphone } from 'lucide-react';
+import { FileUp, Mic, BotMessageSquare, Music, Youtube, CheckCircle, Lightbulb, LucideIcon } from 'lucide-react';
+import { allAiTools, AITool } from '@/lib/tools';
 
 
 // --- DATA & HELPERS ---
@@ -28,27 +29,6 @@ Neon dreams in cyber-rain
 Synaptic ghosts haunt the machine
 Lost the a-data stream
 Will find our way home again`;
-
-const allAiTools: { name: string; icon: LucideIcon; platform: string; href: string }[] = [
-    { name: 'Dashboard', icon: LayoutDashboard, platform: 'LinKZ', href: '/dashboard' },
-    { name: 'Opportunity Analysis', icon: Search, platform: 'LinKZ', href: '/dashboard/opportunities' },
-    { name: 'Pitch Automation', icon: Send, platform: 'LinKZ', href: '/dashboard/pitch' },
-    { name: 'ARIA Companion', icon: BotMessageSquare, platform: 'LinKZ', href: '/dashboard/aria' },
-    { name: 'Album Assembler', icon: Combine, platform: 'LinKZ', href: '/dashboard/assembler' },
-    { name: 'Music Upload & Mgmt', icon: FileUp, platform: 'LinKZ', href: '/dashboard/upload' },
-    { name: 'Impact Profile', icon: User, platform: 'LinKZ', href: '/dashboard/profile' },
-    { name: 'Cash Out', icon: DollarSign, platform: 'LinKZ', href: '/dashboard/cash-out' },
-    { name: 'Manage Connections', icon: LinkIcon, platform: 'LinKZ', href: '/dashboard/connections' },
-    { name: 'Mission Control', icon: Rocket, platform: 'MCP', href: '/dashboard/mission-control' },
-    { name: 'Debrief Importer', icon: FileJson, platform: 'MCP', href: '/dashboard/debrief' },
-    { name: 'Catalyst GTM', icon: Wand, platform: 'LinKZ', href: '/dashboard/studio' },
-    { name: 'Gemini Extension', icon: Gem, platform: 'LinKZ', href: '/dashboard/gemini-extension' },
-    { name: 'Fan Engagement', icon: Heart, platform: 'LinKZ', href: '/dashboard/engagement' },
-    { name: 'Touring Hotspots', icon: Map, platform: 'LinKZ', href: '/dashboard/touring' },
-    { name: 'Collaboration Discovery', icon: Users, platform: 'LinKZ', href: '/dashboard/collaborations' },
-    { name: 'DreamTrack Video', icon: Film, platform: 'LinKZ', href: '/dashboard/dreamtrack' },
-    { name: 'Native UI', icon: Smartphone, platform: 'LinKZ', href: '/dashboard/native' },
-];
 
 
 const mockGeminiSuggestions = [
@@ -181,7 +161,7 @@ const AudioAnalysisCard = () => (
 );
 
 // AI Tool Catalog Card
-const AIToolCard = ({ tool }: { tool: { name: string; icon: React.ElementType; platform: string; href: string } }) => (
+const AIToolCard = ({ tool }: { tool: AITool }) => (
     <Link href={tool.href} className="block">
         <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex items-center gap-4 hover:bg-slate-700/50 transition-colors duration-200">
             <div className="p-2 bg-slate-700 rounded-md">
