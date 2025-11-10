@@ -1,8 +1,11 @@
+
 "use client";
 
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
+import { initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from "firebase/app-check";
+
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -22,12 +25,26 @@ const isFirebaseConfigValid = (config: Record<string, any>): boolean => {
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
+let appCheck: AppCheck | null = null;
 
 if (isFirebaseConfigValid(firebaseConfig)) {
     try {
         app = getApps().length ? getApp() : initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
+
+        if (typeof window !== 'undefined') {
+            const reCaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+            if (reCaptchaSiteKey) {
+                 appCheck = initializeAppCheck(app, {
+                    provider: new ReCaptchaV3Provider(reCaptchaSiteKey),
+                    isTokenAutoRefreshEnabled: true
+                });
+            } else {
+                console.warn("Firebase App Check is not initialized. NEXT_PUBLIC_RECAPTCHA_SITE_KEY is missing.");
+            }
+        }
+
     } catch (error: any) {
         console.error("Firebase initialization failed:", error);
     }
@@ -36,4 +53,4 @@ if (isFirebaseConfigValid(firebaseConfig)) {
 }
 
 
-export { app, auth, db };
+export { app, auth, db, appCheck };
