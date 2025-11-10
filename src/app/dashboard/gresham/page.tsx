@@ -209,7 +209,7 @@ export default function GreshamDashboardPage() {
     const [missionsSnapshot, missionsLoading] = useCollection(missionsQuery);
     const missions = missionsSnapshot?.docs.map(doc => doc.data() as Mission);
 
-    const isLoading = authLoading || artistLoading;
+    const isLoading = authLoading || artistLoading || missionsLoading;
 
     return (
         <div className="-m-4 md:-m-8 p-4 md:p-8 bg-slate-900 text-slate-400 min-h-screen font-sans">
@@ -218,7 +218,7 @@ export default function GreshamDashboardPage() {
                 <main className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-1 space-y-6">
                         <KeyMetrics artist={artistData} loading={isLoading} />
-                        <ActiveMissions missions={missions} loading={missionsLoading} />
+                        <ActiveMissions missions={missions} loading={isLoading} />
                     </div>
                     <div className="lg:col-span-2 space-y-6">
                         <GreshamProtocolStatus />
