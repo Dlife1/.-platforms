@@ -80,7 +80,7 @@ export function CashOutForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       amount: 1000,
-      method: 'paypal',
+      method: 'cash-app',
       address: '',
       city: '',
       state: '',
