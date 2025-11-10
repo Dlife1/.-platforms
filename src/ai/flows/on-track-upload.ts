@@ -136,27 +136,28 @@ const onTrackUploadFlow = ai.defineFlow(
         throw new Error('Failed to generate metadata for the track.');
     }
 
-    // Convert the JSON-LD objects to a string for storage to conform to the schema
+    // Correctly structure the metadata object to match the schema
     const finalMetadata = {
-      ...metadataOutput,
-      jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
-      associatedMedia: metadataOutput.promoImageJsonLd
-        ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
-        : [],
+        coreAnalysis: metadataOutput.coreAnalysis,
+        semanticEnrichment: metadataOutput.semanticEnrichment,
+        forwardThinkingLayers: metadataOutput.forwardThinkingLayers,
+        jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
+        associatedMedia: metadataOutput.promoImageJsonLd
+            ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
+            : [],
     };
-    // remove the promoImageJsonLd field as it's now in associatedMedia
-    delete (finalMetadata as any).promoImageJsonLd;
 
-
-    const trackDocData = TrackSchema.parse({
+    const trackDocData = {
         ...input,
         artistName: artistName,
         sonicFingerprint,
         lyricalTheme,
-        metadata: finalMetadata,
-    });
+        metadata: finalMetadata, // Nest the final metadata object
+    };
     
-    const trackRef = await db.collection('tracks').add(trackDocData);
+    const parsedTrackData = TrackSchema.parse(trackDocData);
+    
+    const trackRef = await db.collection('tracks').add(parsedTrackData);
 
     const missionDoc = MissionSchema.parse({
         artistId: input.artistId,
