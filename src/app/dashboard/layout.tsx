@@ -7,7 +7,7 @@ import AppSidebar from "@/components/layout/app-sidebar";
 import AppHeader from "@/components/layout/app-header";
 import { useAuth } from "@/components/firebase-provider";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+import { GeminiChatBar } from "@/components/layout/gemini-chat-bar";
 
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
@@ -34,9 +34,10 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1">
           <AppHeader />
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto pb-24">
             {children}
           </main>
+          <GeminiChatBar />
         </SidebarInset>
       </div>
     </SidebarProvider>
