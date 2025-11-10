@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Creates a new artist document in Firestore when a new user signs up.
