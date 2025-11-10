@@ -20,7 +20,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
@@ -33,37 +32,8 @@ import { db } from '@/lib/firebase-client';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const formSchema = z.object({
-  amount: z.coerce.number().positive('Amount must be positive').optional(),
   method: z.string().min(1, 'Please select a payment method'),
-  address: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-}).refine(data => {
-    if (data.method === 'check-by-mail') {
-        return !!data.address && !!data.city && !!data.state && !!data.zip;
-    }
-    return true;
-}, {
-    message: "A complete address is required for sending a check.",
-    path: ['address'],
-}).refine(data => {
-    if (data.method !== 'cash-app' && data.method !== 'check-by-mail') {
-        return data.amount !== undefined;
-    }
-    return true;
-}, {
-    message: "Amount is required for this payment method.",
-    path: ['amount'],
 });
-
-const paymentMethodNames: { [key: string]: string } = {
-    'paypal': 'PayPal',
-    'bank-transfer': 'Bank Transfer (ACH)',
-    'venmo': 'Venmo',
-    'cash-app': 'Cash App',
-    'check-by-mail': 'Check by Mail',
-};
 
 export function CashOutForm() {
   const [loading, setLoading] = useState(false);
@@ -79,20 +49,9 @@ export function CashOutForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      amount: 1000,
       method: 'cash-app',
-      address: '',
-      city: '',
-      state: '',
-      zip: '',
     },
   });
-  
-  useEffect(() => {
-    if (availableBalance > 0) {
-        form.setValue('amount', Math.min(1000, availableBalance));
-    }
-  }, [availableBalance, form]);
 
   const selectedMethod = form.watch('method');
 
@@ -104,20 +63,10 @@ export function CashOutForm() {
 
     setLoading(true);
 
-    if (values.amount && values.amount > availableBalance) {
-        form.setError('amount', {
-            type: 'manual',
-            message: 'Amount exceeds available balance.',
-        });
-        setLoading(false);
-        return;
-    }
-
     setTimeout(() => {
-        const methodDescription = paymentMethodNames[values.method] || values.method;
         toast({
-            title: 'Cash Out Successful!',
-            description: `$${values.amount?.toFixed(2)} will be sent via ${methodDescription}.`,
+            title: 'Payout Initiated',
+            description: `Your payout via ${values.method} is being processed.`,
         });
         setLoading(false);
     }, 1500);
@@ -144,7 +93,7 @@ export function CashOutForm() {
                     name="method"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Payment Method</FormLabel>
+                            <FormLabel>Payout Method</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                 <SelectTrigger>
@@ -152,82 +101,16 @@ export function CashOutForm() {
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                    <SelectItem value="paypal">PayPal</SelectItem>
-                                    <SelectItem value="bank-transfer">Bank Transfer (ACH)</SelectItem>
-                                    <SelectItem value="venmo">Venmo</SelectItem>
                                     <SelectItem value="cash-app">Cash App</SelectItem>
-                                    <SelectItem value="check-by-mail">Check by Mail</SelectItem>
                                 </SelectContent>
                             </Select>
                             <FormMessage />
                         </FormItem>
                     )}
                 />
-
-                {selectedMethod !== 'cash-app' && (
-                    <>
-                        <FormField
-                            control={form.control}
-                            name="amount"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Amount to Withdraw</FormLabel>
-                                    <div className="relative">
-                                        <Icons.dollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                        <FormControl>
-                                            <Input 
-                                                type="number" 
-                                                placeholder="0.00" 
-                                                {...field} 
-                                                onChange={e => field.onChange(parseFloat(e.target.value) || undefined)}
-                                                className="pl-8"
-                                            />
-                                        </FormControl>
-                                    </div>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        {selectedMethod === 'check-by-mail' && (
-                            <div className="space-y-4 p-4 border rounded-md animate-in fade-in-50">
-                                <FormField control={form.control} name="address" render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Street Address</FormLabel>
-                                        <FormControl><Input placeholder="123 Main St" {...field} value={field.value ?? ''} /></FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}/>
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                     <FormField control={form.control} name="city" render={({ field }) => (
-                                        <FormItem className="md:col-span-1">
-                                            <FormLabel>City</FormLabel>
-                                            <FormControl><Input placeholder="Anytown" {...field} value={field.value ?? ''} /></FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}/>
-                                     <FormField control={form.control} name="state" render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>State / Province</FormLabel>
-                                            <FormControl><Input placeholder="CA" {...field} value={field.value ?? ''} /></FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}/>
-                                     <FormField control={form.control} name="zip" render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Zip / Postal Code</FormLabel>
-                                            <FormControl><Input placeholder="12345" {...field} value={field.value ?? ''} /></FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}/>
-                                </div>
-                            </div>
-                        )}
-                    </>
-                )}
                 
                 <Button type="submit" disabled={loading || artistLoading} className="w-full">
-                    {loading ? 'Processing...' : selectedMethod === 'cash-app' ? 'Initiate Payout' : 'Cash Out'}
+                    {loading ? 'Processing...' : 'Initiate Payout'}
                     <Icons.cashOut className="ml-2 h-4 w-4" />
                 </Button>
             </form>
