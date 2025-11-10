@@ -11,7 +11,7 @@ import '@/ai/flows/on-user-create.ts';
 import '@/ai/flows/on-track-upload.ts';
 import '@/ai/flows/assemble-album.ts';
 import '@/ai/flows/execute-payout.ts';
-import { synergyRadar } from '@/ai/flows/synergy-radar.ts';
+import '@/ai/flows/synergy-radar.ts';
 import '@/ai/flows/catalyst-gtm-flow.ts';
 import '@/ai/tools/spotify.ts';
 import '@/ai/flows/optimize-fan-engagement-strategy.ts';
