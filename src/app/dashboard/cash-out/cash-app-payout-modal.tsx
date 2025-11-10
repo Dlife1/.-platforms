@@ -14,13 +14,11 @@ import { useToast } from '@/hooks/use-toast';
 import { executePayoutAction } from '@/app/actions';
 import { useAuth } from '@/components/firebase-provider';
 import { Badge } from '@/components/ui/badge';
-import { Textarea } from '@/components/ui/textarea';
 
 
 const payoutSchema = z.object({
   recipient: z.string().min(2, 'A valid $Cashtag is required.').startsWith('$', 'Cashtag must start with $'),
   amount: z.coerce.number().positive('Amount must be greater than 0.'),
-  memo: z.string().optional(),
 });
 
 type PayoutDetails = z.infer<typeof payoutSchema>;
@@ -35,7 +33,7 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
 
   const form = useForm<z.infer<typeof payoutSchema>>({
     resolver: zodResolver(payoutSchema),
-    defaultValues: { recipient: '$', amount: Math.min(100, initialBalance), memo: '' },
+    defaultValues: { recipient: '$', amount: Math.min(100, initialBalance) },
   });
   
   useEffect(() => {
