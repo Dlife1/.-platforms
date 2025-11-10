@@ -779,7 +779,7 @@ const ManualUpload = () => {
 
 const MetadataDisplay = ({ track }: { track: Track }) => {
     if (!track.metadata) {
-      return <p>No metadata available for this track.</p>;
+      return <p className="text-center text-muted-foreground p-8">No metadata available for this track.</p>;
     }
   
     const { coreAnalysis, semanticEnrichment, forwardThinkingLayers, jsonLd, associatedMedia } = track.metadata;
@@ -959,5 +959,3 @@ export default function UploadPage() {
     </>
   );
 }
-
-    
