@@ -16,8 +16,10 @@ export function getFirebaseAdminDb(): admin.firestore.Firestore {
     if (admin.apps.length === 0) {
         try {
             // In a serverless environment (like Cloud Run where Genkit flows execute),
-            // Google Application Default Credentials are used automatically.
-            admin.initializeApp();
+            // using applicationDefault() allows the SDK to automatically find the credentials.
+            admin.initializeApp({
+                credential: admin.credential.applicationDefault(),
+            });
         } catch (error) {
             console.error("Firebase admin initialization error", error);
             // Re-throw or handle as appropriate for your error strategy
