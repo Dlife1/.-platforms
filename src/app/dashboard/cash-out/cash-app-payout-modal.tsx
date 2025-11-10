@@ -5,15 +5,16 @@ import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Icons } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
 import { executePayoutAction } from '@/app/actions';
 import { useAuth } from '@/components/firebase-provider';
+import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
 
 
 const payoutSchema = z.object({
@@ -66,13 +67,6 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
     setStep(2);
   }
   
-  async function onApproveIntent() {
-    setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setStep(3);
-    setLoading(false);
-  }
-
   async function onConfirmSend() {
     if (!user) {
         toast({ variant: 'destructive', title: 'Authentication Error', description: 'You must be logged in to make a payout.' });
@@ -94,7 +88,7 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
         if (result.success) {
             setPayoutData(prev => ({...prev, ...result.success, cartMandateId }));
             setCurrentBalance(result.success.newBalance);
-            setStep(4);
+            setStep(3); // Changed to 3 for success step
         } else {
             throw new Error(result.error);
         }
@@ -111,26 +105,25 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
       <DialogContent className="sm:max-w-md p-0" onPointerDownOutside={(e) => e.preventDefault()}>
         <div className="relative">
           <DialogHeader className="p-6 pb-4">
-            <DialogTitle className="font-semibold text-xl">IAED Payout Portal</DialogTitle>
+            <DialogTitle className="font-semibold text-xl">Withdraw Your Earnings</DialogTitle>
           </DialogHeader>
           
           <div className="px-6 pb-6">
             {step === 1 && (
               <div className="animate-in fade-in-50">
-                <h3 className="text-3xl font-bold text-foreground mb-2">{formatCurrency(currentBalance)}</h3>
-                <p className="text-sm font-medium text-muted-foreground mb-8">Available Balance</p>
+                <div className='flex justify-between items-center mb-4'>
+                    <h3 className="text-3xl font-bold text-foreground">{formatCurrency(currentBalance)}</h3>
+                    <Badge>Available Balance</Badge>
+                </div>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onReview)} className="space-y-4">
-                    <FormField control={form.control} name="recipient" render={({ field }) => (
-                      <FormItem><FormLabel>Recipient's $Cashtag</FormLabel><FormControl><Input placeholder="$example" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
                     <FormField control={form.control} name="amount" render={({ field }) => (
                       <FormItem><FormLabel>Amount (USD)</FormLabel><FormControl><Input type="number" step="0.01" placeholder="0.00" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
-                    <FormField control={form.control} name="memo" render={({ field }) => (
-                      <FormItem><FormLabel>Memo (Optional)</FormLabel><FormControl><Textarea rows={2} placeholder="Note for the recipient" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormField control={form.control} name="recipient" render={({ field }) => (
+                      <FormItem><FormLabel>Recipient's $Cashtag</FormLabel><FormControl><Input placeholder="$example" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
-                    <Button type="submit" className="w-full !mt-6" disabled={loading}>Review Payment</Button>
+                    <Button type="submit" className="w-full !mt-6" disabled={loading}>Pay me in cash</Button>
                   </form>
                 </Form>
               </div>
@@ -139,7 +132,7 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
             {step === 2 && (
               <div className="animate-in fade-in-50">
                  <div className="text-center p-4 bg-primary/10 rounded-xl mb-6">
-                    <p className="text-sm font-medium text-primary">You are about to send</p>
+                    <p className="text-sm font-medium text-primary">You are sending</p>
                     <p className="text-4xl font-extrabold text-primary">{formatCurrency(payoutData.amount)}</p>
                     <p className="text-xl font-semibold text-primary">{`to ${payoutData.recipient}`}</p>
                 </div>
@@ -147,26 +140,16 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
                     <p className="text-sm font-medium text-muted-foreground">New Balance After Send:</p>
                     <p className="text-2xl font-bold text-foreground">{formatCurrency(payoutData.newBalance)}</p>
                 </div>
-                <Button onClick={onApproveIntent} className="w-full" disabled={loading}>Approve Intent</Button>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="animate-in fade-in-50">
-                <div className="text-center p-4 bg-destructive/10 rounded-xl mb-6">
-                    <p className="text-sm font-semibold text-destructive">FINAL VERIFICATION REQUIRED</p>
-                    <h3 className="text-3xl font-bold text-destructive">EXECUTE: Send {formatCurrency(payoutData.amount)} to {payoutData.recipient}?</h3>
+                <div className="flex gap-2">
+                    <Button onClick={() => setStep(1)} variant="outline" className="w-full">Back</Button>
+                    <Button onClick={onConfirmSend} className="w-full" disabled={loading}>
+                        {loading ? <Icons.spinner className="animate-spin" /> : 'Confirm & Send'}
+                    </Button>
                 </div>
-                <div className="bg-yellow-400/20 p-4 rounded-xl mb-6">
-                    <p className="text-sm font-medium text-yellow-600 dark:text-yellow-300">
-                        <span className="font-bold">Security Notice:</span> A 2FA prompt will be sent to your device for final verification.
-                    </p>
-                </div>
-                <Button onClick={onConfirmSend} variant="destructive" className="w-full" disabled={loading}>Confirm & Send</Button>
               </div>
             )}
             
-            {step === 4 && (
+            {step === 3 && (
               <div className="text-center animate-in fade-in-50">
                  <div className="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-500/10 mb-6">
                     <Icons.check className="h-10 w-10 text-green-500" />
@@ -188,7 +171,13 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
             )}
           </div>
 
-          {loading && (
+          {step !== 3 && (
+            <DialogFooter className="p-6 pt-0">
+                <Button onClick={() => handleOpenChange(false)} variant="destructive" className="w-full">Cancel</Button>
+            </DialogFooter>
+          )}
+
+          {loading && step !== 3 &&(
              <div className="absolute inset-0 flex items-center justify-center bg-background/70 backdrop-blur-sm rounded-lg">
                 <Icons.spinner className="animate-spin h-12 w-12 text-primary" />
             </div>
@@ -203,3 +192,5 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
     </Dialog>
   );
 }
+
+    
