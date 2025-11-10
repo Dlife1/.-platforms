@@ -164,7 +164,7 @@ export function SrmImporter() {
                             <span className="text-xl font-bold text-primary">${result.totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                          <div className="flex justify-between items-center bg-muted p-4 rounded-lg">
-                            <span className="text-muted-foreground">Transactions Found</span>
+                            <span className="text-muted-foreground">Transactions Logged</span>
                             <span className="text-xl font-bold">{result.transactionCount}</span>
                         </div>
                          <div className="flex justify-between items-center bg-muted p-4 rounded-lg">

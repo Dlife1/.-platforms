@@ -26,7 +26,7 @@ const executePayoutFlow = ai.defineFlow(
         inputSchema: ExecutePayoutInputSchema,
         outputSchema: ExecutePayoutOutputSchema,
     },
-    async ({ artistId, amount, recipient }) => {
+    async ({ artistId, amount, recipient, intentMandateId, cartMandateId }) => {
         const db = getFirebaseAdminDb();
         const artistRef = db.collection('artists').doc(artistId);
 
@@ -61,6 +61,10 @@ const executePayoutFlow = ai.defineFlow(
                 platformFee: 0, // Payouts don't have a platform fee in this model
                 netAmount: amount,
                 timestamp: FieldValue.serverTimestamp(),
+                context: {
+                    intentMandateId,
+                    cartMandateId,
+                }
             });
 
             return { transactionId, newBalance };

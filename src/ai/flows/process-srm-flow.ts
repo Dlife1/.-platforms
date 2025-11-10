@@ -28,19 +28,41 @@ const ProcessSrmOutputSchema = z.object({
 export type ProcessSrmOutput = z.infer<typeof ProcessSrmOutputSchema>;
 
 
+const SrmRecordSchema = z.object({
+    isrc: z.string(),
+    report_date_month: z.string(),
+    dsp_name: z.string(),
+    territory_code: z.string(),
+    transaction_type: z.string(),
+    usage_count: z.number(),
+    net_revenue_usd: z.number(),
+});
+
 const srmProcessingPrompt = ai.definePrompt({
     name: 'srmProcessingPrompt',
     input: { schema: z.object({ parsedJson: z.any() }) },
-    output: { schema: z.object({ totalRevenue: z.number(), transactionCount: z.number() }) },
+    output: { schema: z.object({ 
+        totalRevenue: z.number(), 
+        transactions: z.array(SrmRecordSchema) 
+    }) },
     prompt: `You are an expert in parsing DDEX SRM (Sales and Usage Report Message) files.
     
-    Given the following JSON representation of an SRM file, calculate the total net revenue and the number of sales/usage records.
-    The revenue is found in 'SalesTransaction.Summary.TotalValue'. Note that there can be multiple 'SalesTransaction' entries. Sum them all up.
+    Given the following JSON representation of an SRM file, do the following:
+    1.  Calculate the total net revenue from 'SalesTransaction.Summary.TotalValue'. If there are multiple 'SalesTransaction' entries, sum them all up.
+    2.  Extract each individual sales record from all 'SalesTransaction.Sales.Record' arrays.
+    3.  For each record, create a transaction object that includes the ISRC, DSP name (from the 'Sender' field), territory, transaction type, usage count, and net revenue.
+        - 'isrc': from 'ISRC' field.
+        - 'report_date_month': Use the 'StartDate' from the 'Period' object, but format it as YYYY-MM-01.
+        - 'dsp_name': From 'Header.Sender'.
+        - 'territory_code': From 'SalesTransaction.Period.TerritoryCode' if available, otherwise default to 'US'.
+        - 'transaction_type': Hardcode to 'SubscriptionStream' for this task.
+        - 'usage_count': From 'Quantity'.
+        - 'net_revenue_usd': From 'Amount'.
 
     JSON Data:
     {{{jsonStringify parsedJson}}}
     
-    Return ONLY the total revenue and transaction count in the specified JSON format.
+    Return the total revenue and the array of transaction records in the specified JSON format.
     `,
 });
 
@@ -54,7 +76,7 @@ const processSrmFlow = ai.defineFlow(
     
     let parsedJson: any;
     try {
-        parsedJson = xml2js.xml2js(srmXml, { compact: true });
+        parsedJson = xml2js.xml2js(srmXml, { compact: true, alwaysArray: true });
     } catch (e: any) {
         throw new Error(`Invalid XML format: ${e.message}`);
     }
@@ -64,7 +86,8 @@ const processSrmFlow = ai.defineFlow(
         throw new Error('AI parsing of SRM data failed.');
     }
 
-    const { totalRevenue, transactionCount } = output;
+    const { totalRevenue, transactions } = output;
+    const transactionCount = transactions.length;
 
     if (totalRevenue <= 0) {
         throw new Error('No revenue found in the provided SRM report.');
@@ -81,9 +104,25 @@ const processSrmFlow = ai.defineFlow(
                 throw new Error('Artist not found.');
             }
             
+            // Increment artist balance
             transaction.update(artistRef, {
                 availableBalanceUSD: FieldValue.increment(totalRevenue)
             });
+
+            // Create a batch to write all transaction documents
+            const batch = db.batch();
+            transactions.forEach(record => {
+                const docRef = db.collection('transactions').doc();
+                batch.set(docRef, {
+                    ...record,
+                    artistId,
+                    type: 'royalty',
+                    status: 'cleared',
+                    timestamp: FieldValue.serverTimestamp(),
+                });
+            });
+            await batch.commit();
+
 
             const currentBalance = artistDoc.data()?.availableBalanceUSD || 0;
             newBalance = currentBalance + totalRevenue;
