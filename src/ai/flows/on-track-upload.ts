@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Processes a new track upload, simulates analysis, and creates documents in Firestore.
@@ -135,13 +136,13 @@ const onTrackUploadFlow = ai.defineFlow(
         throw new Error('Failed to generate metadata for the track.');
     }
 
-    // Convert the JSON-LD object to a string for storage
+    // Convert the JSON-LD objects to a string for storage to conform to the schema
     const finalMetadata = {
-        ...metadataOutput,
-        jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
-        associatedMedia: metadataOutput.promoImageJsonLd
-          ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
-          : [],
+      ...metadataOutput,
+      jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
+      associatedMedia: metadataOutput.promoImageJsonLd
+        ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
+        : [],
     };
     // remove the promoImageJsonLd field as it's now in associatedMedia
     delete (finalMetadata as any).promoImageJsonLd;
