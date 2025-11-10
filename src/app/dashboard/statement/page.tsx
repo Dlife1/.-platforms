@@ -17,20 +17,20 @@ const RdrSplitManager = () => {
     const MOCK_ISRC = 'US-XYZ-25-00001';
     const MOCK_TRACK_TITLE = 'Acrobat Anthems';
 
-    const { user, loading: authLoading } = useAuth();
+    const { user, loading } = useAuth();
     const [splits, setSplits] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
+    const [isFetchingSplits, setIsFetchingSplits] = useState(true);
     const { toast } = useToast();
 
     // Data Fetching (Real-time Splits)
     useEffect(() => {
         if (!user || !db) {
-            if (!authLoading) setIsLoading(false);
+            if (!loading) setIsFetchingSplits(false);
             return;
         }
 
-        setIsLoading(true);
+        setIsFetchingSplits(true);
         const docRef = doc(db, `track_splits`, MOCK_ISRC);
 
         const unsubscribe = onSnapshot(docRef, (docSnap) => {
@@ -44,15 +44,15 @@ const RdrSplitManager = () => {
                     { id: crypto.randomUUID(), name: 'LinkZ Platform (Label)', role: 'Label', share: 30 },
                 ]);
             }
-            setIsLoading(false);
+            setIsFetchingSplits(false);
         }, (err) => {
             console.error("Firestore snapshot error:", err);
             toast({ variant: 'destructive', title: 'Error Loading Splits', description: 'Failed to load splits data in real-time.' });
-            setIsLoading(false);
+            setIsFetchingSplits(false);
         });
 
         return () => unsubscribe();
-    }, [user, authLoading, toast]);
+    }, [user, loading, toast]);
 
     const totalShare = useMemo(() => 
         splits.reduce((sum, split) => sum + (Number(split.share) || 0), 0), 
@@ -109,7 +109,7 @@ const RdrSplitManager = () => {
         }
     };
 
-    if (authLoading || isLoading) {
+    if (loading || isFetchingSplits) {
         return (
             <div className="flex items-center justify-center p-4">
                 <div className="text-primary flex flex-col items-center">
