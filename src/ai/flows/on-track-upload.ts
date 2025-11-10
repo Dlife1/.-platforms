@@ -121,10 +121,22 @@ const onTrackUploadFlow = ai.defineFlow(
     const artistData = artistDoc.data();
     const artistName = artistData?.displayName || input.artistName;
 
+    // Simulate analysis first to ensure all required fields for TrackSchema are present
     const sonicFingerprint = simulateSonicAnalysis();
     const lyricalTheme = simulateLyricalAnalysis();
 
-    // Generate rich metadata
+    // Prepare the base track data object
+    const trackDocData = {
+        ...input,
+        artistName: artistName,
+        sonicFingerprint,
+        lyricalTheme,
+    };
+
+    // Validate the base data before proceeding
+    const parsedTrackData = TrackSchema.parse(trackDocData);
+
+    // Now, generate the rich metadata using the AI prompt
     const { output: metadataOutput } = await metadataPrompt({
         title: input.title,
         artistName: artistName,
@@ -136,7 +148,7 @@ const onTrackUploadFlow = ai.defineFlow(
         throw new Error('Failed to generate metadata for the track.');
     }
 
-    // Correctly structure the metadata object to match the schema
+    // Structure the final metadata to be embedded in the track document
     const finalMetadata = {
         coreAnalysis: metadataOutput.coreAnalysis,
         semanticEnrichment: metadataOutput.semanticEnrichment,
@@ -146,19 +158,17 @@ const onTrackUploadFlow = ai.defineFlow(
             ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
             : [],
     };
-
-    const trackDocData = {
-        ...input,
-        artistName: artistName,
-        sonicFingerprint,
-        lyricalTheme,
-        metadata: finalMetadata, // Nest the final metadata object
+    
+    // Add the generated metadata to the validated track data
+    const finalTrackPayload = {
+        ...parsedTrackData,
+        metadata: finalMetadata,
     };
     
-    const parsedTrackData = TrackSchema.parse(trackDocData);
-    
-    const trackRef = await db.collection('tracks').add(parsedTrackData);
+    // Write the final, complete document to Firestore
+    const trackRef = await db.collection('tracks').add(finalTrackPayload);
 
+    // Create a success mission for the artist
     const missionDoc = MissionSchema.parse({
         artistId: input.artistId,
         title: `Metadata Generated for: ${input.title}`,

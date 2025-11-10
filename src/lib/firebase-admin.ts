@@ -1,5 +1,6 @@
 
 import * as admin from 'firebase-admin';
+import { getApps } from 'firebase-admin/app';
 
 let dbInstance: admin.firestore.Firestore | null = null;
 
@@ -16,7 +17,7 @@ export function getFirebaseAdminDb(): admin.firestore.Firestore {
     // On Google Cloud (Cloud Run, Cloud Functions), the SDK automatically
     // detects the credentials from the environment. A simple initializeApp()
     // is all that is needed.
-    if (admin.apps.length === 0) {
+    if (!getApps().length) {
         admin.initializeApp();
     }
     
