@@ -13,18 +13,11 @@ export function getFirebaseAdminDb(): admin.firestore.Firestore {
         return dbInstance;
     }
 
+    // On Google Cloud (Cloud Run, Cloud Functions), the SDK automatically
+    // detects the credentials from the environment. A simple initializeApp()
+    // is all that is needed.
     if (admin.apps.length === 0) {
-        try {
-            // In a serverless environment (like Cloud Run where Genkit flows execute),
-            // using applicationDefault() allows the SDK to automatically find the credentials.
-            admin.initializeApp({
-                credential: admin.credential.applicationDefault(),
-            });
-        } catch (error) {
-            console.error("Firebase admin initialization error", error);
-            // Re-throw or handle as appropriate for your error strategy
-            throw new Error("Failed to initialize Firebase Admin SDK");
-        }
+        admin.initializeApp();
     }
     
     dbInstance = admin.firestore();
