@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI flow to assemble an album from a list of tracks.
@@ -37,7 +38,8 @@ const assembleAlbumFlow = ai.defineFlow(
   async ({ trackIds }) => {
     const db = getFirebaseAdminDb();
     const trackDocs = await Promise.all(trackIds.map(id => db.collection('tracks').doc(id).get()));
-    const tracks = trackDocs.map(doc => TrackSchema.parse(doc.data()));
+    const tracksWithIds = trackDocs.map(doc => ({ id: doc.id, data: TrackSchema.parse(doc.data()) }));
+    const tracks = tracksWithIds.map(t => t.data);
 
     const { output } = await albumPrompt({ tracks });
     if (!output) {
@@ -47,13 +49,17 @@ const assembleAlbumFlow = ai.defineFlow(
     const { title, newNames } = output;
     
     // Sort tracks by energy for a dynamic sequence
-    const sortedTracks = [...tracks].sort((a, b) => a.sonicFingerprint.energy - b.sonicFingerprint.energy);
+    const sortedTracksWithIds = [...tracksWithIds].sort((a, b) => a.data.sonicFingerprint.energy - b.data.sonicFingerprint.energy);
 
-    const tracklist = sortedTracks.map((track, index) => ({
-        originalId: trackDocs[tracks.indexOf(track)].id,
-        newName: newNames[tracks.indexOf(track)] || track.title, // Fallback to original title
-        sequence: index + 1,
-    }));
+    const tracklist = sortedTracksWithIds.map((trackWithId, index) => {
+        // Find the original index of the sorted track to get the correct new name
+        const originalIndex = tracksWithIds.findIndex(t => t.id === trackWithId.id);
+        return {
+            originalId: trackWithId.id,
+            newName: newNames[originalIndex] || trackWithId.data.title, // Fallback to original title
+            sequence: index + 1,
+        };
+    });
     
     // Generate AI artwork
     const artworkGenerationPromises = Array(4).fill(null).map(async (_, index) => {
