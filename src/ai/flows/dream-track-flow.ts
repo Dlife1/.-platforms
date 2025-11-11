@@ -33,7 +33,7 @@ const dreamTrackFlow = ai.defineFlow(
         outputSchema: DreamTrackOutputSchema,
     },
     async (input) => {
-        let generatePrompt: string | ({ text: string; } | { media: { url: string; }; })[];
+        let generatePrompt: string | Array<{text: string} | {media: {url: string}}>;
         
         if (input.imageDataUri) {
             generatePrompt = [
