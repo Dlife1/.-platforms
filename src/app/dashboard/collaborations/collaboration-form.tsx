@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -22,7 +23,7 @@ const formSchema = z.object({
   artistMusicalStyle: z.string().min(1, 'Musical style is required'),
   artistAudienceDemographics: z.string().min(1, 'Audience demographics are required'),
   desiredCollaborationType: z.string().min(1, 'Collaboration type is required'),
-  pastCollaborators: z.string().transform(val => val.split(',').map(s => s.trim()).filter(Boolean)),
+  pastCollaborators: z.string().optional().transform(val => val ? val.split(',').map(s => s.trim()).filter(Boolean) : []),
   spotifyArtistURI: z.string().min(1, 'Spotify URI is required'),
 });
 
@@ -46,7 +47,10 @@ export function CollaborationForm() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
     setResult(null);
-    const response = await discoverCollaborationOpportunitiesAction(values);
+    const response = await discoverCollaborationOpportunitiesAction({
+      ...values,
+      pastCollaborators: values.pastCollaborators || [],
+    });
     if (response.success) {
       setResult(response.success);
     } else {
