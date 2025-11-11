@@ -63,7 +63,7 @@ const dreamTrackFlow = ai.defineFlow(
             throw new Error('failed to generate video: ' + operation.error.message);
         }
 
-        const videoPart = operation.output?.content.find((p) => !!p.media) as MediaPart | undefined;
+        const videoPart = operation.output?.message?.content.find((p) => !!p.media) as MediaPart | undefined;
         if (!videoPart?.media?.url) {
             throw new Error('Failed to find the generated video in the operation output');
         }
