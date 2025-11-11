@@ -9,7 +9,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { GenerateRequest, MediaPart } from 'genkit';
+import { MediaPart } from 'genkit';
 
 const DreamTrackInputSchema = z.object({
   prompt: z.string().describe("The text prompt to guide video generation."),
@@ -33,7 +33,7 @@ const dreamTrackFlow = ai.defineFlow(
         outputSchema: DreamTrackOutputSchema,
     },
     async (input) => {
-        let generatePrompt: string | Array<{text: string} | {media: {url: string}}>;
+        let generatePrompt;
         
         if (input.imageDataUri) {
             generatePrompt = [
