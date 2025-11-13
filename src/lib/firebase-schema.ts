@@ -46,6 +46,11 @@ const MetadataSchema = z.object({
     accessibility: z.string(),
     ethicalProvenance: z.string(),
   }),
+  opportunityAnalysis: z.object({
+    collaborationSuggestion: z.string(),
+    targetAudience: z.string(),
+    strategicPlaylisting: z.array(z.string()),
+  }),
   jsonLd: z.string(), // Store the JSON-LD as a stringified object
   associatedMedia: z.array(z.string()).optional(), // Array of stringified JSON-LD for related media
 });

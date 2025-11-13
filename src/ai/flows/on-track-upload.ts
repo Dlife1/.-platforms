@@ -48,6 +48,11 @@ const MetadataGenerationPromptOutputSchema = z.object({
     accessibility: z.string().describe("A detailed accessibility summary for visually or hearing-impaired users."),
     ethicalProvenance: z.string().describe("An analysis of the content's creation, noting it's human-created and checking for bias."),
   }),
+  opportunityAnalysis: z.object({
+    collaborationSuggestion: z.string().describe("Suggest a type of artist (e.g., 'a female pop vocalist', 'a trap producer') that would be a good collaborator for this track."),
+    targetAudience: z.string().describe("Describe the ideal target audience for this track."),
+    strategicPlaylisting: z.array(z.string()).describe("Suggest three strategic playlist concepts (e.g., 'Late Night Coding Sessions', 'Indie Summer Road Trip')."),
+  }),
   jsonLd: z.any().describe("A schema.org MusicRecording JSON-LD object."),
   promoImageJsonLd: z.any().describe("A schema.org ImageObject JSON-LD for a hypothetical promo image, linked to the MusicRecording via the 'about' property."),
 });
@@ -57,7 +62,7 @@ const metadataPrompt = ai.definePrompt({
     name: 'metadataGenerationPrompt',
     input: { schema: MetadataGenerationPromptInputSchema },
     output: { schema: MetadataGenerationPromptOutputSchema },
-    prompt: `You are a world-class music metadata expert for a platform called LinkZ. Your task is to generate rich, structured, and forward-thinking metadata for a new music track.
+    prompt: `You are a world-class music metadata expert and A&R strategist for a platform called LinkZ. Your task is to generate rich, structured, and forward-thinking metadata for a new music track to power the Synergistic Radar.
 
     Analyze the provided track information to generate a comprehensive metadata package.
 
@@ -69,41 +74,70 @@ const metadataPrompt = ai.definePrompt({
 
     Your Output MUST be a JSON object that includes the following sections:
 
-    1. coreAnalysis:
-        - "content": A summary of the track's content and emotional tone.
-        - "technical": A plausible technical summary (e.g., "44.1kHz, 16-bit Stereo WAV. Duration: 3:15.").
-        - "structural": A plausible song structure (e.g., "Intro -> Verse 1 -> Chorus -> Outro").
-
-    2. semanticEnrichment:
-        - "titles": Provide three alternative, SEO-friendly titles.
-        - "tags": Generate an array of relevant tags/keywords.
-
-    3. forwardThinkingLayers:
-        - "accessibility": Write a detailed accessibility summary for visually or hearing-impaired users.
-        - "ethicalProvenance": State that it's human-created and analyze for potential representation bias based on the theme.
-
-    4. jsonLd: Create a valid schema.org "MusicRecording" JSON-LD object as a JSON object, not a string. It must include fields like "@type", "name", "byArtist", "genre", "description", and "accessibilitySummary".
+    1. coreAnalysis: Basic track information.
+    2. semanticEnrichment: SEO and discovery optimization.
+    3. forwardThinkingLayers: Accessibility and ethical considerations.
     
-    5. promoImageJsonLd: Create a valid schema.org "ImageObject" JSON-LD object for a hypothetical promotional image for this song. This object MUST include an "about" property that links it back to the MusicRecording. Include fields like "name", "contentUrl", "description", and "keywords".
+    4. opportunityAnalysis: This is crucial for the Synergistic Radar. Based on the fused sonic and lyrical data, provide:
+        - "collaborationSuggestion": Suggest a type of artist (e.g., 'a female pop vocalist', 'a trap producer') that would be a good collaborator.
+        - "targetAudience": Describe the ideal target audience.
+        - "strategicPlaylisting": Suggest three strategic playlist concepts (e.g., 'Late Night Coding Sessions', 'Indie Summer Road Trip').
+
+    5. jsonLd: A valid schema.org "MusicRecording" JSON-LD object.
+    6. promoImageJsonLd: A valid schema.org "ImageObject" JSON-LD object for a promotional image.
 `,
 });
 
-
-function simulateSonicAnalysis(): z.infer<typeof SonicFingerprintSchema> {
+/**
+ * Analyzes the audio file to extract sonic features.
+ * This is the first step in the Acoustic Data Pipeline.
+ * 
+ * @param storagePath The path to the audio file in Google Cloud Storage.
+ * @returns A promise that resolves to a sonic fingerprint.
+ */
+async function analyzeAudioFile(storagePath: string): Promise<z.infer<typeof SonicFingerprintSchema>> {
+    console.log(`Starting sonic analysis for track at: ${storagePath}`);
+    
+    // SOW - Phase 1: Multimodal Data Ingestion Layer
+    // TODO: Replace this simulation with a real implementation that uses Vertex AI or a similar service
+    // to analyze the audio file at the given storagePath.
+    
     const keys = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
     const moods = ['Upbeat', 'Melancholic', 'Energetic', 'Chill', 'Aggressive', 'Romantic'];
-    return {
+    
+    const sonicFingerprint = {
         bpm: Math.floor(Math.random() * (180 - 60 + 1)) + 60,
         key: keys[Math.floor(Math.random() * keys.length)],
         energy: parseFloat(Math.random().toFixed(2)),
         mood: moods[Math.floor(Math.random() * moods.length)],
-    }
+    };
+
+    console.log('Completed simulated sonic analysis:', sonicFingerprint);
+    return sonicFingerprint;
 }
 
-function simulateLyricalAnalysis(): string {
+/**
+ * Analyzes the track's title and artist to determine its lyrical theme.
+ * This is the first step in the Linguistic Data Pipeline.
+ * 
+ * @param title The title of the track.
+ * @param artistName The name of the artist.
+ * @returns A promise that resolves to a lyrical theme.
+ */
+async function analyzeLyricalContent(title: string, artistName: string): Promise<string> {
+    console.log(`Starting lyrical analysis for track: ${title} by ${artistName}`);
+
+    // SOW - Phase 1: Multimodal Data Ingestion Layer
+    // TODO: Replace this simulation with a real implementation that uses a Genkit prompt or Vertex AI
+    // to perform NLP analysis on the track's title, artist, and eventually lyrics.
+    
     const themes = ['Love & Loss', 'Social Commentary', 'Personal Growth', 'Partying', 'Nature & Travel'];
-    return themes[Math.floor(Math.random() * themes.length)];
+    const lyricalTheme = themes[Math.floor(Math.random() * themes.length)];
+
+    console.log('Completed simulated lyrical analysis:', lyricalTheme);
+    return lyricalTheme;
 }
+
 
 const onTrackUploadFlow = ai.defineFlow(
   {
@@ -121,9 +155,9 @@ const onTrackUploadFlow = ai.defineFlow(
     const artistData = artistDoc.data();
     const artistName = artistData?.displayName || input.artistName;
 
-    // Simulate analysis first to ensure all required fields for TrackSchema are present
-    const sonicFingerprint = simulateSonicAnalysis();
-    const lyricalTheme = simulateLyricalAnalysis();
+    // Phase 1: Data Ingestion Layer
+    const sonicFingerprint = await analyzeAudioFile(input.storagePath);
+    const lyricalTheme = await analyzeLyricalContent(input.title, artistName);
 
     // Prepare the base track data object
     const trackDocData = {
@@ -136,7 +170,7 @@ const onTrackUploadFlow = ai.defineFlow(
     // Validate the base data before proceeding
     const parsedTrackData = TrackSchema.parse(trackDocData);
 
-    // Now, generate the rich metadata using the AI prompt
+    // Phase 2: Hybrid Fusion Core - Generate rich metadata and opportunity analysis
     const { output: metadataOutput } = await metadataPrompt({
         title: input.title,
         artistName: artistName,
@@ -153,6 +187,7 @@ const onTrackUploadFlow = ai.defineFlow(
         coreAnalysis: metadataOutput.coreAnalysis,
         semanticEnrichment: metadataOutput.semanticEnrichment,
         forwardThinkingLayers: metadataOutput.forwardThinkingLayers,
+        opportunityAnalysis: metadataOutput.opportunityAnalysis, // Added for Synergistic Radar
         jsonLd: JSON.stringify(metadataOutput.jsonLd, null, 2),
         associatedMedia: metadataOutput.promoImageJsonLd
             ? [JSON.stringify(metadataOutput.promoImageJsonLd, null, 2)]
@@ -168,16 +203,27 @@ const onTrackUploadFlow = ai.defineFlow(
     // Write the final, complete document to Firestore
     const trackRef = await db.collection('tracks').add(finalTrackPayload);
 
-    // Create a success mission for the artist
-    const missionDoc = MissionSchema.parse({
+    // Phase 3: Intent Mandate (Mission) Generation
+    const missions = [];
+    const synergyMission = MissionSchema.parse({
         artistId: input.artistId,
-        title: `Metadata Generated for: ${input.title}`,
-        description: `Your new track "${input.title}" has been successfully analyzed and enriched with high-quality metadata.`,
-        status: 'Success',
+        title: "Synergy Spark: New Collaboration Potential",
+        description: `Our analysis of your new track '${input.title}' suggests a high potential for a collaboration with ${metadataOutput.opportunityAnalysis.collaborationSuggestion}. We recommend you start exploring artists in this space.`,
+        status: 'Active',
         timestamp: Timestamp.now(),
     });
+    missions.push(db.collection('missions').add(synergyMission));
 
-    await db.collection('missions').add(missionDoc);
+    const playlistMission = MissionSchema.parse({
+        artistId: input.artistId,
+        title: "Audience Growth: Strategic Playlisting",
+        description: `Based on the sonic and lyrical content of '${input.title}', we recommend targeting the following playlists: ${metadataOutput.opportunityAnalysis.strategicPlaylisting.join(', ')}`,
+        status: 'Active',
+        timestamp: Timestamp.now(),
+    });
+    missions.push(db.collection('missions').add(playlistMission));
+
+    await Promise.all(missions);
     
     return { trackId: trackRef.id };
   }
