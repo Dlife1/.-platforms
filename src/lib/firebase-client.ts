@@ -19,7 +19,7 @@ const firebaseConfig = {
 
 // Function to check if all necessary firebase config values are present
 const isFirebaseConfigValid = (config: Record<string, any>): boolean => {
-    return Object.values(config).every(value => value && typeof value === 'string' && value.trim() !== '');
+    return Object.values(config).every(value => value && typeof value === 'string' && value.trim() !== '' && !value.includes('your-key-here'));
 }
 
 let app: FirebaseApp | null = null;
@@ -49,7 +49,20 @@ if (isFirebaseConfigValid(firebaseConfig)) {
         console.error("Firebase initialization failed:", error);
     }
 } else {
-    console.error("Firebase configuration is invalid. Please check your environment variables.");
+    console.error(`
+      --------------------------------------------------
+      [LinkZ Platform] FIREBASE CONFIGURATION ERROR
+      --------------------------------------------------
+      Your Firebase environment variables are missing, invalid, or still contain placeholders.
+      This is the cause of the 'auth/api-key-not-valid' error.
+
+      ACTION REQUIRED:
+      1. Ensure your .env file is correctly filled out with your live credentials.
+      2. IMPORTANT: You must restart the Next.js development server to apply these changes.
+
+      Missing or invalid variables have been detected.
+      --------------------------------------------------
+    `);
 }
 
 
