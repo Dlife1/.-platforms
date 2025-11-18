@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { getFirebaseAdminDb } from '@/lib/firebase-admin';
 import { TrackSchema, MissionSchema, SonicFingerprintSchema } from '@/lib/firebase-schema';
 import { Timestamp } from 'firebase-admin/firestore';
+import { onTrackUploadYouTubeRadar } from './on-track-upload-youtube-radar';
 
 export type OnTrackUploadInput = z.infer<typeof OnTrackUploadInputSchema>;
 const OnTrackUploadInputSchema = z.object({
@@ -80,7 +81,7 @@ const metadataPrompt = ai.definePrompt({
     
     4. opportunityAnalysis: This is crucial for the Synergistic Radar. Based on the fused sonic and lyrical data, provide:
         - "collaborationSuggestion": Suggest a type of artist (e.g., 'a female pop vocalist', 'a trap producer') that would be a good collaborator.
-        - "targetAudience": Describe the ideal target audience.
+        - "targetAudience": Describe the ideal target audience for this track.
         - "strategicPlaylisting": Suggest three strategic playlist concepts (e.g., 'Late Night Coding Sessions', 'Indie Summer Road Trip').
 
     5. jsonLd: A valid schema.org "MusicRecording" JSON-LD object.
@@ -217,8 +218,9 @@ const onTrackUploadFlow = ai.defineFlow(
     
     // Write the final, complete document to Firestore
     const trackRef = await db.collection('tracks').add(finalTrackPayload);
+    const trackId = trackRef.id;
 
-    // Phase 3: Intent Mandate (Mission) Generation
+    // Phase 3: Intent Mandate (Mission) Generation & SOW Phase 4: Event-Driven Architecture
     const missions = [];
     const synergyMission = MissionSchema.parse({
         artistId: input.artistId,
@@ -240,7 +242,11 @@ const onTrackUploadFlow = ai.defineFlow(
 
     await Promise.all(missions);
     
-    return { trackId: trackRef.id };
+    // Trigger the YouTube Radar flow asynchronously (event-driven architecture simulation)
+    // In a production system, this would be a Pub/Sub event.
+    onTrackUploadYouTubeRadar({ artistId: input.artistId, trackId: trackId, track: finalTrackPayload });
+
+    return { trackId: trackId };
   }
 );
 
