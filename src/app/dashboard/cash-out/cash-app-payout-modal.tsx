@@ -84,7 +84,7 @@ export function CashAppPayoutModal({ isOpen, onOpenChange, availableBalance: ini
         const result = await executePayoutAction(finalPayoutData);
 
         if (result.success) {
-            setPayoutData(prev => ({...prev, ...result.success, cartMandateId }));
+            setPayoutData((prev: any) => ({...prev, ...result.success, cartMandateId }));
             setCurrentBalance(result.success.newBalance);
             setStep(3); // Changed to 3 for success step
         } else {

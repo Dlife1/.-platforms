@@ -196,11 +196,11 @@ const RecentActivity = () => (
 export default function GreshamDashboardPage() {
     const { user, loading: authLoading } = useAuth();
     
-    const artistRef = user ? doc(db, 'artists', user.uid) : null;
+    const artistRef = user && db ? doc(db, 'artists', user.uid) : null;
     const [artistDoc, artistLoading] = useDocument(artistRef);
     const artistData = artistDoc?.data() as Artist | undefined;
     
-    const missionsQuery = user ? query(
+    const missionsQuery = user && db ? query(
         collection(db, "missions"),
         where("artistId", "==", user.uid),
         orderBy("timestamp", "desc"),

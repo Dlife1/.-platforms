@@ -23,7 +23,7 @@ const formSchema = z.object({
   artistMusicalStyle: z.string().min(1, 'Musical style is required'),
   artistAudienceDemographics: z.string().min(1, 'Audience demographics are required'),
   desiredCollaborationType: z.string().min(1, 'Collaboration type is required'),
-  pastCollaborators: z.string().optional().transform(val => val ? val.split(',').map(s => s.trim()).filter(Boolean) : []),
+  pastCollaborators: z.array(z.string()).optional(),
   spotifyArtistURI: z.string().min(1, 'Spotify URI is required'),
 });
 
@@ -39,7 +39,7 @@ export function CollaborationForm() {
       artistMusicalStyle: 'Ethereal wave, dream pop with folk influences.',
       artistAudienceDemographics: 'Primarily female, ages 18-28, concentrated in North America and UK.',
       desiredCollaborationType: 'Vocal feature on an electronic track or co-writing with a folk artist.',
-      pastCollaborators: 'Stellantis, Ghostly Kisses',
+      pastCollaborators: ['Stellantis', 'Ghostly Kisses'],
       spotifyArtistURI: 'spotify:artist:9876zyxw',
     },
   });
@@ -82,7 +82,7 @@ export function CollaborationForm() {
                 <FormItem><FormLabel>Desired Collaboration Type</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
               )} />
               <FormField control={form.control} name="pastCollaborators" render={({ field }) => (
-                <FormItem><FormLabel>Past Collaborators (comma-separated)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                <FormItem><FormLabel>Past Collaborators (comma-separated)</FormLabel><FormControl><Input {...field} onChange={(e) => field.onChange(e.target.value.split(',').map(s => s.trim()))} /></FormControl><FormMessage /></FormItem>
               )} />
                <FormField control={form.control} name="spotifyArtistURI" render={({ field }) => (
                 <FormItem><FormLabel>Spotify Artist URI</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>

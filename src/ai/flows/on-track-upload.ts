@@ -88,6 +88,33 @@ const metadataPrompt = ai.definePrompt({
 `,
 });
 
+const sonicAnalysisPrompt = ai.definePrompt({
+    name: 'sonicAnalysisPrompt',
+    input: { schema: z.object({ title: z.string(), artistName: z.string() }) },
+    output: { schema: SonicFingerprintSchema },
+    prompt: `Analyze the provided track title and artist name to infer its sonic fingerprint.
+    
+    - Title: {{{title}}}
+    - Artist: {{{artistName}}}
+
+    Based on this, estimate the BPM, musical key, energy level (0.0 to 1.0), and primary mood.
+    Return a valid JSON object. For example: { "bpm": 120, "key": "C#m", "energy": 0.75, "mood": "Energetic" }
+    `,
+});
+
+const lyricalAnalysisPrompt = ai.definePrompt({
+    name: 'lyricalAnalysisPrompt',
+    input: { schema: z.object({ title: z.string(), artistName: z.string() }) },
+    output: { schema: z.string() },
+    prompt: `Analyze the provided track title and artist name to infer its primary lyrical theme.
+    
+    - Title: {{{title}}}
+    - Artist: {{{artistName}}}
+
+    Return a single, concise string representing the most likely lyrical theme (e.g., "Love & Loss", "Social Commentary", "Celebration").
+    `,
+});
+
 /**
  * Analyzes the audio file to extract sonic features.
  * This is the first step in the Acoustic Data Pipeline.
@@ -95,25 +122,16 @@ const metadataPrompt = ai.definePrompt({
  * @param storagePath The path to the audio file in Google Cloud Storage.
  * @returns A promise that resolves to a sonic fingerprint.
  */
-async function analyzeAudioFile(storagePath: string): Promise<z.infer<typeof SonicFingerprintSchema>> {
+async function analyzeAudioFile(title: string, artistName: string, storagePath: string): Promise<z.infer<typeof SonicFingerprintSchema>> {
     console.log(`Starting sonic analysis for track at: ${storagePath}`);
-    
-    // SOW - Phase 1: Multimodal Data Ingestion Layer
-    // TODO: Replace this simulation with a real implementation that uses Vertex AI or a similar service
-    // to analyze the audio file at the given storagePath.
-    
-    const keys = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
-    const moods = ['Upbeat', 'Melancholic', 'Energetic', 'Chill', 'Aggressive', 'Romantic'];
-    
-    const sonicFingerprint = {
-        bpm: Math.floor(Math.random() * (180 - 60 + 1)) + 60,
-        key: keys[Math.floor(Math.random() * keys.length)],
-        energy: parseFloat(Math.random().toFixed(2)),
-        mood: moods[Math.floor(Math.random() * moods.length)],
-    };
-
-    console.log('Completed simulated sonic analysis:', sonicFingerprint);
-    return sonicFingerprint;
+    // SOW - Phase 1: In this updated version, we use an AI prompt to infer the sonic fingerprint.
+    // The `storagePath` is kept for future implementation where we can analyze the actual audio file.
+    const { output } = await sonicAnalysisPrompt({ title, artistName });
+    if (!output) {
+        throw new Error("Failed to generate sonic fingerprint from AI.");
+    }
+    console.log('Completed AI-driven sonic analysis:', output);
+    return output;
 }
 
 /**
@@ -126,16 +144,13 @@ async function analyzeAudioFile(storagePath: string): Promise<z.infer<typeof Son
  */
 async function analyzeLyricalContent(title: string, artistName: string): Promise<string> {
     console.log(`Starting lyrical analysis for track: ${title} by ${artistName}`);
-
-    // SOW - Phase 1: Multimodal Data Ingestion Layer
-    // TODO: Replace this simulation with a real implementation that uses a Genkit prompt or Vertex AI
-    // to perform NLP analysis on the track's title, artist, and eventually lyrics.
-    
-    const themes = ['Love & Loss', 'Social Commentary', 'Personal Growth', 'Partying', 'Nature & Travel'];
-    const lyricalTheme = themes[Math.floor(Math.random() * themes.length)];
-
-    console.log('Completed simulated lyrical analysis:', lyricalTheme);
-    return lyricalTheme;
+    // SOW - Phase 1: Using an AI prompt to determine the lyrical theme.
+    const { output } = await lyricalAnalysisPrompt({ title, artistName });
+    if (!output) {
+        throw new Error("Failed to generate lyrical theme from AI.");
+    }
+    console.log('Completed AI-driven lyrical analysis:', output);
+    return output;
 }
 
 
@@ -156,7 +171,7 @@ const onTrackUploadFlow = ai.defineFlow(
     const artistName = artistData?.displayName || input.artistName;
 
     // Phase 1: Data Ingestion Layer
-    const sonicFingerprint = await analyzeAudioFile(input.storagePath);
+    const sonicFingerprint = await analyzeAudioFile(input.title, artistName, input.storagePath);
     const lyricalTheme = await analyzeLyricalContent(input.title, artistName);
 
     // Prepare the base track data object

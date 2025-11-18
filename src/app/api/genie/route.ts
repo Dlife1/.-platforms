@@ -1,5 +1,5 @@
 
-import { defineNextjsHandler } from '@genkit-ai/next';
+import defineNextjsHandler from '@genkit-ai/next';
 import '@/ai/flows/analyze-digital-landscape';
 import '@/ai/flows/get-tailored-suggestions-from-aria';
 import '@/ai/flows/automate-data-backed-pitches';
