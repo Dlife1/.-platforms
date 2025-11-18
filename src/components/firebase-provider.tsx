@@ -2,35 +2,9 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
+import { onAuthStateChanged } from 'firebase/auth';
 import { app, auth as firebaseAuth } from '@/lib/firebase-client';
-
-// --- MOCK USER FOR OWNER ---
-const ownerUser: User = {
-    uid: 'pO38Monp8hVrG4PkIXkKl7oB2l23',
-    email: 'zacd87@gmail.com',
-    displayName: 'Zacdwatts',
-    photoURL: `https://avatar.vercel.sh/pO38Monp8hVrG4PkIXkKl7oB2l23.png`,
-    emailVerified: true,
-    isAnonymous: false,
-    metadata: {},
-    providerData: [],
-    providerId: 'firebase',
-    tenantId: null,
-    delete: async () => {},
-    getIdToken: async () => 'mock-token',
-    getIdTokenResult: async () => ({
-        token: 'mock-token',
-        claims: {},
-        authTime: '',
-        issuedAtTime: '',
-        signInProvider: null,
-        signInSecondFactor: null,
-        expirationTime: '',
-    }),
-    reload: async () => {},
-    toJSON: () => ({}),
-};
-
+import { onUserCreate } from '@/ai/flows/on-user-create';
 
 type FirebaseContextValue = {
     user: User | null;
@@ -47,12 +21,34 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Ensure firebase is initialized before trying to use it.
     if (app && firebaseAuth) {
-        // Simulate logging in the owner immediately.
-        setUser(ownerUser);
+      const unsubscribe = onAuthStateChanged(firebaseAuth, async (user) => {
+        if (user) {
+          // User is signed in.
+          setUser(user);
+          // Create user document in Firestore if it doesn't exist
+          try {
+            await onUserCreate({
+              uid: user.uid,
+              displayName: user.displayName || 'Anonymous',
+              email: user.email || '',
+              profilePicture: user.photoURL || `https://avatar.vercel.sh/${user.uid}.png`,
+            });
+          } catch (error) {
+            console.error("Error creating user profile in Firestore:", error);
+          }
+        } else {
+          // User is signed out.
+          setUser(null);
+        }
+        setLoading(false);
+      });
+
+      // Cleanup subscription on unmount
+      return () => unsubscribe();
+    } else {
+        setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   return (
