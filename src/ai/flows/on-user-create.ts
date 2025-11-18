@@ -39,19 +39,21 @@ const onUserCreateFlow = ai.defineFlow(
     }
     
     let artistData;
+    const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23");
 
     // Check if the user is the pioneer artist
-    if (rest.email === 'zacd87@gmail.com') {
-        const pioneerData = seedData.artists.find(a => a.id === "pO38Monp8hVrG4PkIXkKl7oB2l23")?.data;
+    if (rest.email === pioneerData?.data.email) {
         artistData = {
             ...rest,
             profilePicture: rest.profilePicture || `https://avatar.vercel.sh/${uid}.png`, // GUARANTEE a profile picture
-            displayName: pioneerData?.displayName || rest.displayName,
+            displayName: pioneerData?.data.displayName || rest.displayName,
             website: 'https://zacdwatts.com',
-            monthlyListeners: pioneerData?.monthlyListeners || 0,
-            totalStreams: pioneerData?.totalStreams || 0,
-            totalMerchOrders: pioneerData?.totalMerchOrders || 0,
-            availableBalanceUSD: pioneerData?.availableBalanceUSD || 0,
+            monthlyListeners: pioneerData?.data.monthlyListeners || 0,
+            totalStreams: pioneerData?.data.totalStreams || 0,
+            totalMerchOrders: pioneerData?.data.totalMerchOrders || 0,
+            availableBalanceUSD: pioneerData?.data.availableBalanceUSD || 0,
+            // SOW Phase 1: Commercial Data Pipeline integration
+            spotifyArtistId: pioneerData?.id, 
         };
     } else {
         // Default data for any other new user
