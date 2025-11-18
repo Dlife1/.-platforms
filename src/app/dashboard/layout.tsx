@@ -1,7 +1,7 @@
 
 'use client';
 import type { ReactNode } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, redirect } from "next/navigation";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/app-sidebar";
 import AppHeader from "@/components/layout/app-header";
@@ -13,7 +13,6 @@ import { GeminiChatBar } from "@/components/layout/gemini-chat-bar";
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const pathname = usePathname();
-  const router = useRouter();
 
   if (loading) {
     return (
@@ -24,12 +23,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   }
 
   if (!user) {
-    router.push('/login');
-    return (
-         <div className="w-screen h-screen flex items-center justify-center">
-            <Icons.spinner className="h-12 w-12 animate-spin text-primary" />
-        </div>
-    );
+    redirect('/login');
   }
 
   // The Gresham page uses a full-screen, custom layout.
