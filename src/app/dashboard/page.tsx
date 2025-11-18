@@ -160,7 +160,7 @@ const AudioAnalysisCard = () => (
     </div>
 );
 
-// AI Tool Catalog Card
+// AI Tool Catalog Card Component
 const AIToolCard = ({ tool }: { tool: AITool }) => (
     <Link href={tool.href} className="block">
         <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex items-center gap-4 hover:bg-slate-700/50 transition-colors duration-200">
@@ -213,12 +213,12 @@ export default function GeminiUIPage() {
                     {/* Section: AI Tools and Suggestions */}
                     <section>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div>
+                            {/* <div>
                                 <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">AI Tool Catalog</h2>
                                 <div className="space-y-4">
                                     {allAiTools.map((tool, index) => <AIToolCard key={index} tool={tool} />)}
                                 </div>
-                            </div>
+                            </div> */}
                             <div>
                                 <h2 className="text-2xl font-bold mb-4 text-purple-300 tracking-wide">Gemini Suggestions</h2>
                                 <div className="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 space-y-4">
