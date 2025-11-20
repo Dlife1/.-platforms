@@ -27,14 +27,15 @@ const pageTitles: { [key: string]: string } = {
   '/dashboard/royalties': 'Royalty & Revenue Management',
   '/dashboard/gresham': 'Gresham Protocol Dashboard',
   '/dashboard/statement': 'Royalty Statement & RDR Manager',
+  '/dashboard/agent': 'IAED Strategic Agent',
 };
 
 export default function AppHeader() {
   const pathname = usePathname();
   const title = pageTitles[pathname] || 'LinkZ';
 
-  // The Gresham dashboard has its own header, so don't render the default one.
-  if (pathname === '/dashboard/gresham') {
+  // These dashboards have their own headers, so don't render the default one.
+  if (pathname === '/dashboard/gresham' || pathname === '/dashboard/agent') {
     return null;
   }
 

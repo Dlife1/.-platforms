@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '../firebase-provider';
 import { auth } from '@/lib/firebase-client';
 import { Button } from '../ui/button';
-import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users, Film, Smartphone, Banknote, FileText } from 'lucide-react';
+import { LogOut, FileJson, Combine, Link as LinkIcon, Rocket, Wand, Heart, Map, Users, Film, Smartphone, Banknote, FileText, Shield } from 'lucide-react';
 
 const navItems = [
     { href: '/dashboard', icon: Icons.dashboard, label: 'Dashboard' },
@@ -51,6 +51,7 @@ const newNavItems = [
 
 const experimentalNavItems = [
     { href: '/dashboard/studio', icon: Wand, label: 'Catalyst GTM' },
+    { href: '/dashboard/agent', icon: Shield, label: 'Agent E2E' },
     { href: '/dashboard/gemini-extension', icon: Icons.gemini, label: 'Gemini Extension' },
     { href: '/dashboard/native', icon: Smartphone, label: 'Native UI' },
 ];

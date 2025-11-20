@@ -9,6 +9,7 @@
     pkgs.python311Packages.google
     pkgs.cloud_run
     pkgs.supabase-cli
+    pkgs.sl
   ];
 
   devcontainer.features = {
