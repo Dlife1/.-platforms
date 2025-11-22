@@ -25,8 +25,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       const unsubscribe = onAuthStateChanged(firebaseAuth, async (user) => {
         if (user) {
           // User is signed in.
-          setUser(user);
-          // Create user document in Firestore if it doesn't exist
+          // This will be called only once on sign-in, or on page refresh if already signed in.
           try {
             await onUserCreate({
               uid: user.uid,
@@ -37,6 +36,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
           } catch (error) {
             console.error("Error creating user profile in Firestore:", error);
           }
+          setUser(user);
         } else {
           // User is signed out.
           setUser(null);
