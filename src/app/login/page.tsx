@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect } from 'react';
@@ -15,7 +16,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!loading && user) {
-      router.push('/dashboard');
+      router.push('/dashboard/agent');
     }
   }, [user, loading, router]);
 
@@ -46,7 +47,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Welcome to LinkZ</CardTitle>
-          <CardDescription>Sign in to access your artist dashboard.</CardDescription>
+          <CardDescription>Sign in to access the IAED Strategic Agent.</CardDescription>
         </CardHeader>
         <CardContent>
           <Button onClick={handleSignIn} className="w-full">
